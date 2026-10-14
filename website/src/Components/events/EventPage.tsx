@@ -10,7 +10,7 @@ import { FeaturedEvent } from './FeaturedEvent';
 import { EventsTabBar, Tab } from './EventTabBar';
 import { EventRow } from './EventRow';
 import { parseEventDate } from '@/lib/utils';
-import { JourneySection } from '../sections';
+import { JourneySection } from '../Sections';
 
 
 const BANNER = {

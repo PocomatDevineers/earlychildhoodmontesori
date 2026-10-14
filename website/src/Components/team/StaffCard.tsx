@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { StaffUser } from '@/types/staff';
-import { Image } from '../common';
+import { Image } from '../Common';
 import { asset } from '@/lib/utils';
 
 

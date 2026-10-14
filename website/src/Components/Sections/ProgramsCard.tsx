@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import type { Program } from '@/types/program';
 import { useListPrograms } from '@/hooks/usePublicApi';
 import { cn } from '@/lib/utils';
-import { SiteLink } from '../common';
+import { SiteLink } from '../Common';
 
 const TONES = [
   'bg-[linear-gradient(135deg,#fff2fc,#fcf4ff)] text-brand-ink [&_.text-link]:text-[#c05ad7]',

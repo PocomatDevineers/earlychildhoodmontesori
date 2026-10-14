@@ -8,7 +8,7 @@ import { Container, Icon, SiteLink } from '../Common';
 
 import { IconName } from '@/types';
 import { cn, colorFor, parseEventDate, relativeLabel } from '@/lib/utils';
-import { JourneySection } from '../sections';
+import { JourneySection } from '../Sections';
 
 export default function EventDetailsPage() {
   const { id } = useParams<{ id: string }>();
