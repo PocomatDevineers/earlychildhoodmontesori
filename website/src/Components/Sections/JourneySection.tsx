@@ -1,4 +1,4 @@
-import { Container, SiteLink } from '../common';
+import { Container, SiteLink } from '../Common';
 
 interface JourneySectionProps {
   secondary?: 'Email Us' | 'Admission Info';
