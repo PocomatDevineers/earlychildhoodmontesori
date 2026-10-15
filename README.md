@@ -23,7 +23,7 @@ In another Terminal window:
 ```bash
 cd admin
 npm install
-npm run local
+npm run dev
 ```
 
 Open http://localhost:4175 and create your admin username and password on first launch. Usernames use letters, numbers, dots, underscores, and hyphens, without spaces or `@`. Keep Terminal open while using the panel.
