@@ -43,7 +43,7 @@ git init -b main
 git add .
 git commit -m "Add Early Childhood website and local admin"
 git remote add origin YOUR_REPOSITORY_URL
-git push -u origin main
+git push  origin main
 ```
 
 Replace `YOUR_REPOSITORY_URL` with the HTTPS or SSH URL of your new GitHub repository. Do not initialize the GitHub repository with a README because this package already includes one.
