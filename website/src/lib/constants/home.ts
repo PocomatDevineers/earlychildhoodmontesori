@@ -16,10 +16,10 @@ export const FEATURES: Feature[] = [
 ];
 
 export const WELCOME_PHOTOS = [
-  { image: 'gallery/classroom-03.jpg', alt: 'A child exploring pink Montessori blocks', position: 'center 35%' },
-  { image: 'gallery/classroom-02.jpg', alt: 'Children learning together with their teacher', position: 'center 35%' },
-  { image: 'gallery/classroom-01.jpg', alt: 'Books and learning resources in our classroom', position: 'center' },
-  { image: 'gallery/activities-32.webp', alt: 'Children drawing and coloring in their classroom', position: 'center 18%' },
+  { image: 'welcome-1.jpg', alt: 'A child exploring pink Montessori blocks', position: 'center 35%' },
+  { image: 'welcome-2.jpg', alt: 'Children learning together with their teacher', position: 'center 35%' },
+  { image: 'welcome-3.jpg', alt: 'Books and learning resources in our classroom', position: 'center' },
+  { image: 'welcome-4.jpg', alt: 'Children drawing and coloring in their classroom', position: 'center 18%' },
 ] as const;
 
 export const PARTNER_LOGOS = [
