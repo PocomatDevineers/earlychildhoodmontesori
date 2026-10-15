@@ -1,64 +1,102 @@
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
-import { AuthProvider } from '@/lib/auth';
+import { lazy, Suspense, type ReactNode } from "react";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
+import { AuthProvider } from "@/lib/auth/AuthProvider";
 
-import { RequireAuth } from '@/components/auth/RequireAuth';
-import { AppLayout } from '@/components/layout/AppLayout';
-import { LoginPage } from './authPage/LoginPage';
-import { ForgotPasswordPage } from './authPage/ForgotPassword';
-import { VerifyOtpPage } from './authPage/VerifyOtp';
-import { ResetPasswordPage } from './authPage/ResetPasswordPage';
-import { OverviewPage } from '@/components/pages/overview/OverviewPage';
+import { AppLayout } from "@/components/layout/AppLayout";
+import { LoadingPage } from "./components/Common/LoadingSpinner";
+import { RedirectIfAuthenticated, RequireAuth } from "./lib/auth/Guards";
+import { ErrorBoundary } from "./components/Common/ErrorBoundry";
 
-import { SettingsPage } from '@/components/pages/SettingsPage';
-import { NotFoundPage } from '@/components/pages/NotFoundPage/NotFoundPage';
+const LoginPage = lazy(() => import("@/features/auth/pages/LoginPage"));
+const ForgotPasswordPage = lazy(() => import("@/features/auth/pages/ForgotPasswordPage"));
+const VerifyOtpPage = lazy(() => import("@/features/auth/pages/VerifyOtpPage"));
+const ResetPasswordPage = lazy(() => import("@/features/auth/pages/ResetPasswordPage"));
+const OverviewPage = lazy(() => import("@/features/overview/pages/OverviewPage"));
+const AdmissionsPage = lazy(() => import("@/features/adimission/pages/AdimissionPage"));
+const StaffPage = lazy(() => import("@/features/staff/page/StaffPage"));
+const ReviewsPage = lazy(() => import("@/features/review/page/ReviewPage"));
+const ProgramsPage = lazy(() => import("@/features/program/page/ProgramPage"));
+const GalleryPage = lazy(() => import("@/features/gallery/page/GalleryPage"));
+const EventsPage = lazy(() => import("@/features/event/page/EventPage"));
+const BlogPage = lazy(() => import("@/features/blog/page/BlogPage"));
+const SettingsPage = lazy(() => import("@/features/settings/page/SettingPage"));
+const NotFoundPage = lazy(() => import("@/features/errors/NotFoundPage"));
 
-
-
-
-import { AdmissionsPage } from './components/pages/Adimission/AdmissionPage';
-import { ReviewsPage } from './components/pages/Review/ReviewPage';
-import { ProgramsPage } from './components/pages/programs/ProgramPage';
-import { GalleryPage } from './components/pages/gallery/GalleryPage';
-import { EventsPage } from './components/pages/event/EventPage';
-import { BlogPage } from './components/pages/blog/BlogPage';
-import { StaffPage } from './components/pages/staff/StaffPage';
+function Lazy({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<LoadingPage />}>{children}</Suspense>;
+}
 
 const router = createBrowserRouter([
-  { path: '/', element: <Navigate to="/admin" replace /> },
-  { path: '/login', element: <LoginPage /> },
-  
-  { path: '/forgot-password', element: <ForgotPasswordPage /> },
-  { path: '/verify-otp', element: <VerifyOtpPage /> },
-  { path: '/reset-password', element: <ResetPasswordPage /> },
+  { path: "/", element: <Navigate to="/admin" replace /> },
   {
-    path: '/admin',
+    path: "/login",
+    element: (
+      <Lazy>
+        <RedirectIfAuthenticated>
+          <LoginPage />
+        </RedirectIfAuthenticated>
+      </Lazy>
+    ),
+  },
+  {
+    path: "/forgot-password",
+    element: (
+      <Lazy>
+        <ForgotPasswordPage />
+      </Lazy>
+    ),
+  },
+  {
+    path: "/verify-otp",
+    element: (
+      <Lazy>
+        <VerifyOtpPage />
+      </Lazy>
+    ),
+  },
+  {
+    path: "/reset-password",
+    element: (
+      <Lazy>
+        <ResetPasswordPage />
+      </Lazy>
+    ),
+  },
+  {
+    path: "/admin",
     element: (
       <RequireAuth>
         <AppLayout />
       </RequireAuth>
     ),
     children: [
-      { index: true, element: <OverviewPage /> },
-      { path: 'admissions', element: <AdmissionsPage /> },
-      { path: 'staff', element: <StaffPage/> },
-      { path: 'reviews', element: <ReviewsPage /> },
-    
-      { path: 'programs', element: <ProgramsPage /> },
-      { path: 'gallery', element: <GalleryPage /> },
-      { path: 'events', element: <EventsPage /> },
-      { path: 'blog', element: <BlogPage /> },
-      { path: 'settings', element: <SettingsPage /> },
+      { index: true, element: <Lazy><OverviewPage /></Lazy> },
+      { path: "admissions", element: <Lazy><AdmissionsPage /></Lazy> },
+      { path: "staff", element: <Lazy><StaffPage /></Lazy> },
+      { path: "reviews", element: <Lazy><ReviewsPage /></Lazy> },
+      { path: "programs", element: <Lazy><ProgramsPage /></Lazy> },
+      { path: "gallery", element: <Lazy><GalleryPage /></Lazy> },
+      { path: "events", element: <Lazy><EventsPage /></Lazy> },
+      { path: "blog", element: <Lazy><BlogPage /></Lazy> },
+      { path: "settings", element: <Lazy><SettingsPage /></Lazy> },
     ],
   },
-  { path: '*', element: <NotFoundPage /> },
+  {
+    path: "*",
+    element: (
+      <Lazy>
+        <NotFoundPage />
+      </Lazy>
+    ),
+  },
 ]);
 
 export default function App() {
   return (
-    <AuthProvider>
-      
+    <ErrorBoundary>
+      <AuthProvider>
         <RouterProvider router={router} />
-     
-    </AuthProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

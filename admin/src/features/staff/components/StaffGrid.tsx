@@ -1,0 +1,72 @@
+import { Pencil, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { StatusBadge } from "@/components/Common/StatusBadge";
+import { getInitials } from "@/lib/utils/format";
+import { ROLE_GROUPS, ROLE_LABELS, type StaffUser } from "@/types/staff";
+
+export function StaffGrid({
+  records,
+  onEdit,
+  onRemove,
+}: {
+  records: StaffUser[];
+  onEdit: (record: StaffUser) => void;
+  onRemove: (record: StaffUser) => void;
+}) {
+  return (
+    <div className="staff-grid">
+      {records.map((record) => (
+        <article className="staff-card" key={record._id}>
+          <div className="staff-card-top">
+            <span className="group-tag">
+              {ROLE_GROUPS[record.role] ?? record.role}
+            </span>
+            <StatusBadge status={record.status} />
+          </div>
+
+          <div className="staff-avatar">
+            {record.image ? (
+              <img
+                src={record.image}
+                alt={record.fullName}
+                loading="lazy"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = "none";
+                }}
+              />
+            ) : (
+              getInitials(record.fullName)
+            )}
+          </div>
+
+          <h2>{record.fullName}</h2>
+          <p>{ROLE_LABELS[record.role] ?? record.role}</p>
+          {record.email && <p className="staff-email">{record.email}</p>}
+          {record.about && <p className="staff-bio">{record.about}</p>}
+
+          <div className="staff-card-bottom">
+            <div className="row-actions">
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={`Edit ${record.fullName}`}
+                onClick={() => onEdit(record)}
+              >
+                <Pencil size={16} />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="remove-button"
+                aria-label={`Remove ${record.fullName}`}
+                onClick={() => onRemove(record)}
+              >
+                <Trash2 size={16} />
+              </Button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  );
+}

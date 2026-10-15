@@ -1,11 +1,8 @@
-// src/types/event.ts
-
-export const EVENTS_KEY = "events";
+import type { Pagination } from "./common";
 
 export type EventStatus = "published" | "draft";
 export type EventWhenFilter = "All" | "upcoming" | "past";
 
-// ⬅ renamed from Event to EventRecord to avoid collision with the DOM Event
 export interface EventRecord {
   _id: string;
   title: string;
@@ -16,25 +13,6 @@ export interface EventRecord {
   status: EventStatus;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface Pagination {
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPrevPage: boolean;
-}
-
-export interface ListEventParams {
-  search?: string;
-  status?: "All" | EventStatus;
-  when?: EventWhenFilter;
-  from?: string;
-  to?: string;
-  page?: number;
-  limit?: number;
 }
 
 export interface ListEventsResponse {
@@ -51,6 +29,14 @@ export interface ListEventsResponse {
   };
 }
 
+export interface ListEventParams {
+  search?: string;
+  status?: "All" | EventStatus;
+  when?: EventWhenFilter;
+  page?: number;
+  limit?: number;
+}
+
 export interface CreateEventPayload {
   title: string;
   eventDate: string;
@@ -60,15 +46,4 @@ export interface CreateEventPayload {
   status?: EventStatus;
 }
 
-
-export interface EventDetails{
-  success:true,
-  data:EventRecord,
-}
-
-
 export type UpdateEventPayload = Partial<CreateEventPayload>;
-
-export interface UpdateEventStatusPayload {
-  status: EventStatus;
-}

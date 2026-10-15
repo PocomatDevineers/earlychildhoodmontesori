@@ -1,48 +1,57 @@
-import { Bell, UserRound } from 'lucide-react';
-import { Link, useLocation} from 'react-router-dom';
-import { SidebarTrigger } from '@/components/ui/sidebar';
+import { UserRound } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { SidebarTrigger } from "@/components/ui/sidebar";
+import { useAuth } from "@/lib/auth/AuthProvider";
+import { getGreeting } from "@/lib/utils/format";
 
-import { config, type Section } from '@/types/admin';
-import { useAuth } from '@/lib/auth';
+const SECTION_META: Record<string, { title: string; subtitle: string }> = {
+  overview: { title: "", subtitle: "Your school, organized in one place." },
+  admissions: {
+    title: "Admissions",
+    subtitle: "Review applications and update admission decisions.",
+  },
+  staff: {
+    title: "Staff & Teachers",
+    subtitle: "Manage admins, teachers, and operators.",
+  },
+  reviews: {
+    title: "Reviews",
+    subtitle: "Review parent feedback and approve testimonials.",
+  },
+  programs: {
+    title: "Programs",
+    subtitle: "Edit program details and monthly tuition.",
+  },
+  gallery: {
+    title: "Gallery",
+    subtitle: "Add school photos and organize gallery categories.",
+  },
+  events: {
+    title: "Events",
+    subtitle: "Plan upcoming school activities and events.",
+  },
+  blog: {
+    title: "Blog",
+    subtitle: "Write and manage school news and articles.",
+  },
+  settings: {
+    title: "Settings",
+    subtitle: "Update school details and your admin preferences.",
+  },
+};
 
-
-const validSections: Section[] = [
-  'overview', 'admissions', 'staff', 'reviews',
-  'programs', 'gallery', 'events', 'blog', 'settings',
-];
-
-function useSection(): Section {
+function useSectionKey(): string {
   const { pathname } = useLocation();
-  const part = pathname.replace(/^\/admin\/?/, '').split('/')[0] || 'overview';
-  return (validSections.includes(part as Section) ? part : 'overview') as Section;
+  const part = pathname.replace(/^\/admin\/?/, "").split("/")[0] || "overview";
+  return part in SECTION_META ? part : "overview";
 }
 
 export function AppHeader() {
-  const section = useSection();
-  const {user}=useAuth()
+  const section = useSectionKey();
+  const { user } = useAuth();
+  const meta = SECTION_META[section];
 
-
-  const greeting = (() => {
-    const hour = Number(
-      new Intl.DateTimeFormat('en', { hour: 'numeric', hour12: false, timeZone: 'Asia/Katmandu' })
-        .format(new Date()),
-    );
-    return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  })();
-
-  const title =
-    section === 'overview'
-      ? `${greeting}, ${user?.username}`
-      : section === 'settings'
-        ? 'Settings'
-        : config[section].title;
-
-  const subtitle =
-    section === 'overview'
-      ? 'Your school, organized in one place.'
-      : section === 'settings'
-        ? 'Update school details and your admin preferences.'
-        : config[section].description;
+  const title = section === "overview" ? `${getGreeting()}, ${user?.username ?? "Admin"}` : meta.title;
 
   return (
     <header className="workspace-header">
@@ -50,15 +59,14 @@ export function AppHeader() {
         <SidebarTrigger className="mobile-menu" />
         <div>
           <h1>{title}</h1>
-          <p>{subtitle}</p>
+          <p>{meta.subtitle}</p>
         </div>
       </div>
 
       <div className="header-tools">
-        
         <Link to="/admin/settings" className="account-button">
           <UserRound size={22} />
-          <span>{user?.role ?? user?.role}</span>
+          <span>{user?.role ?? "Admin"}</span>
         </Link>
       </div>
     </header>

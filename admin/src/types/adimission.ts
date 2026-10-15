@@ -1,28 +1,19 @@
-export interface ListAdmissionResponse {
-  applications: AdmissionApplication[];
-  counts: AdmissionCounts;
-}
+import type { Pagination } from "./common";
 
-export interface AdmissionCounts {
-  All: number;
-  Pending: number;
-  Reviewed: number;
-  Accepted: number;
-  Rejected: number;
-  Waitlisted: number;
-}
+export type AdmissionStatus =
+  | "Pending"
+  | "Reviewed"
+  | "Accepted"
+  | "Rejected"
+  | "Waitlisted";
 
-export interface AdmissionApplication {
-  _id: string;
-  childInfo: ChildInfo;
-  guardianInfo: GuardianInfo;
-  additionalInfo: AdditionalInfo;
-  status: AdmissionStatus;
-  submittedAt: string;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
+export const ADMISSION_STATUSES: readonly AdmissionStatus[] = [
+  "Pending",
+  "Reviewed",
+  "Accepted",
+  "Rejected",
+  "Waitlisted",
+] as const;
 
 export interface ChildInfo {
   fullName: string;
@@ -44,82 +35,42 @@ export interface AdditionalInfo {
   referralSource: string;
 }
 
-export type AdmissionStatus =
-  | "Pending"
-  | "Reviewed"
-  | "Accepted"
-  | "Rejected"
-  | "Waitlisted";
-
-export const ADMISSION_STATUSES: AdmissionStatus[] = [
-  "Pending",
-  "Reviewed",
-  "Accepted",
-  "Rejected",
-  "Waitlisted",
-];
-
-
-
-
-export interface CreateAdmissionPayload {
-  childInfo: {
-    fullName: string;
-    dateOfBirth: string;      // ISO date string
-    gender: string;
-    applyingForProgram: string;
-  };
-  guardianInfo: {
-    fullName: string;
-    phoneNumber: string;
-    email: string;
-    homeAddress: string;
-  };
-  additionalInfo: {
-    previousSchool: string;
-    medicalConditions: string;
-    referralSource: string;
-  };
-}
-
-export interface CreateAdmissionResponse {
+export interface AdmissionApplication {
   _id: string;
-  id: string;
-  childInfo: ChildInfo & { age?: number };
+  childInfo: ChildInfo;
   guardianInfo: GuardianInfo;
   additionalInfo: AdditionalInfo;
   status: AdmissionStatus;
   submittedAt: string;
   createdAt: string;
   updatedAt: string;
-  __v: number;
 }
 
-export interface CreateAdmissionEnvelop {
-  success: boolean;
-  message: string;
-  data: CreateAdmissionResponse;
+export interface AdmissionCounts extends Record<AdmissionStatus | "All", number> {}
+
+export interface ListAdmissionResponse {
+  applications: AdmissionApplication[];
+  counts: AdmissionCounts;
 }
 
+export interface ListAdmissionParams {
+  search?: string;
+  status?: AdmissionStatus;
+  program?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface CreateAdmissionPayload {
+  childInfo: ChildInfo;
+  guardianInfo: GuardianInfo;
+  additionalInfo: AdditionalInfo;
+}
 
 export interface UpdateAdmissionPayload {
-  childInfo?: {
-    fullName?: string;
-    dateOfBirth?: string;
-    gender?: string;
-    applyingForProgram?: string;
-  };
-  guardianInfo?: {
-    fullName?: string;
-    phoneNumber?: string;
-    email?: string;
-    homeAddress?: string;
-  };
-  additionalInfo?: {
-    previousSchool?: string;
-    medicalConditions?: string;
-    referralSource?: string;
-  };
+  childInfo?: Partial<ChildInfo>;
+  guardianInfo?: Partial<GuardianInfo>;
+  additionalInfo?: Partial<AdditionalInfo>;
 }
 
 export interface UpdateAdmissionStatusPayload {

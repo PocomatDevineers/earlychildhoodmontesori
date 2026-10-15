@@ -1,35 +1,20 @@
-// src/types/testimonial.ts
-
-export const KEY = "testimonials";
+import type { Pagination } from "./common";
 
 export type TestimonialStatus = "pending" | "approved" | "rejected";
+
+export const TESTIMONIAL_RELATIONSHIPS = ["Father", "Mother", "Guardian", "Other"] as const;
+export type TestimonialRelationship = (typeof TESTIMONIAL_RELATIONSHIPS)[number];
 
 export interface Testimonial {
   _id: string;
   parentName: string;
-  relationship: "Father" | "Mother" | "Guardian" | "Other";
+  relationship: TestimonialRelationship;
   testimonial: string;
   rating: number;
   status: TestimonialStatus;
   consentToPublish: boolean;
   createdAt: string;
   updatedAt: string;
-}
-
-export interface Pagination {
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPrevPage: boolean;
-}
-
-export interface ListTestimonialParams {
-  search?: string;
-  status?: "All" | TestimonialStatus;
-  page?: number;
-  limit?: number;
 }
 
 export interface ListTestimonialResponse {
@@ -40,19 +25,22 @@ export interface ListTestimonialResponse {
   filters: { search: string | null; status: string };
 }
 
-// ---------- Create ----------
+export interface ListTestimonialParams {
+  search?: string;
+  status?: "All" | TestimonialStatus;
+  page?: number;
+  limit?: number;
+}
+
 export interface CreateTestimonialPayload {
   parentName: string;
-  relationship: "Father" | "Mother" | "Guardian" | "Other";
+  relationship: TestimonialRelationship;
   testimonial: string;
   rating: number;
   consentToPublish: boolean;
 }
 
-// ---------- Update status ----------
+export type UpdateTestimonialPayload = Partial<CreateTestimonialPayload>;
 export interface UpdateTestimonialStatusPayload {
   status: TestimonialStatus;
 }
-
-// ---------- Update (partial) ----------
-export type UpdateTestimonialPayload = Partial<CreateTestimonialPayload>;

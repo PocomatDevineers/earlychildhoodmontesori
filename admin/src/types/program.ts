@@ -1,12 +1,7 @@
-// src/types/program.ts
+import type { Pagination } from "./common";
 
-// ---------- Query key ----------
-export const PROGRAMS_KEY = "programs";
-
-// ---------- Status ----------
 export type ProgramStatus = "published" | "draft";
 
-// ---------- Entity ----------
 export interface Program {
   _id: string;
   name: string;
@@ -16,27 +11,9 @@ export interface Program {
   noOfChildren: number;
   monthlyFee: number;
   description: string;
-  status: ProgramStatus;      // ⬅ was `string`, narrowed to the union
+  status: ProgramStatus;
   createdAt: string;
   updatedAt: string;
-}
-
-// ---------- Pagination ----------
-export interface Pagination {
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPrevPage: boolean;
-}
-
-// ---------- List ----------
-export interface ListProgramParams {
-  search?: string;
-  status?: "All" | ProgramStatus;
-  page?: number;
-  limit?: number;
 }
 
 export interface ListProgramsResponse {
@@ -47,7 +24,13 @@ export interface ListProgramsResponse {
   filters: { search: string | null; status: string };
 }
 
-// ---------- Create ----------
+export interface ListProgramParams {
+  search?: string;
+  status?: "All" | ProgramStatus;
+  page?: number;
+  limit?: number;
+}
+
 export interface CreateProgramPayload {
   name: string;
   ageRange: string;
@@ -56,13 +39,7 @@ export interface CreateProgramPayload {
   noOfChildren: number;
   monthlyFee: number;
   description: string;
-  status?: ProgramStatus;    // optional — server defaults to "draft"
+  status?: ProgramStatus;
 }
 
-// ---------- Update (partial) ----------
 export type UpdateProgramPayload = Partial<CreateProgramPayload>;
-
-// ---------- Update status ----------
-export interface UpdateProgramStatusPayload {
-  status: ProgramStatus;
-}

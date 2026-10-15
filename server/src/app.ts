@@ -16,6 +16,7 @@ import photoRouter from "./routes/photo.route.js";
 import eventRouter from "./routes/event.route.js";
 import blogRouter from "./routes/blog.route.js";
 import ResetPasswordRouter from "./routes/passwordReset.route.js";
+import StatsRouter from "./routes/adminStats.route.js";
 
 
 export function createApp() {
@@ -63,12 +64,13 @@ export function createApp() {
 
   app.use("/api/auth", authRouter);
   app.use("/api/staff", stafRouter);
-  app.use("/api/addmission", applicationRouter);
+  app.use("/api/admission", applicationRouter);
   app.use("/api/testimonial", testimonialRouter);
   app.use("/api/programs", programRouter);
   app.use("/api/photo", photoRouter);
   app.use("/api/events", eventRouter);
   app.use("/api/blog", blogRouter);
+  app.use("/api/admin",StatsRouter)
   app.use("/api/auth-password-reset",ResetPasswordRouter)
 
   app.use(notFoundHandler);

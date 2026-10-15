@@ -1,43 +1,37 @@
-// src/types/photo.ts
+import type { Pagination } from "./common";
 
-// ---------- Query key ----------
-export const PHOTOS_KEY = "photos";
-
-// ---------- Enums ----------
-export type PhotoCategory =
-  | "classroom"
-  | "activities"
-  | "outdoors"
-  | "graduation"
-  | "events"
-  | "cultural"
+export const PHOTO_CATEGORIES = [
+  "classroom",
+  "activities",
+  "outdoors",
+  "graduation",
+  "events",
+  "cultural",
+] as const;
+export type PhotoCategory = (typeof PHOTO_CATEGORIES)[number];
 
 export type PhotoStatus = "draft" | "published";
 
-// ---------- Entity (matches server response) ----------
 export interface Photo {
   _id: string;
   title: string;
   category: PhotoCategory;
   imageDescription: string;
   status: PhotoStatus;
-  image: string;            // Cloudinary secure_url
-  imagePublicId: string;    // Cloudinary public_id (for deletes / replaces)
+  image: string;
+  imagePublicId: string;
   createdAt: string;
   updatedAt: string;
 }
 
-// ---------- Pagination ----------
-export interface Pagination {
-  total: number;
-  page: number;
-  limit: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPrevPage: boolean;
+export interface ListPhotosResponse {
+  success: boolean;
+  message: string;
+  data: Photo[];
+  pagination: Pagination;
+  filters: { search: string | null; category: string; status: string };
 }
 
-// ---------- List ----------
 export interface ListPhotoParams {
   search?: string;
   category?: "All" | PhotoCategory;
@@ -46,28 +40,14 @@ export interface ListPhotoParams {
   limit?: number;
 }
 
-export interface ListPhotosResponse {
-  success: boolean;
-  message: string;
-  data: Photo[];
-  pagination: Pagination;
-  filters: {
-    search: string | null;
-    category: string;
-    status: string;
-  };
-}
-
-// ---------- Create (multipart — `image` sent as File, rest as text) ----------
 export interface CreatePhotoPayload {
   title: string;
   category: PhotoCategory;
   imageDescription: string;
-  status?: PhotoStatus;         // server defaults to "draft"
-  image: File;                  // attached as `image` field in FormData
+  status?: PhotoStatus;
+  image: File;
 }
 
-// ---------- Update metadata (JSON, no file) ----------
 export interface UpdatePhotoPayload {
   title?: string;
   category?: PhotoCategory;
@@ -75,7 +55,6 @@ export interface UpdatePhotoPayload {
   status?: PhotoStatus;
 }
 
-// ---------- Replace image (multipart — only `image`) ----------
 export interface ReplacePhotoImagePayload {
   image: File;
 }

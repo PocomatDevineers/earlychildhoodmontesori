@@ -1,24 +1,38 @@
 import {
-  Select, SelectTrigger, SelectValue, SelectContent, SelectItem,
-} from '@/components/ui/select';
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export function Choice({
-  value, options, onChange, label, id,
+  value,
+  options,
+  onChange,
+  label,
+  id,
+  labels,
+  className,
 }: {
   value: string;
-  options: string[];
+  options: readonly string[];
   onChange: (value: string) => void;
   label: string;
   id?: string;
+  labels?: Record<string, string>;
+  className?: string;
 }) {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger id={id} className="choice" aria-label={label}>
+      <SelectTrigger id={id} className={className ?? "choice"} aria-label={label}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent position="popper">
-        {options.map((option) => (
-          <SelectItem key={option} value={option}>{option}</SelectItem>
+        {options.map((opt) => (
+          <SelectItem key={opt} value={opt}>
+            {labels?.[opt] ?? opt}
+          </SelectItem>
         ))}
       </SelectContent>
     </Select>
