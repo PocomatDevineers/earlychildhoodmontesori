@@ -1,3 +1,4 @@
+// src/features/staff/pages/StaffPage.tsx
 import { useEffect, useState } from "react";
 import { Plus, RefreshCw, Search } from "lucide-react";
 import { toast } from "sonner";
@@ -12,8 +13,9 @@ import { CardGridSkeleton } from "@/components/Common/Skeleton";
 import { qk } from "@/lib/query/keys";
 
 import {
-  ROLE_GROUPS,
   STAFF_STATUSES,
+  type StaffGroup,
+  type StaffStatus,
   type StaffUser,
 } from "@/types/staff";
 
@@ -23,15 +25,31 @@ import {
   useListStaff,
   useUpdateStaff,
 } from "../hook/useStaff";
-import { StaffEditor, StaffEditorValues } from "../components/StaffEditor";
+import {
+  StaffEditor,
+  type StaffEditorValues,
+} from "../components/StaffEditor";
 import { StaffGrid } from "../components/StaffGrid";
 import { StaffDeleteDialog } from "../components/StaffDeleteDialoug";
 
 
-const TEAM_TABS = ["All", "Admins", "Teachers", "Operators"] as const;
-type TeamTab = (typeof TEAM_TABS)[number];
+// ─────────────────────────────────────────────────────────────
+// Local UI filter types — "All" is a UI-only concept
+// ─────────────────────────────────────────────────────────────
+type TeamTab = "All" | StaffGroup;
+type StatusFilter = "All" | StaffStatus;
 
-const STATUS_FILTERS = ["All", ...STAFF_STATUSES];
+const TEAM_TABS: readonly TeamTab[] = [
+  "All",
+  "Admins",
+  "Teachers",
+  "Operators",
+] as const;
+
+const STATUS_FILTERS: readonly StatusFilter[] = [
+  "All",
+  ...STAFF_STATUSES,
+] as const;
 
 export default function StaffPage() {
   const qc = useQueryClient();
@@ -45,14 +63,16 @@ export default function StaffPage() {
 
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState<StatusFilter>("All");
   const [team, setTeam] = useState<TeamTab>("All");
 
+  // ─── Debounce search ───
   useEffect(() => {
     const t = setTimeout(() => setDebouncedSearch(search.trim()), 350);
     return () => clearTimeout(t);
   }, [search]);
 
+  // ─── Query — narrow "All" → undefined at the API boundary ───
   const { data, isLoading, isFetching } = useListStaff({
     search: debouncedSearch || undefined,
     role: team !== "All" ? team : undefined,
@@ -70,11 +90,13 @@ export default function StaffPage() {
   const hasFilter =
     debouncedSearch !== "" || filter !== "All" || team !== "All";
 
+  // ─── Refresh ───
   const refresh = () => {
     qc.invalidateQueries({ queryKey: qk.staff.root });
     toast.success("Refreshed");
   };
 
+  // ─── Create / Update ───
   const handleSave = (values: StaffEditorValues) => {
     if (editing) {
       updateStaff.mutate(
@@ -124,6 +146,7 @@ export default function StaffPage() {
     );
   };
 
+  // ─── Delete ───
   const handleRemove = () => {
     if (!remove) return;
     deleteStaff.mutate(remove._id, { onSuccess: () => setRemove(null) });
@@ -147,8 +170,8 @@ export default function StaffPage() {
         <div className="toolbar-actions">
           <Choice
             value={filter}
-            options={STATUS_FILTERS}
-            onChange={setFilter}
+            options={[...STATUS_FILTERS]}
+            onChange={(v) => setFilter(v as StatusFilter)}
             label="Filter by status"
           />
           <Button
@@ -158,7 +181,10 @@ export default function StaffPage() {
             aria-label="Refresh staff"
             disabled={isFetching}
           >
-            <RefreshCw size={18} className={isFetching ? "animate-spin" : ""} />
+            <RefreshCw
+              size={18}
+              className={isFetching ? "animate-spin" : ""}
+            />
           </Button>
           <Button
             className="primary-button"
@@ -194,10 +220,7 @@ export default function StaffPage() {
       </div>
 
       {isLoading ? (
-        <CardGridSkeleton
-          count={6}
-          cols="sm:grid-cols-2 lg:grid-cols-3"
-        />
+        <CardGridSkeleton count={6} cols="sm:grid-cols-2 lg:grid-cols-3" />
       ) : records.length === 0 ? (
         <EmptyState
           title={hasFilter ? "No matching members" : "No team members yet"}

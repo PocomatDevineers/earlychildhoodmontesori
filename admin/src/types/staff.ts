@@ -1,8 +1,10 @@
+// src/types/staff.ts
+
+// ─────────────────────────────────────────────────────────────
+// Roles
+// ─────────────────────────────────────────────────────────────
 export const STAFF_ROLES = ["ADMIN", "TEACHER", "OPERATOR"] as const;
 export type StaffRole = (typeof STAFF_ROLES)[number];
-
-export const STAFF_STATUSES = ["Active", "Inactive"] as const;
-export type StaffStatus = (typeof STAFF_STATUSES)[number];
 
 export const ROLE_LABELS: Record<StaffRole, string> = {
   ADMIN: "Admin",
@@ -16,6 +18,27 @@ export const ROLE_GROUPS: Record<StaffRole, "Admins" | "Teachers" | "Operators">
   OPERATOR: "Operators",
 };
 
+// ─────────────────────────────────────────────────────────────
+// Statuses
+// ─────────────────────────────────────────────────────────────
+export const STAFF_STATUSES = ["Active", "Inactive"] as const;
+export type StaffStatus = (typeof STAFF_STATUSES)[number];
+
+// ─────────────────────────────────────────────────────────────
+// Team groups — the "role" values the API understands
+// (no "All"; "All" is a UI-only concept)
+// ─────────────────────────────────────────────────────────────
+export type StaffGroup = "Admins" | "Teachers" | "Operators";
+
+export const STAFF_GROUPS: readonly StaffGroup[] = [
+  "Admins",
+  "Teachers",
+  "Operators",
+] as const;
+
+// ─────────────────────────────────────────────────────────────
+// Entity
+// ─────────────────────────────────────────────────────────────
 export interface StaffUser {
   _id: string;
   fullName: string;
@@ -41,12 +64,18 @@ export interface ListStaffResponse {
   counts: StaffCounts;
 }
 
+// ─────────────────────────────────────────────────────────────
+// API params — no "All" values; omit the param to skip filtering
+// ─────────────────────────────────────────────────────────────
 export interface ListStaffParams {
   search?: string;
-  role?: "All" | "Admins" | "Teachers" | "Operators";
-  status?: "All" | StaffStatus;
+  role?: StaffGroup;
+  status?: StaffStatus;
 }
 
+// ─────────────────────────────────────────────────────────────
+// Create / Update inputs
+// ─────────────────────────────────────────────────────────────
 export interface CreateStaffInput {
   fullName: string;
   email: string;
@@ -67,6 +96,9 @@ export interface UpdateStaffInput {
   password?: string;
 }
 
+// ─────────────────────────────────────────────────────────────
+// Helpers
+// ─────────────────────────────────────────────────────────────
 export function roleRequiresPassword(role: string): boolean {
   return role.trim().toUpperCase() === "ADMIN";
 }
