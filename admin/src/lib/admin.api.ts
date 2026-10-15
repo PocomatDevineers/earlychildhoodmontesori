@@ -1,11 +1,12 @@
 import { CreateStaffInput, StaffUser } from "@/types/staff";
 import { api } from "./api";
-import { ListAdmissionResponse } from "@/types/adimission";
+import { AdmissionApplication, ListAdmissionResponse, UpdateAdmissionPayload, UpdateAdmissionStatusPayload } from "@/types/adimission";
 import { CreateTestimonialPayload, Testimonial, UpdateTestimonialPayload, UpdateTestimonialStatusPayload } from "@/types/testimonial";
 import { CreateProgramPayload, Program, UpdateProgramPayload, UpdateProgramStatusPayload } from "@/types/program";
 import { CreatePhotoPayload, Photo, ReplacePhotoImagePayload, UpdatePhotoPayload } from "@/types/photo";
 import { CreateEventPayload, EventRecord, UpdateEventPayload } from "@/types/event";
 import { Blog, CreateBlogPayload, ReplaceBlogImagePayload, UpdateBlogPayload } from "@/types/blog";
+import { ForgotPasswordInput, MessageResponse, ResetOtpData, ResetPasswordInput, VerifyResetOtpEnvelope, VerifyResetOtpInput} from "@/types/auth";
 
 export interface Envelop<T> {
   success: boolean;
@@ -23,28 +24,105 @@ export const createStaffRequest = async (
   input: CreateStaffInput,
 ): Promise<StaffUser> => {
   const form = new FormData();
+
+  // Always-present fields
   form.append("fullName", input.fullName);
   form.append("email", input.email);
-  form.append("password", input.password);
   form.append("role", input.role);
   form.append("about", input.about);
   form.append("status", input.status);
-  form.append("image", input.image);
 
-  const { data } = await api.post<Envelop<{ staff: StaffUser }>>("/staff", form, {
-    headers: { "Content-Type": "multipart/form-data" },
-  });
+  // Image — required for create
+  if (input.image) {
+    form.append("image", input.image);
+  }
+
+  // Password — ONLY for ADMIN role, and only if actually provided.
+  // Never append empty/undefined values: FormData coerces them to the
+  // literal strings "undefined" / "null" / "", which the backend rejects.
+  const isAdmin = input.role?.trim().toUpperCase() === "ADMIN";
+  if (isAdmin && input.password && input.password.trim() !== "") {
+    form.append("password", input.password);
+  }
+
+  const { data } = await api.post<Envelop<{ staff: StaffUser }>>(
+    "/staff",
+    form,
+    { headers: { "Content-Type": "multipart/form-data" } },
+  );
   return data.data.staff;
 };
 
 
 
+// ================ reset password request start from here ===================
+/** POST /auth-password-reset/forgot-password */
+export async function forgotPasswordRequest(
+  input: ForgotPasswordInput,
+): Promise<MessageResponse> {
+  const { data } = await api.post<MessageResponse>(
+    "/auth-password-reset/forgot-password",
+    input,
+  );
+  return data;
+}
+
+/** POST /auth-password-reset/verify-reset-otp */
+export async function verifyResetOtpRequest(
+  input: VerifyResetOtpInput,
+): Promise<ResetOtpData> {
+
+  console.log(input)
+  const { data } = await api.post<VerifyResetOtpEnvelope>(
+    "/auth-password-reset/verify-reset-otp",
+    input,
+  );
+  return data.data;
+}
+
+/** POST /auth-password-reset/reset-password */
+export async function resetPasswordRequest(
+  input: ResetPasswordInput,
+): Promise<MessageResponse> {
+  const { data } = await api.post<MessageResponse>(
+    "/auth-password-reset/reset-password",
+    input,
+  );
+  return data;
+}
+
+
+
+// 
 export const ListAddmissionRecordsRequest = async (
   params: LisAdmissionParams = {}
 ): Promise<ListAdmissionResponse> => {
   const { data } = await api.get<Envelop<ListAdmissionResponse>>(
     "/addmission/all-adimission",
     { params }
+  );
+  return data.data;
+};
+
+
+export const updateAdmissionRequest = async (
+  id: string,
+  payload: UpdateAdmissionPayload,
+): Promise<AdmissionApplication> => {
+  const { data } = await api.patch<Envelop<AdmissionApplication>>(
+    `/addmission/update/${id}`,
+    payload,
+  );
+  return data.data;
+};
+
+export const updateAdmissionStatusRequest = async (
+  id: string,
+  payload: UpdateAdmissionStatusPayload,
+): Promise<AdmissionApplication> => {
+  const { data } = await api.patch<Envelop<AdmissionApplication>>(
+    `/addmission/update/${id}/status`,
+    payload,
   );
   return data.data;
 };

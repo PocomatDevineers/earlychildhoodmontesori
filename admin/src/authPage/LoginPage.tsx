@@ -8,7 +8,9 @@ import type { ApiError } from "@/lib/api";
 export function LoginPage() {
   const { user, login, isLoading } = useAuth();
   const location = useLocation();
-  const from = (location.state as { from?: { pathname: string } } | null)?.from?.pathname ?? "/admin";
+  const from =
+    (location.state as { from?: { pathname: string } } | null)?.from?.pathname ??
+    "/admin";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -16,9 +18,7 @@ export function LoginPage() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  // Already logged in → go to dashboard
   if (user) return <Navigate to={from} replace />;
-  // Don't flash the form before /me resolves
   if (isLoading) return null;
 
   async function submit(event: FormEvent) {
@@ -40,7 +40,12 @@ export function LoginPage() {
       {/* …orbs unchanged… */}
       <div className="login-layout">
         <section className="login-brand" aria-label="Early Childhood Montessori">
-          <img src="/assets/school-logo.jpg" alt="Early Childhood Education Centre, Pokhara" width={390} height={390} />
+          <img
+            src="/assets/school-logo.jpg"
+            alt="Early Childhood Education Centre, Pokhara"
+            width={390}
+            height={390}
+          />
           <h1>Early Childhood</h1>
           <p>Montessori</p>
         </section>
@@ -49,7 +54,9 @@ export function LoginPage() {
 
         <section className="login-card">
           <h2>ADMIN Portal</h2>
-          <p className="login-welcome">Welcome back. Sign in to your school workspace.</p>
+          <p className="login-welcome">
+            Welcome back. Sign in to your school workspace.
+          </p>
 
           <form onSubmit={submit}>
             <div className="login-field">
@@ -91,9 +98,39 @@ export function LoginPage() {
               </div>
             </div>
 
-            {error && <p className="login-error" role="alert">{error}</p>}
+            {/* 👇 ADD THIS: forgot password link */}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                marginTop: -4,
+                marginBottom: 14,
+              }}
+            >
+              <Link
+                to="/forgot-password"
+                className="forgot-password"
+                style={{
+                  fontSize: 13,
+                  color: "#5b6b85",
+                  textDecoration: "none",
+                }}
+              >
+                Forgot password?
+              </Link>
+            </div>
 
-            <button className="login-button" type="submit" disabled={submitting}>
+            {error && (
+              <p className="login-error" role="alert">
+                {error}
+              </p>
+            )}
+
+            <button
+              className="login-button"
+              type="submit"
+              disabled={submitting}
+            >
               {submitting ? "Signing in…" : "Log in"}
             </button>
           </form>

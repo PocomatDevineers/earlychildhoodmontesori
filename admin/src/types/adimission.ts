@@ -100,3 +100,28 @@ export interface CreateAdmissionEnvelop {
   message: string;
   data: CreateAdmissionResponse;
 }
+
+
+export interface UpdateAdmissionPayload {
+  childInfo?: {
+    fullName?: string;
+    dateOfBirth?: string;
+    gender?: string;
+    applyingForProgram?: string;
+  };
+  guardianInfo?: {
+    fullName?: string;
+    phoneNumber?: string;
+    email?: string;
+    homeAddress?: string;
+  };
+  additionalInfo?: {
+    previousSchool?: string;
+    medicalConditions?: string;
+    referralSource?: string;
+  };
+}
+
+export interface UpdateAdmissionStatusPayload {
+  status: AdmissionStatus;
+}

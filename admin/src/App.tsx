@@ -12,7 +12,7 @@ import { OverviewPage } from '@/components/pages/overview/OverviewPage';
 import { SettingsPage } from '@/components/pages/SettingsPage';
 import { NotFoundPage } from '@/components/pages/NotFoundPage/NotFoundPage';
 
-import { StaffPage } from './components/pages/StaffPage';
+
 
 
 import { AdmissionsPage } from './components/pages/Adimission/AdmissionPage';
@@ -21,10 +21,12 @@ import { ProgramsPage } from './components/pages/programs/ProgramPage';
 import { GalleryPage } from './components/pages/gallery/GalleryPage';
 import { EventsPage } from './components/pages/event/EventPage';
 import { BlogPage } from './components/pages/blog/BlogPage';
+import { StaffPage } from './components/pages/staff/StaffPage';
 
 const router = createBrowserRouter([
   { path: '/', element: <Navigate to="/admin" replace /> },
   { path: '/login', element: <LoginPage /> },
+  
   { path: '/forgot-password', element: <ForgotPasswordPage /> },
   { path: '/verify-otp', element: <VerifyOtpPage /> },
   { path: '/reset-password', element: <ResetPasswordPage /> },
@@ -38,7 +40,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <OverviewPage /> },
       { path: 'admissions', element: <AdmissionsPage /> },
-      { path: 'staff', element: <StaffPage /> },
+      { path: 'staff', element: <StaffPage/> },
       { path: 'reviews', element: <ReviewsPage /> },
     
       { path: 'programs', element: <ProgramsPage /> },

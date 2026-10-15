@@ -141,6 +141,8 @@ export async function updateStaff(req: Request, res: Response): Promise<void> {
   const { id } = req.params as unknown as StaffIdParam;
   const body = req.body as UpdateStaffInput;
 
+  console.log(id);
+
   const staff = await Staff.findOne({ _id: id, deletedAt: null }).select(
     "+passwordHash"
   );

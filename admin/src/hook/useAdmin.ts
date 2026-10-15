@@ -1,15 +1,16 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import type { ApiError } from "@/lib/api";
-import type { CreateStaffInput, StaffUser } from "@/types/staff";
-import { createBlogRequest, createEventRequest, createPhotoRequest, createProgramRequest, createStaffRequest, createTestimonialRequest, deleteAdmissionRequest, deleteBlogRequest, deleteEventRequest, deletePhotoRequest, deleteProgramRequest, deleteTestimonialRequest, LisAdmissionParams, ListAddmissionRecordsRequest, replaceBlogImageRequest, replacePhotoImageRequest, updadteProgramRequest, updateBlogRequest, updateEventRequest, updatePhotoRequest, updateTestimonialRequest, updateTestimonialStatusRequest } from "@/lib/admin.api";
-import { ListAdmissionResponse } from "@/types/adimission";
+import { api, type ApiError } from "@/lib/api";
+import { STAFF_KEY, type CreateStaffInput, type StaffUser, type UpdateStaffInput } from "@/types/staff";
+import { createBlogRequest, createEventRequest, createPhotoRequest, createProgramRequest, createStaffRequest, createTestimonialRequest, deleteAdmissionRequest, deleteBlogRequest, deleteEventRequest, deletePhotoRequest, deleteProgramRequest, deleteTestimonialRequest, forgotPasswordRequest, LisAdmissionParams, ListAddmissionRecordsRequest, replaceBlogImageRequest, replacePhotoImageRequest, resetPasswordRequest, updadteProgramRequest, updateAdmissionRequest, updateAdmissionStatusRequest, updateBlogRequest, updateEventRequest, updatePhotoRequest, updateTestimonialRequest, updateTestimonialStatusRequest, verifyResetOtpRequest } from "@/lib/admin.api";
+import { AdmissionApplication, ListAdmissionResponse, UpdateAdmissionPayload, UpdateAdmissionStatusPayload } from "@/types/adimission";
 import { CreateTestimonialPayload, KEY, Testimonial, UpdateTestimonialPayload, UpdateTestimonialStatusPayload } from "@/types/testimonial";
 import { CreateProgramPayload, Program, PROGRAMS_KEY, UpdateProgramPayload } from "@/types/program";
 import { CreatePhotoPayload, Photo, PHOTOS_KEY, ReplacePhotoImagePayload, UpdatePhotoPayload } from "@/types/photo";
 import { CreateEventPayload, EventRecord, EVENTS_KEY, UpdateEventPayload } from "@/types/event";
 import { Blog, BLOGS_KEY, CreateBlogPayload, ReplaceBlogImagePayload, UpdateBlogPayload } from "@/types/blog";
+import { ForgotPasswordInput, MessageResponse, ResetOtpData, ResetPasswordInput, VerifyResetOtpInput} from "@/types/auth";
 
 export const admissionKeys = {
   all: ["admission", "admin"] as const,
@@ -17,6 +18,54 @@ export const admissionKeys = {
     [...admissionKeys.all, params] as const,
 };
 
+
+
+// ================ reset password start from here =================
+export function useForgotPassword() {
+  return useMutation<MessageResponse, ApiError, ForgotPasswordInput>({
+    mutationFn: forgotPasswordRequest,
+    onSuccess: (res) => {
+      toast.success(res.message ?? "Verification code sent");
+    },
+    onError: (err) => {
+      toast.error(err.message ?? "Failed to send verification code");
+    },
+  });
+}
+
+export function useVerifyResetOtp() {
+  return useMutation<ResetOtpData, ApiError, VerifyResetOtpInput>({
+    mutationFn: verifyResetOtpRequest,
+    onSuccess: () => {
+      toast.success("Code verified");
+    },
+    onError: (err) => {
+      toast.error(err.message ?? "Invalid or expired code");
+    },
+  });
+}
+
+export function useResetPassword() {
+  return useMutation<MessageResponse, ApiError, ResetPasswordInput>({
+    mutationFn: resetPasswordRequest,
+    onSuccess: (res) => {
+      toast.success(res.message ?? "Password reset successful");
+    },
+    onError: (err) => {
+      toast.error(err.message ?? "Failed to reset password");
+    },
+  });
+}
+
+
+
+
+
+
+
+
+
+// =================== staff apis start from here =============================
 
 export function useCreateStaff() {
   const qc = useQueryClient();
@@ -31,12 +80,96 @@ export function useCreateStaff() {
 }
 
 
+export function useUpdateStaff() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, input }: { id: string; input: UpdateStaffInput }) => {
+      const form = new FormData();
+      if (input.fullName !== undefined) form.append('fullName', input.fullName);
+      if (input.email !== undefined) form.append('email', input.email);
+      if (input.role !== undefined) form.append('role', input.role);
+      if (input.about !== undefined) form.append('about', input.about);
+      if (input.status !== undefined) form.append('status', input.status);
+      if (input.image) form.append('image', input.image);
+      if (input.password) form.append('password', input.password);
+
+      const { data } = await api.patch(`/staff/update/${id}`, form, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      return data.data as StaffUser;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: [STAFF_KEY] });
+      toast.success('Team member updated');
+    },
+    onError: (err: any) => {
+      toast.error(err?.response?.data?.message ?? 'Failed to update team member');
+    },
+  });
+}
+
+
+
+export function useDeleteStaff() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { data } = await api.delete(`/staff/delete/${id}`);
+      return data;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: [STAFF_KEY] });
+      toast.success('Team member removed');
+    },
+    onError: (err: any) => {
+      toast.error(err?.response?.data?.message ?? 'Failed to remove team member');
+    },
+  });
+}
+
+
+
+// ================== Adimission apis start from here ======================================
+
 export function useListAdimission(params: LisAdmissionParams = {}) {
   return useQuery<ListAdmissionResponse, ApiError>({
     queryKey: ['adimission', "admin", params],
     queryFn: () => ListAddmissionRecordsRequest(params),
     staleTime: 30_000,
     placeholderData: keepPreviousData,
+  });
+}
+
+
+export function useUpdateAdmission() {
+  const qc = useQueryClient();
+  return useMutation<
+    AdmissionApplication,
+    ApiError,
+    { id: string; payload: UpdateAdmissionPayload }
+  >({
+    mutationFn: ({ id, payload }) => updateAdmissionRequest(id, payload),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: admissionKeys.all });
+      toast.success("Application updated");
+    },
+    onError: (err) => toast.error(err.message ?? "Failed to update application"),
+  });
+}
+
+export function useUpdateAdmissionStatus() {
+  const qc = useQueryClient();
+  return useMutation<
+    AdmissionApplication,
+    ApiError,
+    { id: string; payload: UpdateAdmissionStatusPayload }
+  >({
+    mutationFn: ({ id, payload }) => updateAdmissionStatusRequest(id, payload),
+    onSuccess: (_data, vars) => {
+      qc.invalidateQueries({ queryKey: admissionKeys.all });
+      toast.success(`Status set to ${vars.payload.status}`);
+    },
+    onError: (err) => toast.error(err.message ?? "Failed to update status"),
   });
 }
 

@@ -30,7 +30,7 @@ stafRouter.get(
 
 // ---- Update ----
 stafRouter.patch(
-  "/updadte/:id",
+  "/update/:id",
   requireAuth,
   requireRole("ADMIN"),
   validate({ params: staffIdParamSchema }),

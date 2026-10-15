@@ -15,6 +15,7 @@ import programRouter from "./routes/program.route.js";
 import photoRouter from "./routes/photo.route.js";
 import eventRouter from "./routes/event.route.js";
 import blogRouter from "./routes/blog.route.js";
+import ResetPasswordRouter from "./routes/passwordReset.route.js";
 
 
 export function createApp() {
@@ -68,6 +69,7 @@ export function createApp() {
   app.use("/api/photo", photoRouter);
   app.use("/api/events", eventRouter);
   app.use("/api/blog", blogRouter);
+  app.use("/api/auth-password-reset",ResetPasswordRouter)
 
   app.use(notFoundHandler);
   app.use(errorHandler);

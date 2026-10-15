@@ -9,10 +9,10 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import type { Event } from "@/types/event";
+import type { EventRecord } from "@/types/event";
 import { useDeleteEvent, useUpdateEvent } from "@/hook/useAdmin";
 
-const statusClass: Record<Event["status"], string> = {
+const statusClass: Record<EventRecord["status"], string> = {
   published: "badge badge--approved",
   draft: "badge badge--pending",
 };
@@ -35,7 +35,7 @@ export function EventCard({
   onView,
   onEdit,
 }: {
-  event: Event;
+  event: EventRecord;
   onView: () => void;
   onEdit: () => void;
 }) {

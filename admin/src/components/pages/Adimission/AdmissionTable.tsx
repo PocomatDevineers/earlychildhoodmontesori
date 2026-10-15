@@ -1,5 +1,4 @@
-import { Eye, Pencil, Trash2 } from "lucide-react";
-
+import { Eye, Pencil, Trash2, ChevronDown } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -9,8 +8,15 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { AdmissionApplication } from "@/types/adimission";
+
+import {
+  AdmissionApplication,
+  AdmissionStatus,
+  ADMISSION_STATUSES,
+} from "@/types/adimission";
 import { AdmissionStatusBadge } from "./AdimissionStatusBadge";
+import { cn } from "@/lib/utils";
+import { Dropdown, DropdownContent, DropdownItem, DropdownTrigger } from "@/components/ui/dropdown";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", {
@@ -38,26 +44,41 @@ const HEADERS = [
   "Actions",
 ];
 
+const statusDot: Record<AdmissionStatus, string> = {
+  Pending: "bg-amber-500",
+  Reviewed: "bg-blue-500",
+  Accepted: "bg-emerald-500",
+  Rejected: "bg-rose-500",
+  Waitlisted: "bg-violet-500",
+};
+
 export function AdmissionTable({
   applications,
   onView,
   onEdit,
   onRemove,
+  onStatusChange,
+  isUpdatingStatus,
 }: {
   applications: AdmissionApplication[];
   onView: (app: AdmissionApplication) => void;
   onEdit: (app: AdmissionApplication) => void;
   onRemove: (app: AdmissionApplication) => void;
+  onStatusChange: (app: AdmissionApplication, status: string) => void;
+  isUpdatingStatus?: boolean;
 }) {
   return (
-    <section className="panel records-table">
+    <section className="panel records-table overflow-hidden rounded-xl border border-border bg-card">
       <Table>
         <TableHeader>
-          <TableRow className="border-b-gray-200">
+          <TableRow className="border-b-border bg-muted/40 hover:bg-muted/40">
             {HEADERS.map((label, i) => (
               <TableHead
                 key={label}
-                className={i === HEADERS.length - 1 ? "text-right" : ""}
+                className={cn(
+                  "text-xs font-semibold uppercase tracking-wider text-muted-foreground",
+                  i === HEADERS.length - 1 && "text-right",
+                )}
               >
                 {label}
               </TableHead>
@@ -66,7 +87,10 @@ export function AdmissionTable({
         </TableHeader>
         <TableBody>
           {applications.map((app) => (
-            <TableRow key={app._id} className="group">
+            <TableRow
+              key={app._id}
+              className="group border-b-border/50 transition-colors hover:bg-muted/30"
+            >
               {/* Applicant */}
               <TableCell>
                 <div className="flex items-center gap-3">
@@ -76,7 +100,7 @@ export function AdmissionTable({
                   <div className="min-w-0">
                     <button
                       type="button"
-                      className="table-record-name block truncate text-left"
+                      className="table-record-name block truncate text-left font-medium hover:text-primary hover:underline"
                       onClick={() => onView(app)}
                     >
                       {app.childInfo.fullName}
@@ -113,9 +137,45 @@ export function AdmissionTable({
                 </span>
               </TableCell>
 
-              {/* Status */}
+              {/* Status with custom dropdown */}
               <TableCell>
-                <AdmissionStatusBadge status={app.status} />
+                <Dropdown>
+                  <DropdownTrigger
+                    disabled={isUpdatingStatus}
+                    className={cn(
+                      "group/status gap-1.5 rounded-full border px-1 py-0.5 transition-all",
+                      "hover:border-primary/40 hover:bg-primary/5",
+                      "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                    )}
+                  >
+                    <AdmissionStatusBadge status={app.status} />
+                    <ChevronDown
+                      size={12}
+                      className="mr-1 text-muted-foreground opacity-0 transition-opacity group-hover/status:opacity-100"
+                    />
+                  </DropdownTrigger>
+
+                  <DropdownContent align="start" className="w-44">
+                    {ADMISSION_STATUSES.map((s) => (
+                      <DropdownItem
+                        key={s}
+                        disabled={s === app.status}
+                        onClick={() => onStatusChange(app, s)}
+                        className="justify-start"
+                      >
+                        <span
+                          className={cn("size-2 rounded-full", statusDot[s])}
+                        />
+                        <span>{s}</span>
+                        {s === app.status && (
+                          <span className="ml-auto text-xs text-muted-foreground">
+                            Current
+                          </span>
+                        )}
+                      </DropdownItem>
+                    ))}
+                  </DropdownContent>
+                </Dropdown>
               </TableCell>
 
               {/* Actions */}
@@ -126,25 +186,27 @@ export function AdmissionTable({
                     size="icon"
                     aria-label="View"
                     onClick={() => onView(app)}
+                    className="size-8 hover:bg-primary/10 hover:text-primary"
                   >
-                    <Eye size={16} />
+                    <Eye size={15} />
                   </Button>
                   <Button
                     variant="ghost"
                     size="icon"
                     aria-label="Edit"
                     onClick={() => onEdit(app)}
+                    className="size-8 hover:bg-blue-500/10 hover:text-blue-600"
                   >
-                    <Pencil size={16} />
+                    <Pencil size={15} />
                   </Button>
                   <Button
                     variant="ghost"
                     size="icon"
                     aria-label="Delete"
-                    className="remove-button text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    className="size-8 text-destructive hover:bg-destructive/10 hover:text-destructive"
                     onClick={() => onRemove(app)}
                   >
-                    <Trash2 size={16} />
+                    <Trash2 size={15} />
                   </Button>
                 </div>
               </TableCell>

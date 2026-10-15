@@ -18,15 +18,17 @@ import {
   Sparkles,
   User,
   Users,
+  Check,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   AdmissionApplication,
+  AdmissionStatus,
+  ADMISSION_STATUSES,
 } from "@/types/adimission";
 import { AdmissionStatusBadge } from "./AdimissionStatusBadge";
 import { cn } from "@/lib/utils";
 
-/* ---------- Helpers ---------- */
 function fmtLong(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", { dateStyle: "long" });
 }
@@ -53,7 +55,6 @@ function age(dateOfBirth: string) {
   return years;
 }
 
-/* ---------- Info row ---------- */
 function InfoRow({
   icon,
   label,
@@ -82,7 +83,6 @@ function InfoRow({
   );
 }
 
-/* ---------- Section card ---------- */
 function Section({
   title,
   icon,
@@ -110,9 +110,13 @@ function Section({
 export function AdmissionDetails({
   application,
   onClose,
+  onStatusChange,
+  isUpdatingStatus,
 }: {
   application: AdmissionApplication | null;
   onClose: () => void;
+  onStatusChange?: (app: AdmissionApplication, status: string) => void;
+  isUpdatingStatus?: boolean;
 }) {
   const open = !!application;
 
@@ -121,7 +125,7 @@ export function AdmissionDetails({
       <SheetContent className="flex w-full flex-col gap-0 overflow-hidden p-0 sm:max-w-xl">
         {application && (
           <>
-            {/* ---------- Hero header ---------- */}
+            {/* Hero header */}
             <SheetHeader className="relative shrink-0 border-b border-border bg-gradient-to-br from-primary/8 via-transparent to-transparent px-6 pb-5 pt-6">
               <div className="flex items-start gap-4">
                 <div className="grid size-14 shrink-0 place-items-center rounded-full bg-primary text-lg font-semibold text-primary-foreground shadow-sm">
@@ -147,7 +151,39 @@ export function AdmissionDetails({
               </div>
             </SheetHeader>
 
-            {/* ---------- Scrollable body ---------- */}
+            {/* Quick Status Change */}
+            {onStatusChange && (
+              <div className="shrink-0 border-b border-border bg-muted/30 px-6 py-3">
+                <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                  Quick status update
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {ADMISSION_STATUSES.map((s) => {
+                    const active = s === application.status;
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        disabled={active || isUpdatingStatus}
+                        onClick={() => onStatusChange(application, s)}
+                        className={cn(
+                          "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all",
+                          active
+                            ? "border-primary/30 bg-primary/10 text-primary"
+                            : "border-border bg-background text-muted-foreground hover:border-primary/40 hover:bg-primary/5 hover:text-foreground",
+                          "disabled:cursor-not-allowed disabled:opacity-60",
+                        )}
+                      >
+                        {active && <Check size={12} />}
+                        {s}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Scrollable body */}
             <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-muted/30 px-6 py-5">
               {/* Child */}
               <Section title="Child information" icon={<Baby size={15} />}>
@@ -226,7 +262,7 @@ export function AdmissionDetails({
               </Section>
             </div>
 
-            {/* ---------- Sticky footer ---------- */}
+            {/* Sticky footer */}
             <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-border bg-background px-6 py-4">
               <p className="text-xs text-muted-foreground">
                 Application ID ·{" "}

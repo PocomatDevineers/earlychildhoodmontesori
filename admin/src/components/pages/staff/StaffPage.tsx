@@ -9,19 +9,28 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Choice } from '@/components/Common/Choice';
 import { EmptyState } from '@/components/Common/EmptyState';
 
-import { useListStaff } from '@/hook/usePublic';
-import { useCreateStaff } from '@/hook/useAdmin';
-import type { CreateStaffInput, StaffUser } from '@/types/staff';
-import { StaffGrid } from './records/StaffGrid';
-import { RecordEditor } from './records/RecordEditor';
-import { DeleteDialog } from './records/DeleteDialog';
 
-const STATUSES = ['Active', 'Inactive'];
+import {
+  ROLE_GROUPS,
+  STAFF_STATUSES,
+  type StaffUser,
+} from '@/types/staff';
+import { useCreateStaff, useDeleteStaff, useUpdateStaff } from '@/hook/useAdmin';
+import { useListStaff } from '@/hook/usePublic';
+import { StaffEditor, StaffEditorValues } from './StaffEditor';
+import { StaffGrid } from './StaffGrid';
+import { StaffDeleteDialog } from './StaffDeleteDialog';
+
+
+
 const TEAM_TABS = ['All', 'Admins', 'Teachers', 'Operators'] as const;
+const STATUS_FILTERS = ['All', ...STAFF_STATUSES];
 
 export function StaffPage() {
   const qc = useQueryClient();
   const createStaff = useCreateStaff();
+  const updateStaff = useUpdateStaff();
+  const deleteStaff = useDeleteStaff();
 
   const [editorOpen, setEditorOpen] = useState(false);
   const [editing, setEditing] = useState<StaffUser | null>(null);
@@ -29,8 +38,8 @@ export function StaffPage() {
 
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [filter, setFilter] = useState('All'); // status
-  const [team, setTeam] = useState('All');     // role group
+  const [filter, setFilter] = useState('All');
+  const [team, setTeam] = useState('All');
 
   // Debounce search → server
   useEffect(() => {
@@ -45,12 +54,7 @@ export function StaffPage() {
   });
 
   const records = data?.staff ?? [];
-  const counts = data?.counts ?? {
-    All: 0,
-    Admins: 0,
-    Teachers: 0,
-    Operators: 0,
-  };
+  const counts = data?.counts ?? { All: 0, Admins: 0, Teachers: 0, Operators: 0 };
 
   const hasFilter =
     debouncedSearch !== '' || filter !== 'All' || team !== 'All';
@@ -60,40 +64,63 @@ export function StaffPage() {
     toast.success('Refreshed');
   }
 
-  function handleSave(values: {
-    name: string;
-    status: string;
-    data: Record<string, string>;
-    image?: File | null;
-  }) {
-    if (!values.image) return toast.error('Please choose a photo.');
-    if (!values.data.email) return toast.error('Email is required.');
-    if (!values.data.password) return toast.error('Password is required.');
-    if (!values.data.role) return toast.error('Role is required.');
+  function handleSave(values: StaffEditorValues) {
+    if (editing) {
+      updateStaff.mutate(
+        {
+          id: editing._id,
+          input: {
+            fullName: values.fullName,
+            email: values.email,
+            role: values.role,
+            about: values.about,
+            status: values.status,
+            image: values.image ?? undefined,
+            password: values.password || undefined,
+          },
+        },
+        {
+          onSuccess: () => {
+            setEditorOpen(false);
+            setEditing(null);
+          },
+        },
+      );
+      return;
+    }
 
-    const payload: CreateStaffInput = {
-      fullName: values.name,
-      email: values.data.email,
-      password: values.data.password,
-      role: values.data.role,
-      about: values.data.bio ?? '',
-      status: values.status,
-      image: values.image,
-    };
+    if (!values.image) {
+      toast.error('Please choose a profile photo.');
+      return;
+    }
 
-    createStaff.mutate(payload, {
-      onSuccess: () => {
-        setEditorOpen(false);
-        setEditing(null);
+    createStaff.mutate(
+      {
+        fullName: values.fullName,
+        email: values.email,
+        role: values.role,
+        about: values.about,
+        status: values.status,
+        image: values.image,
+        password: values.password || undefined,
       },
-    });
+      {
+        onSuccess: () => {
+          setEditorOpen(false);
+          setEditing(null);
+        },
+      },
+    );
   }
 
   function handleRemove() {
     if (!remove) return;
-    toast.error('Delete is not connected to the server yet.');
-    setRemove(null);
+    deleteStaff.mutate(remove._id, {
+      onSuccess: () => setRemove(null),
+    });
   }
+
+  const isSubmitting = createStaff.isPending || updateStaff.isPending;
 
   return (
     <>
@@ -111,7 +138,7 @@ export function StaffPage() {
         <div className="toolbar-actions">
           <Choice
             value={filter}
-            options={['All', ...STATUSES]}
+            options={STATUS_FILTERS}
             onChange={setFilter}
             label="Filter by status"
           />
@@ -188,26 +215,9 @@ export function StaffPage() {
       )}
 
       {editorOpen && (
-        <RecordEditor
-          kind="staff"
-          record={
-            editing
-              ? {
-                id: editing._id,
-                kind: 'staff',
-                name: editing.fullName,
-                status: editing.status,
-                data: {
-                  role: editing.role,
-                  bio: editing.about,
-                  email: editing.email,
-                },
-                revision: 0,
-                createdAt: editing.createdAt,
-                updatedAt: editing.updatedAt,
-              }
-              : undefined
-          }
+        <StaffEditor
+          record={editing}
+          submitting={isSubmitting}
           onClose={() => {
             setEditorOpen(false);
             setEditing(null);
@@ -217,17 +227,9 @@ export function StaffPage() {
       )}
 
       {remove && (
-        <DeleteDialog
-          record={{
-            id: remove._id,
-            kind: 'staff',
-            name: remove.fullName,
-            status: remove.status,
-            data: {},
-            revision: 0,
-            createdAt: remove.createdAt,
-            updatedAt: remove.updatedAt,
-          }}
+        <StaffDeleteDialog
+          record={remove}
+          submitting={deleteStaff.isPending}
           onCancel={() => setRemove(null)}
           onConfirm={handleRemove}
         />

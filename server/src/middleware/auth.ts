@@ -1,15 +1,21 @@
-// src/middleware/auth.ts
-import type { Request, Response, NextFunction } from "express";
-import { HttpError } from "./errorHandler.js";
-import { ACCESS_COOKIE, REFRESH_COOKIE, setAuthCookies } from "../utils/cookies.js";
-import { env } from "../config/env.js"
 
+import type { Request, Response, NextFunction } from "express";
+import { Types } from "mongoose";
+import { HttpError } from "./errorHandler.js";
+import {
+  ACCESS_COOKIE,
+  REFRESH_COOKIE,
+  setAuthCookies,
+  clearAuthCookies,
+} from "../utils/cookies.js";
 import {
   signAccessToken,
   signRefreshToken,
   verifyAccessToken,
   verifyRefreshToken,
+  type TokenPayload,
 } from "../utils/token.js";
+import { Staff } from "../models/Staff.js";
 
 export interface AuthUser {
   id: string;
@@ -26,45 +32,83 @@ declare global {
   }
 }
 
-export function requireAuth(req: Request, _res: Response, next: NextFunction): void {
+async function isCurrentSession(payload: TokenPayload): Promise<boolean> {
+  if (!Types.ObjectId.isValid(payload.sub)) return false;
+
+  const staff = await Staff.findOne({
+    _id: payload.sub,
+    deletedAt: null,
+    status: "Active",
+  })
+    .select("email fullName role tokenVersion")
+    .lean();
+
+  if (!staff) return false;
+
+  return (
+    staff.email === payload.email &&
+    staff.fullName === payload.username &&
+    staff.role === payload.role &&
+    (staff.tokenVersion ?? 0) === payload.tokenVersion
+  );
+}
+
+export async function requireAuth(
+  req: Request,
+  _res: Response,
+  next: NextFunction
+): Promise<void> {
   const token = req.cookies?.[ACCESS_COOKIE];
+
   if (!token) {
-    console.warn("[requireAuth] no access_token cookie. Cookies present:", Object.keys(req.cookies ?? {}));
-    return next(new HttpError(401, "Not authenticated: no access_token cookie"));
+    return next(new HttpError(401, "Not authenticated"));
   }
+
   try {
     const payload = verifyAccessToken(token);
+
+    if (!(await isCurrentSession(payload))) {
+      return next(new HttpError(401, "Invalid or expired session"));
+    }
+
     req.user = {
       id: payload.sub,
       email: payload.email,
       username: payload.username,
       role: payload.role,
     };
-    next();
-  } catch (err) {
-    const reason = err instanceof Error ? err.message : String(err);
-    console.warn(`[requireAuth] verify failed: ${reason}`);
-    console.warn(`[requireAuth] token prefix: ${token.slice(0, 25)}… len=${token.length}`);
-    console.warn(`[requireAuth] secret len: ${env.JWT_ACCESS_SECRET.length}`);
-    next(new HttpError(401, `Invalid or expired access token (${reason})`));
+
+    return next();
+  } catch {
+    return next(new HttpError(401, "Invalid or expired session"));
   }
 }
 
-
-
-
-export function refreshSession(req: Request, res: Response, next: NextFunction): void {
+export async function refreshSession(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
   try {
     const token = req.cookies?.[REFRESH_COOKIE];
-    if (!token) throw new HttpError(401, "No refresh token");
+
+    if (!token) {
+      throw new HttpError(401, "Invalid or expired session");
+    }
 
     const payload = verifyRefreshToken(token);
+
+    if (!(await isCurrentSession(payload))) {
+      clearAuthCookies(res);
+      throw new HttpError(401, "Invalid or expired session");
+    }
 
     const newPayload = {
       sub: payload.sub,
       email: payload.email,
       username: payload.username,
       role: payload.role,
+      tokenVersion: payload.tokenVersion,
     };
 
     setAuthCookies(
@@ -73,15 +117,15 @@ export function refreshSession(req: Request, res: Response, next: NextFunction):
       signRefreshToken(newPayload)
     );
 
-    res.json({ success: true, data: { message: "Session refreshed" } });
+    res.status(200).json({
+      success: true,
+      data: { message: "Session refreshed" },
+    });
   } catch {
-    next(new HttpError(401, "Invalid or expired refresh token"));
+    clearAuthCookies(res);
+    return next(new HttpError(401, "Invalid or expired session"));
   }
 }
-
-
-
-
 
 export function requireRole(...allowedRoles: string[]) {
   return (

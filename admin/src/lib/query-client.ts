@@ -1,21 +1,23 @@
-// src/lib/query-client.ts
-import { QueryClient } from "@tanstack/react-query";
-import type { ApiError } from "./api";
+import { QueryClient } from '@tanstack/react-query';
+import { ApiError } from './api';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       retry: (failureCount, error) => {
-        const status = (error as ApiError)?.status;
-        // Never retry auth failures or 4xx
+        const status =
+          error && typeof error === 'object' && 'status' in error
+            ? (error as unknown as ApiError).status
+            : undefined;
+
         if (status && status >= 400 && status < 500) return false;
         return failureCount < 2;
       },
-      staleTime: 30_000,
+      staleTime: 5 * 60_000, // 5 min — public content changes infrequently
+      gcTime: 30 * 60_000,
       refetchOnWindowFocus: false,
+      refetchOnReconnect: true,
     },
-    mutations: {
-      retry: false,
-    },
+    mutations: { retry: false },
   },
 });

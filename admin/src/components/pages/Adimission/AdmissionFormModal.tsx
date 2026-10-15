@@ -171,14 +171,16 @@ export function AdmissionFormModal({
   onClose,
   onSubmit,
   isPending,
+  mode = "create", // "create" | "edit"
 }: {
   open: boolean;
   application?: AdmissionApplication | null;
   onClose: () => void;
   onSubmit: (values: AdmissionFormValues) => void;
   isPending?: boolean;
+  mode?: "create" | "edit";
 }) {
-  const editing = !!application;
+  const editing = mode === "edit" || !!application;
 
   const [form, setForm] = useState<AdmissionFormValues>(() =>
     toFormValues(application),

@@ -8,12 +8,17 @@ type Source = "body" | "query" | "params";
 export const validate =
   (schemas: Partial<Record<Source, ZodType>>) =>
   (req: Request, _res: Response, next: NextFunction): void => {
+
+    console.log(req.body)
+
     try {
       for (const key of ["body", "query", "params"] as Source[]) {
         const schema = schemas[key];
         if (!schema) continue;
 
         const parsed = schema.parse(req[key]);
+
+       
 
         if (key === "query") {
           // Express 5: `req.query` is a getter-only property.
@@ -29,6 +34,7 @@ export const validate =
       next();
     } catch (err) {
       if (err instanceof ZodError) {
+        console.log(err);
         return next(
           new HttpError(
             422,
@@ -39,6 +45,8 @@ export const validate =
             })),
           ),
         );
+
+        
       }
       next(err);
     }

@@ -1,38 +1,63 @@
-// src/controllers/auth.controller.ts
+
 import type { Request, Response } from "express";
+import { Types } from "mongoose";
+
 import type { loginAdminInput } from "../validators/auth.js";
 import { Staff } from "../models/Staff.js";
 import { HttpError } from "../middleware/errorHandler.js";
-import { signAccessToken, signRefreshToken } from "../utils/token.js";
-import { clearAuthCookies, setAuthCookies } from "../utils/cookies.js";
-import { Types } from "mongoose";
+import {
+  signAccessToken,
+  signRefreshToken,
+} from "../utils/token.js";
+import {
+  clearAuthCookies,
+  setAuthCookies,
+} from "../utils/cookies.js";
 
-export async function adminLogin(req: Request, res: Response): Promise<void> {
+export async function adminLogin(
+  req: Request,
+  res: Response
+): Promise<void> {
   const { email, password } = req.body as loginAdminInput;
 
-  // ❌ Removed .select("-passwordHash") and .lean()
-  // passwordHash is `select: false` in schema, so explicitly select it.
+  const normalizedEmail = email.toLowerCase().trim();
+
   const existingAdmin = await Staff.findOne({
-    email: email.toLowerCase().trim(),
+    email: normalizedEmail,
     deletedAt: null,
+    status: "Active",
   }).select("+passwordHash");
 
   if (!existingAdmin) {
     throw new HttpError(401, "Invalid email or password");
   }
 
-  // ✅ await the async compare
+  // This endpoint is specifically for administrators.
+  // If your schema uses different admin role names, adjust
+  // this allowlist to match your actual role enum.
+  const allowedAdminRoles = ["ADMIN", "SUPER_ADMIN"];
+  const role = String(existingAdmin.role).toUpperCase();
+
+  if (!allowedAdminRoles.includes(role)) {
+    throw new HttpError(401, "Invalid email or password");
+  }
+
+  if (!existingAdmin.passwordHash) {
+    throw new HttpError(401, "Invalid email or password");
+  }
+
   const isMatch = await existingAdmin.comparePassword(password);
+
   if (!isMatch) {
     throw new HttpError(401, "Invalid email or password");
   }
 
-  // ✅ Keep payload shape consistent with middleware (uses `sub`)
   const payload = {
     sub: existingAdmin._id.toString(),
     email: existingAdmin.email,
     username: existingAdmin.fullName,
     role: existingAdmin.role,
+    tokenVersion: existingAdmin.tokenVersion ?? 0,
   };
 
   const accessToken = signAccessToken(payload);
@@ -44,7 +69,7 @@ export async function adminLogin(req: Request, res: Response): Promise<void> {
     success: true,
     data: {
       user: {
-        id: existingAdmin._id,
+        id: existingAdmin._id.toString(),
         email: existingAdmin.email,
         username: existingAdmin.fullName,
         role: existingAdmin.role,
@@ -53,26 +78,31 @@ export async function adminLogin(req: Request, res: Response): Promise<void> {
   });
 }
 
-
-
-
-export async function me(req: Request, res: Response): Promise<void> {
+export async function me(
+  req: Request,
+  res: Response
+): Promise<void> {
   const userId = req.user?.id;
-  if (!userId) throw new HttpError(401, "Not authenticated");
+
+  if (!userId) {
+    throw new HttpError(401, "Not authenticated");
+  }
+
   if (!Types.ObjectId.isValid(userId)) {
     throw new HttpError(401, "Invalid session");
   }
 
-  // passwordHash is `select: false` in the schema — it won't be returned.
   const admin = await Staff.findOne({
     _id: userId,
-    deletedAt: null, // don't leak soft-deleted accounts
+    deletedAt: null,
+    status: "Active",
   })
-    .select("fullName email role image status createdAt")
+    .select(
+      "fullName email role image status createdAt tokenVersion"
+    )
     .lean();
 
   if (!admin) {
-    // Token is valid but the user no longer exists → force re-login
     throw new HttpError(401, "Account no longer exists");
   }
 
@@ -80,7 +110,7 @@ export async function me(req: Request, res: Response): Promise<void> {
     success: true,
     data: {
       user: {
-        id: admin._id,
+        id: admin._id.toString(),
         email: admin.email,
         username: admin.fullName,
         role: admin.role,
@@ -90,13 +120,18 @@ export async function me(req: Request, res: Response): Promise<void> {
       },
     },
   });
-
 }
 
-
-
-
-export async function adminLogout(_req: Request, res: Response): Promise<void> {
+export async function adminLogout(
+  _req: Request,
+  res: Response
+): Promise<void> {
   clearAuthCookies(res);
-  res.status(200).json({ success: true, data: { message: "Logged out" } });
+
+  res.status(200).json({
+    success: true,
+    data: {
+      message: "Logged out",
+    },
+  });
 }

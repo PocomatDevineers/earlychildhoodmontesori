@@ -16,14 +16,14 @@ import { Choice } from "@/components/Common/Choice";
 import { useCreateEvent, useUpdateEvent } from "@/hook/useAdmin";
 import type {
   CreateEventPayload,
-  Event,
+  EventRecord,
   EventStatus,
 } from "@/types/event";
 
 type Props = {
   open: boolean;
   onClose: () => void;
-  event?: Event | null;
+  event?: EventRecord | null;
 };
 
 const STATUSES: EventStatus[] = ["draft", "published"];
