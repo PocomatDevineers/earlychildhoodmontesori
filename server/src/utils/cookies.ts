@@ -1,5 +1,4 @@
 
-// src/utils/cookies.ts
 import type { CookieOptions, Response } from "express";
 import { env } from "../config/env.js";
 
@@ -8,12 +7,12 @@ export const REFRESH_COOKIE = "refresh_token";
 
 const baseCookieOptions: CookieOptions = {
   httpOnly: true,
-  secure: env.COOKIE_SECURE,
-  sameSite: "lax",
+  secure: env.isProduction || env.COOKIE_SECURE,
+  sameSite: env.isProduction ? "none" : "lax",
+  path: "/",
   ...(env.COOKIE_DOMAIN
     ? { domain: env.COOKIE_DOMAIN }
     : {}),
-  path: "/",
 };
 
 export function setAuthCookies(
