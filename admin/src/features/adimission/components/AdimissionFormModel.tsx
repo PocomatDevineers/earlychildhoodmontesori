@@ -26,7 +26,8 @@ import {
   ADMISSION_STATUSES,
   type AdmissionApplication,
 } from "@/types/adimission";
-import { useListPrograms } from "@/features/programs/hook/useProgram";
+import { useListPrograms } from "@/features/program/hook/useProgram";
+
 
 const GENDERS = ["Male", "Female", "Other"] as const;
 

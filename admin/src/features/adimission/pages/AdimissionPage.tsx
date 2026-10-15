@@ -6,7 +6,6 @@ import { qk } from "@/lib/query/keys";
 import { PAGINATION } from "@/lib/constants";
 
 import {
-  ADMISSION_STATUSES,
   type AdmissionApplication,
   type AdmissionStatus,
 } from "@/types/adimission";
@@ -24,13 +23,14 @@ import {
   useUpdateAdmission,
   useUpdateAdmissionStatus,
 } from "@/features/adimission/hook/useAdimission";
-import { useListPrograms } from "@/features/programs/hook/useProgram";
+
 
 import { useDebounce } from "@/hook/useDebounced";
 import { AdmissionFormModal, AdmissionFormValues } from "../components/AdimissionFormModel";
 import { AdmissionStatusTabs } from "../components/AdimissionStatusTabs";
 import { AdmissionTable } from "../components/AdimissionTable";
 import { AdmissionDetails } from "../components/AdimissionDetails";
+import { useListPrograms } from "@/features/program/hook/useProgram";
 
 const EMPTY_COUNTS = {
   All: 0,
