@@ -188,7 +188,7 @@ export function StaffEditor({
             </FormField>
           </div>
 
-          {needsPassword && (
+          {needsPassword && !isEdit &&(
             <FormField
               label={`Password${!isEdit ? " *" : ""}`}
               htmlFor="staff-password"

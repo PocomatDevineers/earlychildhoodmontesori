@@ -33,6 +33,8 @@ function hashResetToken(token: string): string {
   return crypto.createHash("sha256").update(token).digest("hex");
 }
 
+
+
 function constantTimeEqual(left: string, right: string): boolean {
   const a = Buffer.from(left, "hex");
   const b = Buffer.from(right, "hex");
@@ -43,6 +45,8 @@ function constantTimeEqual(left: string, right: string): boolean {
     timingSafeEqual(a, b)
   );
 }
+
+
 
 function isDuplicateKeyError(error: unknown): boolean {
   return (
@@ -79,6 +83,8 @@ export async function forgotPassword(
       status: "Active",
       deletedAt: null,
     }).select("+passwordHash");
+
+    console.log(staff);
 
     if (!staff || !staff.passwordHash) {
       res.status(200).json({
@@ -174,13 +180,13 @@ export async function forgotPassword(
 
     try {
       await sendPasswordResetOtp(email, otp);
-    } catch {
+    } catch(error) {
       await PasswordReset.deleteOne({
         _id: challenge._id,
         otpHash,
       }).catch(() => undefined);
 
-      console.error("Password reset email delivery failed");
+      console.error("Password reset email delivery failed",error);
 
       res.status(200).json({
         success: true,
@@ -197,6 +203,9 @@ export async function forgotPassword(
     next(error);
   }
 }
+
+
+
 
 /**
  * POST /verify-reset-otp
@@ -236,6 +245,8 @@ export async function verifyResetOtp(
       });
       return;
     }
+
+
 
     // All comparison operators in filters are explicitly trusted.
     // This keeps sanitizeFilter enabled for other query input.
@@ -341,6 +352,9 @@ export async function verifyResetOtp(
 /**
  * POST /reset-password
  */
+
+
+
 export async function resetPassword(
   req: Request,
   res: Response,

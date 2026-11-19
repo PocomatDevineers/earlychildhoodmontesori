@@ -144,7 +144,8 @@ export const env = Object.freeze({
 
   CORS_ORIGIN: optional(
     "CORS_ORIGIN",
-    "http://localhost:5173"
+    "http://localhost:5173",
+    
   )
     .split(",")
     .map((origin) => origin.trim())

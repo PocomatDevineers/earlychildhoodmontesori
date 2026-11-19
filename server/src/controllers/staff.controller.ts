@@ -173,9 +173,9 @@ export async function updateStaff(req: Request, res: Response): Promise<void> {
     const dup = await Staff.findOne({
       email: body.email,
       deletedAt: null,
-      _id: { $ne: staff._id },
     }).lean();
-    if (dup) {
+
+    if (dup && String(dup._id) !== String(staff._id)) {
       throw new HttpError(409, "A staff member with this email already exists");
     }
     staff.email = body.email;
@@ -214,7 +214,7 @@ export async function updateStaff(req: Request, res: Response): Promise<void> {
       staff.image = uploaded.url;
       staff.imagePublicId = uploaded.publicId;
       if (oldPublicId) {
-        await CloudinaryService.deleteImage(oldPublicId).catch(() => {});
+        await CloudinaryService.deleteImage(oldPublicId).catch(() => { });
       }
     }
 
@@ -227,7 +227,7 @@ export async function updateStaff(req: Request, res: Response): Promise<void> {
     res.status(200).json({ success: true, data: out });
   } catch (err) {
     if (uploaded) {
-      await CloudinaryService.deleteImage(uploaded.publicId).catch(() => {});
+      await CloudinaryService.deleteImage(uploaded.publicId).catch(() => { });
     }
     throw err;
   }
@@ -255,7 +255,7 @@ export async function deleteStaff(req: Request, res: Response): Promise<void> {
   // Optional: remove image from Cloudinary on delete.
   // Comment out if you prefer keeping the image for audit.
   if (staff.imagePublicId) {
-    await CloudinaryService.deleteImage(staff.imagePublicId).catch(() => {});
+    await CloudinaryService.deleteImage(staff.imagePublicId).catch(() => { });
   }
 
   res.status(200).json({

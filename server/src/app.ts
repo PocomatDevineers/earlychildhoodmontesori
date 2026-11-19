@@ -1,4 +1,6 @@
 // src/app.ts
+import dns from "dns";
+ dns.setServers(['8.8.8.8', '1.1.1.1']);
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -21,7 +23,7 @@ import StatsRouter from "./routes/adminStats.route.js";
 
 export function createApp() {
   const app = express();
-
+ 
   if (env.TRUST_PROXY) app.set("trust proxy", 1);
 
   app.use(helmet());
@@ -70,8 +72,8 @@ export function createApp() {
   app.use("/api/photo", photoRouter);
   app.use("/api/events", eventRouter);
   app.use("/api/blog", blogRouter);
-  app.use("/api/admin",StatsRouter)
-  app.use("/api/auth-password-reset",ResetPasswordRouter)
+  app.use("/api/admin", StatsRouter)
+  app.use("/api/auth-password-reset", ResetPasswordRouter)
 
   app.use(notFoundHandler);
   app.use(errorHandler);
