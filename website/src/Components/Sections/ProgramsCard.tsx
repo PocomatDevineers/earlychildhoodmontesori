@@ -88,76 +88,76 @@ export function ProgramCards({ expanded = false }: ProgramCardsProps) {
 
   return (
     <>
-       <div className="grid grid-cols-1 gap-6 px-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 md:px-20">
-                  {visiblePrograms.map((program, index) => {
-                    const tone = toneFor(program._id);
-                    return (
-                      <article
-                        key={program._id}
-                        id={program._id}
-                        className={cn(
-                          'group relative isolate flex flex-col overflow-hidden rounded-3xl border p-7',
-                          'scroll-mt-32 transition-all duration-300',
-                          'hover:-translate-y-2 hover:shadow-[0_28px_60px_-24px_rgba(32,47,97,0.35)]',
-                          'ring-2 ring-transparent',
-                          tone.bg,
-                          tone.border,
-                          tone.ring,
-                        )}
-                      >
-                        {/* Corner number */}
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute -right-3 -top-6 select-none font-serif text-[110px] font-bold leading-none opacity-[0.07]"
-                        >
-                          {String(index + 1).padStart(2, '0')}
-                        </span>
-      
-                        {/* Age pill */}
-                        <div className="mb-5 flex items-center gap-2">
-                          <span
-                            className={cn(
-                              'inline-flex items-center rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider shadow-sm',
-                              tone.pill,
-                            )}
-                          >
-                            {program.ageRange}
-                          </span>
-                        </div>
-      
-                        <h3 className="mb-3 font-serif text-[22px] font-bold leading-tight text-brand-ink md:text-[24px]">
-                          {program.name}
-                        </h3>
-      
-                        <p className="mb-6 text-[14px] leading-relaxed text-[#5a6580]">
-                          {program.description}
-                        </p>
-      
-                        {/* Meta grid */}
-                        <dl className="mb-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-black/5 pt-5 text-[13px]">
-                          <Meta label="Duration" value={program.classDuration} />
-                          <Meta label="Monthly Fee" value={`Rs. ${program.monthlyFee.toLocaleString()}`} />
-                          <Meta label="Teachers" value={String(program.noOfTeachers)} />
-                          <Meta label="Seats" value={String(program.noOfChildren)} />
-                        </dl>
-      
-                        <div className="mt-auto">
-                          <SiteLink
-                            to={`/contact?reason=Program%20inquiry&program=${encodeURIComponent(program.name)}#message`}
-                            className={cn(
-                              'inline-flex items-center gap-1.5 text-sm font-semibold transition',
-                              tone.accent,
-                              'hover:gap-2.5',
-                            )}
-                          >
-                            Enquire about this program
-                            <span aria-hidden="true">→</span>
-                          </SiteLink>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
+      <div className="grid grid-cols-1 gap-6 px-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 md:px-20">
+        {visiblePrograms.map((program, index) => {
+          const tone = toneFor(program._id);
+          return (
+            <article
+              key={program._id}
+              id={program._id}
+              className={cn(
+                'group relative isolate flex flex-col overflow-hidden rounded-3xl border p-7',
+                'scroll-mt-32 transition-all duration-300',
+                'hover:-translate-y-2 hover:shadow-[0_28px_60px_-24px_rgba(32,47,97,0.35)]',
+                'ring-2 ring-transparent',
+                tone.bg,
+                tone.border,
+                tone.ring,
+              )}
+            >
+              {/* Corner number */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-3 -top-6 select-none font-serif text-[110px] font-bold leading-none opacity-[0.07]"
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+
+              {/* Age pill */}
+              <div className="mb-5 flex items-center gap-2">
+                <span
+                  className={cn(
+                    'inline-flex items-center rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider shadow-sm',
+                    tone.pill,
+                  )}
+                >
+                  {program.ageRange}
+                </span>
+              </div>
+
+              <h3 className="mb-3 font-serif text-[22px] font-bold leading-tight text-brand-ink md:text-[24px]">
+                {program.name}
+              </h3>
+
+              <p className="mb-6 text-[14px] leading-relaxed text-[#5a6580] text-wrap break-words">
+                {program.description}
+              </p>
+
+              {/* Meta grid */}
+              <dl className="mb-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-black/5 pt-5 text-[13px]">
+                <Meta label="Duration" value={program.classDuration} />
+                <Meta label="Monthly Fee" value={`Rs. ${program.monthlyFee.toLocaleString()}`} />
+                <Meta label="Teachers" value={String(program.noOfTeachers)} />
+                <Meta label="Seats" value={String(program.noOfChildren)} />
+              </dl>
+
+              <div className="mt-auto">
+                <SiteLink
+                  to={`/contact?reason=Program%20inquiry&program=${encodeURIComponent(program.name)}#message`}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 text-sm font-semibold transition',
+                    tone.accent,
+                    'hover:gap-2.5',
+                  )}
+                >
+                  Enquire about this program
+                  <span aria-hidden="true">→</span>
+                </SiteLink>
+              </div>
+            </article>
+          );
+        })}
+      </div>
 
       {hasMore && (
         <div className="mt-10 flex justify-center md:mt-12">
