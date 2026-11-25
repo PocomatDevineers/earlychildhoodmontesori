@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import { Container, SectionHeading, SiteLink } from '../Common';
 import { useListPrograms } from '@/hooks/usePublicApi';
 import type { Program } from '@/types/program';
+import { ProgramCards } from '../Sections';
 
 /* ─────────────────────────────────────────────────────────────
    Deterministic tone per program (stable across renders/order)
@@ -120,6 +121,7 @@ export default function ProgramsPage() {
             className="mb-12 md:px-12 px-5"
           />
 
+          <ProgramCards expanded={true}/>
          
         </Container>
       </section>
