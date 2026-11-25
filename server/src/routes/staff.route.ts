@@ -12,8 +12,7 @@ const stafRouter = Router();
 stafRouter.post(
   "/",
 
-  requireAuth,
-  requireRole("ADMIN"),
+ 
   uploadSingle("image"),
   handleMulterError,
   validate({ body: createStaffSchema }),

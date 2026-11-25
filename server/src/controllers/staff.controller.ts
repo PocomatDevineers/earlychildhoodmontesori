@@ -263,3 +263,8 @@ export async function deleteStaff(req: Request, res: Response): Promise<void> {
     message: "Staff member deleted successfully",
   });
 }
+
+
+export async function adminCanChangeOwnPassword(req:Request,res:Response):Promise<void>{
+  
+}

@@ -4,12 +4,51 @@ import type { Program } from '@/types/program';
 import { useListPrograms } from '@/hooks/usePublicApi';
 import { cn } from '@/lib/utils';
 import { SiteLink } from '../Common';
+import { Meta } from '../pages/ProgramPage';
 
-const TONES = [
-  'bg-[linear-gradient(135deg,#fff2fc,#fcf4ff)] text-brand-ink [&_.text-link]:text-[#c05ad7]',
-  'bg-[linear-gradient(135deg,#eef7ff,#e8fbff)] text-brand-ink [&_.text-link]:text-[#1e66c8]',
-  'bg-[linear-gradient(135deg,#effbf4,#e9fbf7)] text-brand-ink [&_.text-link]:text-[#11905a]',
+const CARD_TONES = [
+  {
+    bg: 'bg-gradient-to-br from-[#fdf4ff] via-[#f7f0ff] to-[#eef1ff]',
+    border: 'border-[#e3d4f5]',
+    accent: 'text-[#7b3fb8]',
+    pill: 'bg-[#7b3fb8] text-white',
+    ring: 'group-hover:ring-[#d9c2f0]',
+  },
+  {
+    bg: 'bg-gradient-to-br from-[#eef7ff] via-[#e9f4ff] to-[#e3eeff]',
+    border: 'border-[#c9dcf5]',
+    accent: 'text-[#1e66c8]',
+    pill: 'bg-[#1e66c8] text-white',
+    ring: 'group-hover:ring-[#c9dcf5]',
+  },
+  {
+    bg: 'bg-gradient-to-br from-[#f0fbf4] via-[#eafaf1] to-[#e4f7ee]',
+    border: 'border-[#c4ebd5]',
+    accent: 'text-[#11905a]',
+    pill: 'bg-[#11905a] text-white',
+    ring: 'group-hover:ring-[#c4ebd5]',
+  },
+  {
+    bg: 'bg-gradient-to-br from-[#fff8ec] via-[#fff3dd] to-[#ffefd0]',
+    border: 'border-[#f2ddb0]',
+    accent: 'text-[#b0721a]',
+    pill: 'bg-[#b0721a] text-white',
+    ring: 'group-hover:ring-[#f2ddb0]',
+  },
+  {
+    bg: 'bg-gradient-to-br from-[#f5f6fb] via-[#eef0f8] to-[#e7eaf5]',
+    border: 'border-[#d6dbeb]',
+    accent: 'text-[#3d4a6b]',
+    pill: 'bg-[#3d4a6b] text-white',
+    ring: 'group-hover:ring-[#d6dbeb]',
+  },
 ] as const;
+
+function toneFor(id: string) {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
+  return CARD_TONES[hash % CARD_TONES.length];
+}
 
 const HOME_LIMIT = 3;
 
@@ -49,54 +88,76 @@ export function ProgramCards({ expanded = false }: ProgramCardsProps) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-9">
-        {visiblePrograms.map((program, index) => (
-          <article
-            key={program._id}
-            id={expanded ? program._id : undefined}
-            className={cn(
-              'group relative isolate flex flex-col rounded-[17px] px-8 pb-8 pt-8 transition-[translate,box-shadow] duration-300',
-              'hover:-translate-y-1.5 hover:shadow-[0_16px_32px_rgba(32,47,97,0.12)]',
-              'md:min-h-[390px] lg:min-h-[412px] scroll-mt-32',
-              TONES[index % TONES.length],
-            )}
-          >
-            <h3 className="mb-2 mt-1 text-xl font-medium">{program.name}</h3>
-            <p className="mb-3 text-[15px] text-[#445366]">
-              {program.ageRange} · {program.classDuration}
-            </p>
-            <p className="mb-5 text-[15px] leading-relaxed text-[#4e5b67]">
-              {program.description}
-            </p>
-            <dl className="mb-5 grid grid-cols-2 gap-3 text-[14px] text-[#4e5b67]">
-              <div>
-                <dt className="font-medium text-brand-ink">Monthly Fee</dt>
-                <dd>Rs. {program.monthlyFee.toLocaleString()}</dd>
-              </div>
-              <div>
-                <dt className="font-medium text-brand-ink">Children</dt>
-                <dd>{program.noOfChildren}</dd>
-              </div>
-              <div>
-                <dt className="font-medium text-brand-ink">Teachers</dt>
-                <dd>{program.noOfTeachers}</dd>
-              </div>
-              <div>
-                <dt className="font-medium text-brand-ink">Duration</dt>
-                <dd>{program.classDuration}</dd>
-              </div>
-            </dl>
-            <div className="mt-auto">
-              <SiteLink
-                to={expanded ? `/contact?reason=Program%20inquiry#message` : `/programs#${program._id}`}
-                className="text-link inline-flex items-center gap-1 text-base font-semibold transition hover:underline"
-              >
-                Learn More <span aria-hidden="true">→</span>
-              </SiteLink>
-            </div>
-          </article>
-        ))}
-      </div>
+       <div className="grid grid-cols-1 gap-6 px-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 md:px-20">
+                  {visiblePrograms.map((program, index) => {
+                    const tone = toneFor(program._id);
+                    return (
+                      <article
+                        key={program._id}
+                        id={program._id}
+                        className={cn(
+                          'group relative isolate flex flex-col overflow-hidden rounded-3xl border p-7',
+                          'scroll-mt-32 transition-all duration-300',
+                          'hover:-translate-y-2 hover:shadow-[0_28px_60px_-24px_rgba(32,47,97,0.35)]',
+                          'ring-2 ring-transparent',
+                          tone.bg,
+                          tone.border,
+                          tone.ring,
+                        )}
+                      >
+                        {/* Corner number */}
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -right-3 -top-6 select-none font-serif text-[110px] font-bold leading-none opacity-[0.07]"
+                        >
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+      
+                        {/* Age pill */}
+                        <div className="mb-5 flex items-center gap-2">
+                          <span
+                            className={cn(
+                              'inline-flex items-center rounded-full px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider shadow-sm',
+                              tone.pill,
+                            )}
+                          >
+                            {program.ageRange}
+                          </span>
+                        </div>
+      
+                        <h3 className="mb-3 font-serif text-[22px] font-bold leading-tight text-brand-ink md:text-[24px]">
+                          {program.name}
+                        </h3>
+      
+                        <p className="mb-6 text-[14px] leading-relaxed text-[#5a6580]">
+                          {program.description}
+                        </p>
+      
+                        {/* Meta grid */}
+                        <dl className="mb-6 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-black/5 pt-5 text-[13px]">
+                          <Meta label="Duration" value={program.classDuration} />
+                          <Meta label="Monthly Fee" value={`Rs. ${program.monthlyFee.toLocaleString()}`} />
+                          <Meta label="Teachers" value={String(program.noOfTeachers)} />
+                          <Meta label="Seats" value={String(program.noOfChildren)} />
+                        </dl>
+      
+                        <div className="mt-auto">
+                          <SiteLink
+                            to={`/contact?reason=Program%20inquiry&program=${encodeURIComponent(program.name)}#message`}
+                            className={cn(
+                              'inline-flex items-center gap-1.5 text-sm font-semibold transition',
+                              tone.accent,
+                              'hover:gap-2.5',
+                            )}
+                          >
+                            Enquire about this program
+                            <span aria-hidden="true">→</span>
+                          </SiteLink>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
 
       {hasMore && (
         <div className="mt-10 flex justify-center md:mt-12">
