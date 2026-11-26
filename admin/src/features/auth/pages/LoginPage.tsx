@@ -101,11 +101,11 @@ export default function LoginPage() {
                             </div>
                         </div>
 
-                        <div className="flex justify-end -mt-1 mb-3.5">
+                        {/* <div className="flex justify-end -mt-1 mb-3.5">
                             <Link to="/forgot-password" className="forgot-password text-[13px]">
                                 Forgot password?
                             </Link>
-                        </div>
+                        </div> */}
 
                         {error && (
                             <p className="login-error" role="alert">
