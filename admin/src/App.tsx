@@ -4,7 +4,7 @@ import { AuthProvider } from "@/lib/auth/AuthProvider";
 
 import { AppLayout } from "@/components/layout/AppLayout";
 import { LoadingPage } from "./components/Common/LoadingSpinner";
-import { RedirectIfAuthenticated, RequireAuth } from "./lib/auth/Guards";
+import { GuestOnly, RedirectIfAuthenticated, RequireAuth, RequirePasswordResetStep } from "./lib/auth/Guards";
 import { ErrorBoundary } from "./components/Common/ErrorBoundry";
 
 const LoginPage = lazy(() => import("@/features/auth/pages/LoginPage"));
@@ -41,25 +41,29 @@ const router = createBrowserRouter([
   {
     path: "/forgot-password",
     element: (
-      <Lazy>
+     <Lazy>
+      <GuestOnly>
         <ForgotPasswordPage />
-      </Lazy>
+      </GuestOnly>
+    </Lazy>
     ),
   },
   {
     path: "/verify-otp",
     element: (
-      <Lazy>
+       <RequirePasswordResetStep step="verify-otp">
         <VerifyOtpPage />
-      </Lazy>
+      </RequirePasswordResetStep>
     ),
   },
   {
     path: "/reset-password",
     element: (
-      <Lazy>
+     <Lazy>
+      <RequirePasswordResetStep step="reset-password">
         <ResetPasswordPage />
-      </Lazy>
+      </RequirePasswordResetStep>
+    </Lazy>
     ),
   },
   {
