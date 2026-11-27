@@ -12,7 +12,7 @@ export const FEATURES: Feature[] = [
   { icon: 'sparkle', title: 'Hands-On Materials', detail: 'Authentic Montessori materials that engage all senses' },
   { icon: 'book', title: 'Holistic Development', detail: 'Focus on cognitive, social, emotional, and physical growth' },
   { icon: 'timer', title: 'Flexible Schedule', detail: 'Full-day and half-day programs available' },
-  { icon: 'award', title: 'Proven Method', detail: 'Over 100 years of educational excellence' },
+  { icon: 'award', title: 'Proven Method', detail: '20+ years of educational excellence' },
 ];
 
 export const WELCOME_PHOTOS = [
