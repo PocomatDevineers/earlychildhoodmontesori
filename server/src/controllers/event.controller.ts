@@ -1,7 +1,7 @@
 // src/controllers/event.controller.ts
 import type { Request, Response } from "express";
 import { createEventSchema, eventIdParamSchema, listEventQuerySchema, updateEventSchema } from "../validators/event.js";
-import {Event} from "../models/Event.js"
+import { Event } from "../models/Event.js"
 import { HttpError } from "../middleware/errorHandler.js";
 
 
@@ -51,8 +51,8 @@ export const listEvents = async (req: Request, res: Response) => {
     when === "upcoming"
       ? { eventDate: 1 }
       : when === "past"
-      ? { eventDate: -1 }
-      : { createdAt: -1 };
+        ? { eventDate: -1 }
+        : { createdAt: -1 };
 
   const [events, total] = await Promise.all([
     Event.find(filter).sort(sort).skip(skip).limit(limit).lean(),
@@ -84,12 +84,12 @@ export const listEvents = async (req: Request, res: Response) => {
 
 
 // ================ List published events only ========================
-export const listPublishedEvent=async(req:Request,res:Response)=>{
-  const publishedEvent=await Event.find({status:"published"});
-  if(publishedEvent.length===0){
-    throw new HttpError(404,"No any event published Yet");
+export const listPublishedEvent = async (req: Request, res: Response) => {
+  const publishedEvent = await Event.find({ status: "published" });
+  if (publishedEvent.length === 0) {
+    res.status(200).json({ status: true, message: "No Any Event published Yet" });
   }
-  res.status(200).json({status:true,message:"Events fetched successfully",data:publishedEvent});
+  res.status(200).json({ status: true, message: "Events fetched successfully", data: publishedEvent });
 }
 
 

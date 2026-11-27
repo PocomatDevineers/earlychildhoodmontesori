@@ -265,6 +265,6 @@ export async function deleteStaff(req: Request, res: Response): Promise<void> {
 }
 
 
-export async function adminCanChangeOwnPassword(req:Request,res:Response):Promise<void>{
-  
+export async function adminCanChangeOwnPassword(req: Request, res: Response): Promise<void> {
+
 }

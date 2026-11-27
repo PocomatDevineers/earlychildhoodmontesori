@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 
 import { NAV_ITEMS } from '@/lib/constants/navigation';
 import { cn } from '@/lib/utils';
 import { Brand, Container, Icon, SiteLink } from '../Common';
 import { SCHOOL_DETAILS } from '@/data/schoolDetails';
-
 
 export function Header() {
   const { pathname } = useLocation();
@@ -55,149 +55,321 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 bg-white transition-shadow duration-300',
-        scrolled && 'shadow-[0_2px_12px_rgba(20,30,60,0.08)]',
+        'sticky top-0 z-50 bg-[#fffaf2] transition-all duration-300',
+        scrolled &&
+          'shadow-[0_8px_30px_rgba(38,60,114,0.08)]',
       )}
     >
-      <div className="hidden bg-[#223f89] text-white md:block">
-        <Container className="flex min-h-[44px] items-center justify-between gap-4 py-1.5 text-[12px] lg:text-[13px]">
+      {/* ================= TOP BAR ================= */}
+      <div className="hidden bg-[#263c72] text-white md:block">
+        <Container className="flex min-h-[42px] items-center justify-between gap-4 py-1.5 text-[12px] lg:text-[13px]">
           <div className="flex min-w-0 items-center gap-5">
-            <span className="inline-flex items-center gap-1.5 truncate">
-              <Icon name="pin" size={14} />
+            <span className="inline-flex items-center gap-2 truncate">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10">
+                <Icon name="pin" size={13} />
+              </span>
               <span className="truncate">{SCHOOL_DETAILS.address.short}</span>
             </span>
-            <a href={`mailto:${SCHOOL_DETAILS.email}`} className="hidden truncate transition hover:underline lg:inline">
+
+            <a
+              href={`mailto:${SCHOOL_DETAILS.email}`}
+              className="hidden truncate text-white/80 transition hover:text-[#f6d6a9] lg:inline"
+            >
               {SCHOOL_DETAILS.email}
             </a>
           </div>
+
           <div className="flex flex-none items-center gap-5">
-            <a href={SCHOOL_DETAILS.phoneLink} className="inline-flex items-center gap-1.5 whitespace-nowrap transition hover:underline">
-              <Icon name="phone" size={15} />
+            <a
+              href={SCHOOL_DETAILS.phoneLink}
+              className="inline-flex items-center gap-2 whitespace-nowrap transition hover:text-[#f6d6a9]"
+            >
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10">
+                <Icon name="phone" size={13} />
+              </span>
               {SCHOOL_DETAILS.phone}
             </a>
-            <span className="hidden items-center gap-1.5 whitespace-nowrap lg:inline-flex">
-              <Icon name="clock" size={15} />
+
+            <span className="hidden items-center gap-2 whitespace-nowrap text-white/80 lg:inline-flex">
+              <Icon name="clock" size={14} />
               {SCHOOL_DETAILS.compactHours}
             </span>
           </div>
         </Container>
       </div>
 
-      <div className="border-b border-gray-100 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-        <Container className="flex min-h-[64px] items-center justify-between gap-4 md:min-h-[72px]">
-          <Brand />
+      {/* ================= MAIN NAVBAR ================= */}
+      <div
+        className={cn(
+          'border-b border-[#eee5d6] bg-[#fffaf2]/95 backdrop-blur-xl transition-all duration-300',
+          scrolled && 'bg-[#fffaf2]/95',
+        )}
+      >
+        <Container className="flex min-h-[72px] items-center justify-between gap-4 md:min-h-[82px]">
+          {/* Brand */}
+          <motion.div
+            initial={{ opacity: 0, x: -15 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+            className="shrink-0"
+          >
+            <Brand />
+          </motion.div>
 
-          <nav className="hidden items-center gap-1 lg:flex lg:gap-2 xl:gap-4" aria-label="Main navigation">
-            {NAV_ITEMS.map((item) => {
+          {/* ================= DESKTOP NAV ================= */}
+          <nav
+            className="hidden items-center gap-1 lg:flex xl:gap-2"
+            aria-label="Main navigation"
+          >
+            {NAV_ITEMS.map((item, index) => {
               const active = isActive(item.path);
+
               return (
-                <SiteLink
+                <motion.div
                   key={item.path}
-                  to={item.path}
-                  className={cn(
-                    'group relative whitespace-nowrap rounded-md px-3 py-2 text-[15px] font-medium transition-colors xl:text-[16px]',
-                    active ? 'text-brand-blue' : 'text-brand-ink/80 hover:text-brand-orange',
-                  )}
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: index * 0.05,
+                  }}
                 >
-                  {item.label}
-                  <span
+                  <SiteLink
+                    to={item.path}
                     className={cn(
-                      'absolute inset-x-3 bottom-1 h-0.5 origin-left scale-x-0 rounded-full bg-brand-orange transition-transform duration-300 group-hover:scale-x-100',
-                      active && 'scale-x-100',
+                      'group relative flex items-center whitespace-nowrap rounded-full px-4 py-2.5 text-[14px] font-semibold transition-all duration-300 xl:px-5 xl:text-[15px]',
+                      active
+                        ? 'bg-[#e9f2e4] text-[#263c72]'
+                        : 'text-[#526071] hover:bg-[#fff0e6] hover:text-[#d87854]',
                     )}
-                  />
-                </SiteLink>
+                  >
+                    {item.label}
+
+                    <motion.span
+                      className="absolute bottom-1.5 left-1/2 h-1 rounded-full bg-[#e58b67]"
+                      initial={{ width: 0 }}
+                      animate={{
+                        width: active ? '20px' : '0px',
+                        x: '-50%',
+                      }}
+                      whileHover={{ width: '20px' }}
+                      transition={{ duration: 0.25 }}
+                    />
+                  </SiteLink>
+                </motion.div>
               );
             })}
           </nav>
 
+          {/* Desktop CTA */}
+          <motion.div
+            initial={{ opacity: 0, x: 15 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+            className="hidden shrink-0 lg:block"
+          >
+            <SiteLink
+              to="/contact?reason=School%20visit#message"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#e58b67] px-5 py-3 text-sm font-bold text-white shadow-[0_4px_14px_rgba(229,139,103,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#d87854] hover:shadow-lg xl:px-6"
+            >
+              <span>Visit our school</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </SiteLink>
+          </motion.div>
+
+          {/* ================= MOBILE MENU BUTTON ================= */}
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-brand-blue transition hover:bg-blue-50 active:scale-95 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e9e3d7] bg-white text-[#263c72] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e9f2e4] active:scale-95 lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-nav"
           >
-            <Icon name={open ? 'close' : 'menu'} size={26} />
+            <Icon name={open ? 'close' : 'menu'} size={25} />
           </button>
         </Container>
       </div>
 
-      <div
-        className={cn(
-          'fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-300 lg:hidden',
-          open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0',
+      {/* ================= MOBILE OVERLAY ================= */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-40 bg-[#263c72]/35 backdrop-blur-sm lg:hidden"
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+          />
         )}
-        aria-hidden="true"
-        onClick={() => setOpen(false)}
-      />
+      </AnimatePresence>
 
-      <aside
+      {/* ================= MOBILE DRAWER ================= */}
+      <motion.aside
         id="mobile-nav"
         ref={drawerRef}
-        className={cn(
-          'fixed inset-y-0 right-0 z-50 flex w-[85%] max-w-sm flex-col bg-white shadow-2xl transition-transform duration-300 ease-out lg:hidden',
-          open ? 'translate-x-0' : 'translate-x-full',
-        )}
+        initial={false}
+        animate={open ? 'open' : 'closed'}
+        variants={{
+          open: {
+            x: 0,
+            transition: {
+              type: 'spring',
+              stiffness: 300,
+              damping: 30,
+            },
+          },
+          closed: {
+            x: '100%',
+            transition: {
+              duration: 0.3,
+              ease: 'easeInOut',
+            },
+          },
+        }}
+        className="fixed inset-y-0 right-0 z-50 flex w-[88%] max-w-[400px] flex-col overflow-hidden border-l border-[#eee5d6] bg-[#fffaf2] shadow-2xl lg:hidden"
         aria-hidden={!open}
       >
-        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+        {/* Drawer decorative background */}
+        <div className="pointer-events-none absolute -right-20 top-28 h-56 w-56 rounded-full bg-[#e9f2e4]/70" />
+        <div className="pointer-events-none absolute -left-16 bottom-28 h-48 w-48 rounded-full bg-[#fff0e6]/80" />
+
+        {/* Drawer Header */}
+        <div className="relative flex items-center justify-between border-b border-[#eee5d6] px-5 py-5">
           <Brand />
+
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-brand-blue transition hover:bg-blue-50 active:scale-95"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#e9f2e4] text-[#263c72] transition hover:bg-[#dce9d5] active:scale-95"
             aria-label="Close menu"
           >
             <Icon name="close" size={24} />
           </button>
         </div>
 
-        <div className="border-b border-gray-100 bg-gray-50/60 px-5 py-4 text-xs text-gray-600">
-          <a href={SCHOOL_DETAILS.phoneLink} className="flex items-center gap-2 rounded-md px-2 py-2 transition hover:bg-white hover:text-brand-blue">
-            <Icon name="phone" size={14} />
+        {/* Contact info */}
+        <div className="relative border-b border-[#eee5d6] bg-[#f1f6ed] px-5 py-4">
+          <a
+            href={SCHOOL_DETAILS.phoneLink}
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#526071] transition hover:bg-white hover:text-[#263c72]"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#e58b67]">
+              <Icon name="phone" size={15} />
+            </span>
             {SCHOOL_DETAILS.phone}
           </a>
-          <a href={`mailto:${SCHOOL_DETAILS.email}`} className="flex items-center gap-2 truncate rounded-md px-2 py-2 transition hover:bg-white hover:text-brand-blue">
-            <Icon name="mail" size={14} />
+
+          <a
+            href={`mailto:${SCHOOL_DETAILS.email}`}
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#526071] transition hover:bg-white hover:text-[#263c72]"
+          >
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#e58b67]">
+              <Icon name="mail" size={15} />
+            </span>
             <span className="truncate">{SCHOOL_DETAILS.email}</span>
           </a>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Mobile navigation">
-          <ul className="space-y-1">
+        {/* Navigation Links */}
+        <nav
+          className="relative flex-1 overflow-y-auto px-4 py-6"
+          aria-label="Mobile navigation"
+        >
+          <p className="mb-4 px-3 text-xs font-bold uppercase tracking-[0.18em] text-[#a0a5af]">
+            Explore our school
+          </p>
+
+          <motion.ul
+            variants={{
+              open: {
+                transition: {
+                  staggerChildren: 0.06,
+                  delayChildren: 0.08,
+                },
+              },
+              closed: {},
+            }}
+            className="space-y-2"
+          >
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.path);
+
               return (
-                <li key={item.path}>
+                <motion.li
+                  key={item.path}
+                  variants={{
+                    open: {
+                      opacity: 1,
+                      x: 0,
+                    },
+                    closed: {
+                      opacity: 0,
+                      x: 20,
+                    },
+                  }}
+                >
                   <SiteLink
                     to={item.path}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      'flex items-center justify-between rounded-lg px-4 py-3 text-base font-medium transition',
-                      active ? 'bg-blue-50 text-brand-blue' : 'text-brand-ink/85 hover:bg-gray-50 hover:text-brand-orange',
+                      'flex items-center justify-between rounded-2xl px-4 py-4 text-[15px] font-semibold transition-all duration-300',
+                      active
+                        ? 'bg-[#e9f2e4] text-[#263c72] shadow-sm'
+                        : 'text-[#526071] hover:bg-white hover:text-[#e58b67]',
                     )}
                   >
                     <span>{item.label}</span>
-                    <Icon name="arrow" size={16} className="opacity-40" />
+
+                    <span
+                      className={cn(
+                        'flex h-8 w-8 items-center justify-center rounded-full transition',
+                        active
+                          ? 'bg-white text-[#e58b67]'
+                          : 'bg-white/70 text-[#a0a5af]',
+                      )}
+                    >
+                      <Icon name="arrow" size={15} />
+                    </span>
                   </SiteLink>
-                </li>
+                </motion.li>
               );
             })}
-          </ul>
+          </motion.ul>
+
+          {/* Decorative element */}
+          <div className="mt-8 rounded-[25px] bg-[#fff0e6] p-5">
+            <div className="mb-3 flex items-center gap-3">
+              <span className="text-3xl">🌱</span>
+              <p className="font-serif text-lg font-bold text-[#263c72]">
+                Little steps, big dreams
+              </p>
+            </div>
+            <p className="text-sm leading-relaxed text-[#697586]">
+              Every child deserves a joyful beginning. Discover the Montessori
+              experience with us.
+            </p>
+          </div>
         </nav>
 
-        <div className="border-t border-gray-100 p-4">
+        {/* Drawer CTA */}
+        <div className="relative border-t border-[#eee5d6] bg-[#fffaf2] p-5">
           <SiteLink
             to="/contact?reason=School%20visit#message"
             onClick={() => setOpen(false)}
-            className="flex w-full items-center justify-center rounded-full bg-brand-blue px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-brand-blue-dark hover:shadow-lg"
+            className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#e58b67] px-6 py-4 text-sm font-bold text-white shadow-[0_6px_18px_rgba(229,139,103,0.25)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#d87854] hover:shadow-lg"
           >
             Schedule a Visit
+            <span className="transition-transform duration-300 group-hover:translate-x-1">
+              →
+            </span>
           </SiteLink>
         </div>
-      </aside>
+      </motion.aside>
     </header>
   );
 }

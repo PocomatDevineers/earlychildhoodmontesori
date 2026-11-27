@@ -56,12 +56,14 @@ export const listTestimonialsRequest = async (): Promise<ListTestimonialResponse
 /* ── Programs ── */
 export const listProgramRequest = async (): Promise<ListProgramsResponse> => {
   const { data } = await api.get<ListProgramsResponse>('/programs/published-program');
+  console.log(data)
   return data;
 };
 
 /* ── Photos ── */
 export const listPhotosRequest = async (): Promise<ListPhotosResponse> => {
   const { data } = await api.get<ListPhotosResponse>('/photo/list-published-photo');
+  console.log(data)
   return data;
 };
 

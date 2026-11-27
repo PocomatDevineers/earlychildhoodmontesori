@@ -1,10 +1,51 @@
-import { asset } from '@/lib/utils'; 
+import { asset } from '@/lib/utils';
 import { FEATURES, WELCOME_PHOTOS } from '@/lib/constants';
-import { useListTestimonials } from '@/hooks/usePublicApi'; 
+import { useListTestimonials } from '@/hooks/usePublicApi';
 import { Container, Icon, SectionHeading, SiteLink } from '../Common';
 import { JourneySection, ProgramCards, TestimonialsCarousel } from '../Sections';
+import { motion } from 'framer-motion';
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0 },
+};
 
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+    },
+  },
+};
+
+// Reusable scroll reveal
+function Reveal({
+  children,
+  className = '',
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        duration: 0.7,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 export default function HomePage() {
   const { data, isLoading, error } = useListTestimonials();
@@ -15,145 +56,524 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="relative isolate flex min-h-[470px] items-center justify-center overflow-hidden bg-[linear-gradient(95deg,rgba(226,136,181,0.68)_0%,rgba(164,151,194,0.66)_52%,rgba(63,90,146,0.66)_100%)] text-center md:min-h-[575px] lg:min-h-[695px]">
-        <div
-          className="absolute -inset-[1%] -z-20 animate-hero-drift bg-cover bg-center [animation-play-state:paused] ambient-active:[animation-play-state:running]"
-          style={{ backgroundImage: `url(${asset('home-hero.webp')})` }}
-        />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(95deg,rgba(226,136,181,0.68),rgba(164,151,194,0.66)_52%,rgba(63,90,146,0.66))]" />
-        <Container className="relative z-10 pb-4">
-          <h1 className="mb-4 animate-title-enter font-serif text-[clamp(44px,11vw,88px)] font-bold leading-[1.1] tracking-tight">
-            Nurturing Curious Minds
-          </h1>
-          <p className="mb-8 animate-title-enter font-serif text-[clamp(22px,3vw,40px)] font-bold leading-tight text-white [animation-delay:130ms]">
-            Discover the Montessori difference for your child's early year
-          </p>
-          <div className="flex flex-wrap justify-center gap-3.5 animate-title-enter [animation-delay:260ms]">
-            <SiteLink to="/contact?reason=School%20visit#message" className="inline-flex items-center justify-center rounded-[10px] bg-white px-5 py-2.5 font-serif text-[17px] font-bold text-brand-blue transition hover:-translate-y-0.5 hover:shadow-lg md:text-2xl">
-              Schedule a Visit
-            </SiteLink>
-            <SiteLink to="/programs" className="inline-flex items-center justify-center rounded-[10px] border-2 border-[#12328a] bg-transparent px-5 py-2.5 font-serif text-[17px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10 md:text-2xl">
-              Our Programs
-            </SiteLink>
+      {/* ================= HERO ================= */}
+      <section className="relative isolate overflow-hidden bg-[#fff8ed]">
+        {/* Background decorations */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <motion.div
+            animate={{ rotate: [0, 10, 0], y: [0, -12, 0] }}
+            transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -left-20 top-20 h-64 w-64 rounded-full bg-[#fce4d6] opacity-60 blur-[2px]"
+          />
+
+          <motion.div
+            animate={{ y: [0, 15, 0], rotate: [0, -10, 0] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute right-0 top-0 h-72 w-72 rounded-full bg-[#dce9ff] opacity-60 blur-[2px]"
+          />
+
+          <div className="absolute bottom-0 left-0 h-40 w-full bg-gradient-to-t from-[#fff8ed] to-transparent" />
+        </div>
+
+        <Container className="relative">
+          <div className="grid min-h-[680px] items-center gap-12 py-16 lg:grid-cols-2 lg:gap-8 lg:py-24">
+            {/* Hero text */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              className="relative z-10 max-w-[600px]"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2, duration: 0.6 }}
+                className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#f0d9b8] bg-white/80 px-4 py-2 shadow-sm"
+              >
+                <span className="text-xl">🌱</span>
+                <span className="text-sm font-semibold tracking-wide text-[#65805c]">
+                  A LITTLE PLACE FOR BIG DREAMS
+                </span>
+              </motion.div>
+
+              <h1 className="font-serif text-[clamp(45px,7vw,84px)] font-bold leading-[1.05] tracking-tight text-[#263c72]">
+                Growing
+                <span className="relative inline-block text-[#e58b67]">
+                  {' '}
+                  curious
+                  <motion.span
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.7, delay: 0.7 }}
+                    className="absolute -bottom-1 left-0 h-2 w-full origin-left rounded-full bg-[#f5c77e]"
+                  />
+                </span>
+                <br />
+                little minds.
+              </h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4, duration: 0.6 }}
+                className="mt-7 max-w-[520px] text-lg leading-relaxed text-[#596578] md:text-xl"
+              >
+                Where little hands explore, big ideas bloom, and every child
+                discovers the joy of learning at their own pace.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 0.6 }}
+                className="mt-9 flex flex-wrap gap-4"
+              >
+                <SiteLink
+                  to="/contact?reason=School%20visit#message"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#e58b67] px-7 py-4 font-semibold text-white shadow-[0_8px_20px_rgba(229,139,103,0.25)] transition hover:-translate-y-1 hover:bg-[#d87854] hover:shadow-lg"
+                >
+                  Come visit us
+                  <span className="transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </SiteLink>
+
+                <SiteLink
+                  to="/programs"
+                  className="inline-flex items-center justify-center rounded-full border-2 border-[#263c72]/15 bg-white px-7 py-4 font-semibold text-[#263c72] transition hover:-translate-y-1 hover:border-[#263c72] hover:shadow-lg"
+                >
+                  Explore programs
+                </SiteLink>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.9 }}
+                className="mt-10 flex items-center gap-3"
+              >
+                <div className="flex -space-x-3">
+                  {WELCOME_PHOTOS.slice(0, 3).map((photo, i) => (
+                    <img
+                      key={photo.image}
+                      src={asset(photo.image)}
+                      alt=""
+                      className="h-11 w-11 rounded-full border-[3px] border-[#fff8ed] object-cover"
+                    />
+                  ))}
+                </div>
+
+                <div>
+                  <p className="text-sm font-bold text-[#263c72]">
+                    A community that cares
+                  </p>
+                  <p className="text-xs text-[#697586]">
+                    Happy children. Happy families.
+                  </p>
+                </div>
+              </motion.div>
+            </motion.div>
+
+            {/* Hero image */}
+            <div className="relative mx-auto w-full max-w-[580px]">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92, y: 30 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.3 }}
+                className="relative"
+              >
+                {/* Decorative frame */}
+                <div className="absolute -inset-4 rotate-3 rounded-[40px] bg-[#f6d6a9]" />
+
+                <div className="relative overflow-hidden rounded-[35px] border-[7px] border-white shadow-[0_25px_70px_rgba(39,60,114,0.15)]">
+                  <img
+                    src={asset('home-hero.png')}
+                    alt="Children learning and exploring in the Montessori classroom"
+                    className="h-[390px] w-full object-cover sm:h-[500px]"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#263c72]/30 to-transparent" />
+                </div>
+
+                {/* Floating decoration */}
+                <motion.div
+                  animate={{ y: [0, -12, 0], rotate: [0, 8, 0] }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  className="absolute -left-8 top-12 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#a8c89a] text-3xl shadow-lg"
+                >
+                  🌿
+                </motion.div>
+
+                <motion.div
+                  animate={{ y: [0, 10, 0], rotate: [0, -8, 0] }}
+                  transition={{
+                    duration: 5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  className="absolute -right-5 top-1/3 flex h-16 w-16 items-center justify-center rounded-full bg-[#f8ce78] text-3xl shadow-lg"
+                >
+                  ☀️
+                </motion.div>
+
+                <motion.div
+                  animate={{ y: [0, -8, 0], rotate: [0, 5, 0] }}
+                  transition={{
+                    duration: 5.5,
+                    repeat: Infinity,
+                    ease: 'easeInOut',
+                  }}
+                  className="absolute -bottom-6 -left-4 rounded-2xl border-4 border-white bg-[#fff] px-5 py-4 shadow-lg"
+                >
+                  <div className="flex items-center gap-3">
+                    <span className="text-3xl">🎨</span>
+                    <div>
+                      <p className="font-serif font-bold text-[#263c72]">
+                        Learn by doing
+                      </p>
+                      <p className="text-xs text-[#697586]">
+                        Play. Explore. Grow.
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  animate={{ rotate: [0, 15, 0], scale: [1, 1.08, 1] }}
+                  transition={{ duration: 5, repeat: Infinity }}
+                  className="absolute -bottom-4 -right-3 text-5xl"
+                >
+                  ✳
+                </motion.div>
+              </motion.div>
+            </div>
           </div>
         </Container>
       </section>
 
-      <section className="bg-brand-cream py-12 md:py-20 px-5 md:px-10">
+      {/* ================= INTRO / PHILOSOPHY ================= */}
+      <section className="relative overflow-hidden bg-[#fff] px-5 py-20 md:px-10 md:py-28">
         <Container>
-          <h2 className="mb-8 text-center font-serif text-[clamp(2rem,4.3vw,3.7rem)] font-bold leading-tight text-brand-blue md:mb-24">
-            Early Childhood Montessori &amp; Academy
-          </h2>
-          <div className="mx-auto grid max-w-[1190px] grid-cols-1 items-center gap-5 lg:grid-cols-[1fr_245px] lg:gap-16">
-            <div>
-              <p className="mb-4 text-lg font-semibold italic text-[#ed2929] md:text-[27px]">
-                "Radiance on undiscovered movement"
-              </p>
-              <blockquote className="mb-3 max-w-[900px] text-sm leading-snug text-[#26323d] md:text-[23px] text-justify">
-                "ECEC Montessori gives, your child a strong basis in the most formative and
-                important years for developing into a responsible happy and fulfilled person."
-              </blockquote>
-              <strong className="text-xs md:text-base">• &nbsp;Dr.Maria Montessori (1870 AD - 1952 AD)</strong>
+          <Reveal>
+            <div className="mb-14 text-center">
+              <span className="mb-4 inline-block rounded-full bg-[#edf4e8] px-4 py-2 text-sm font-bold text-[#6b8c5e]">
+                OUR PHILOSOPHY
+              </span>
+
+              <h2 className="mx-auto max-w-[900px] font-serif text-[clamp(35px,5vw,65px)] font-bold leading-tight text-[#263c72]">
+                Every child is a little world waiting to{' '}
+                <span className="text-[#e58b67]">discover.</span>
+              </h2>
             </div>
-            <img
-              src={asset('montessori-portrait.png')}
-              alt="Portrait of Maria Montessori"
-              className="mx-auto w-[98px] justify-self-center object-contain md:w-full"
-            />
+          </Reveal>
+
+          <div className="mx-auto max-w-[1150px]">
+            <div className="grid items-center gap-12 lg:grid-cols-[1fr_280px] lg:gap-20">
+              <Reveal>
+                <div className="relative rounded-[30px] bg-[#fff8ed] p-8 md:p-12">
+                  <span className="absolute -left-3 -top-5 text-5xl text-[#f5c77e]">
+                    ✳
+                  </span>
+
+                  <p className="mb-5 font-serif text-xl font-bold italic text-[#e58b67] md:text-2xl">
+                    "Radiance on undiscovered movement"
+                  </p>
+
+                  <blockquote className="font-serif text-lg leading-relaxed text-[#455267] md:text-2xl">
+                    ECEC Montessori gives your child a strong basis in the most
+                    formative and important years for developing into a
+                    responsible, happy and fulfilled person.
+                  </blockquote>
+
+                  <div className="mt-7 flex items-center gap-3">
+                    <div className="h-1 w-12 rounded-full bg-[#e58b67]" />
+                    <strong className="text-sm text-[#263c72] md:text-base">
+                      Dr. Maria Montessori (1870–1952)
+                    </strong>
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.2}>
+                <div className="relative mx-auto w-full max-w-[230px]">
+                  <div className="absolute inset-0 rotate-6 rounded-[30px] bg-[#dce9ff]" />
+
+                  <img
+                    src={asset('montessori-portrait.png')}
+                    alt="Maria Montessori"
+                    className="relative mx-auto w-full rounded-[30px] bg-[#f6f0e6] object-contain"
+                  />
+
+                  <div className="absolute -bottom-5 -right-5 rounded-full bg-[#f6d6a9] p-4 text-2xl">
+                    📚
+                  </div>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </Container>
       </section>
 
-      <section className="md:px-20 px-5 py-12 md:py-16">
+      {/* ================= WELCOME ================= */}
+      <section className="overflow-hidden bg-[#f1f6ed] px-5 py-20 md:px-10 md:py-24">
         <Container>
-          <h2 className="mb-10 text-center text-[27px] font-medium md:mb-20 md:text-[34px]">
-            Welcome to Early Childhood Montessori
-          </h2>
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
-            <div className="text-[15px] leading-snug text-brand-blue md:text-lg">
-              <p className="mb-5">
-                For over 25 years, we've been providing exceptional Montessori education to
-                children from infancy through kindergarten. Our carefully prepared environments
-                encourage independence, creativity, and a lifelong love of learning.
-              </p>
-              <p className="mb-5">
-                Founded on the principles of Dr. Maria Montessori, we believe in respecting each
-                child as a unique individual and supporting their natural development through
-                hands-on exploration and discovery.
-              </p>
-              <SiteLink to="/about" className="inline-flex items-center justify-center rounded-[7px] bg-brand-blue px-7 py-3 text-base font-medium text-white transition hover:-translate-y-0.5 hover:shadow-lg md:text-lg">
-                Learn More about us
-              </SiteLink>
-            </div>
-            <div className="grid grid-cols-2 gap-3.5">
-              {WELCOME_PHOTOS.map((photo) => (
-                <div key={photo.image} className="group relative overflow-hidden rounded-2xl bg-[#f1f4f8] transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_32px_rgba(32,47,97,0.12)]">
+          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+            {/* Text */}
+            <Reveal>
+              <div>
+                <span className="mb-4 inline-block rounded-full bg-white px-4 py-2 text-sm font-bold text-[#6b8c5e]">
+                  WELCOME TO ECEC
+                </span>
+
+                <h2 className="mb-7 font-serif text-[clamp(36px,5vw,62px)] font-bold leading-tight text-[#263c72]">
+                  Childhood is not a race.
+                  <span className="text-[#e58b67]">
+                    {' '}
+                    It's an adventure.
+                  </span>
+                </h2>
+
+                <p className="mb-5 text-lg leading-relaxed text-[#596578]">
+                  For over 25 years, we've been providing exceptional Montessori
+                  education to children from infancy through kindergarten. Our
+                  carefully prepared environments encourage independence,
+                  creativity, and a lifelong love of learning.
+                </p>
+
+                <p className="mb-8 text-lg leading-relaxed text-[#596578]">
+                  Founded on the principles of Dr. Maria Montessori, we respect
+                  each child as a unique individual and support their natural
+                  development through hands-on exploration and discovery.
+                </p>
+
+                <SiteLink
+                  to="/about"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#263c72] px-7 py-4 font-semibold text-white transition hover:-translate-y-1 hover:bg-[#354e8b] hover:shadow-lg"
+                >
+                  Discover our story
+                  <span className="transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </SiteLink>
+              </div>
+            </Reveal>
+
+            {/* Images */}
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              className="grid grid-cols-2 gap-4"
+            >
+              {WELCOME_PHOTOS.map((photo, i) => (
+                <motion.div
+                  key={photo.image}
+                  variants={fadeUp}
+                  transition={{
+                    duration: 0.7,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  className={`group relative overflow-hidden rounded-[28px] bg-white p-2 shadow-sm ${
+                    i % 2 === 0 ? 'translate-y-0' : 'translate-y-8'
+                  }`}
+                >
                   <img
                     src={asset(photo.image)}
                     alt={photo.alt}
                     style={{ objectPosition: photo.position }}
                     loading="lazy"
                     decoding="async"
-                    className="h-[135px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.06] md:h-[175px]"
+                    className="h-[190px] w-full rounded-[22px] object-cover transition-transform duration-700 group-hover:scale-105 md:h-[250px]"
                   />
-                </div>
+
+                  <div className="pointer-events-none absolute inset-2 rounded-[22px] bg-gradient-to-t from-[#263c72]/10 to-transparent" />
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </Container>
       </section>
 
-      <section className="bg-[#e8efff] pb-16 pt-12 px-10">
+      {/* ================= FEATURES ================= */}
+      <section className="relative overflow-hidden bg-[#fff8ed] px-5 py-20 md:px-10 md:py-28">
         <Container>
-          <SectionHeading
-            title="Why Choose Montessori?"
-            subtitle="Our approach fosters independence, confidence, and a natural love of learning"
-            className="mb-9 md:mb-14"
-          />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-9">
-            {FEATURES.map((feature) => (
-              <article key={feature.title} className="group relative isolate min-h-0 rounded-[14px] bg-white p-6 shadow-[0_1px_1px_rgba(123,140,168,0.13)] transition-[translate,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_32px_rgba(32,47,97,0.12)] md:min-h-[220px] md:px-7">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-[9px] bg-[#e1ecff] text-[#2468eb] transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-[7deg]">
-                  <Icon name={feature.icon} size={22} />
-                </span>
-                <h3 className="mb-2 mt-5 text-lg font-semibold text-[#27313b]">{feature.title}</h3>
-                <p className="m-0 text-[15px] leading-snug text-[#526071]">{feature.detail}</p>
-              </article>
-            ))}
-          </div>
+          <Reveal>
+            <SectionHeading
+              title="Little steps. Big discoveries."
+              subtitle="A learning environment that helps children become confident, independent and joyful learners."
+              className="mb-14"
+            />
+          </Reveal>
+
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {FEATURES.map((feature, index) => {
+              const colors = [
+                'bg-[#fff0e6]',
+                'bg-[#e9f2e4]',
+                'bg-[#e8efff]',
+                'bg-[#fff4d9]',
+                'bg-[#f4e9f7]',
+                'bg-[#e5f5f1]',
+              ];
+
+              return (
+                <motion.article
+                  key={feature.title}
+                  variants={fadeUp}
+                  transition={{
+                    duration: 0.65,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  whileHover={{ y: -8, scale: 1.02 }}
+                  className={`group relative overflow-hidden rounded-[28px] ${colors[index % colors.length]} p-7 md:p-9`}
+                >
+                  <motion.div
+                    whileHover={{ rotate: 10, scale: 1.1 }}
+                    className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-[#263c72] shadow-sm"
+                  >
+                    <Icon name={feature.icon} size={28} />
+                  </motion.div>
+
+                  <h3 className="mb-3 mt-6 font-serif text-2xl font-bold text-[#263c72]">
+                    {feature.title}
+                  </h3>
+
+                  <p className="text-base leading-relaxed text-[#596578]">
+                    {feature.detail}
+                  </p>
+
+                  <div className="absolute -bottom-10 -right-10 h-28 w-28 rounded-full bg-white/40 transition-transform duration-500 group-hover:scale-150" />
+                </motion.article>
+              );
+            })}
+          </motion.div>
         </Container>
       </section>
 
-      <section className="md:px-10 px-5 pb-16 pt-12 md:pb-24 md:pt-14">
+      {/* ================= PROGRAMS ================= */}
+      <section className="overflow-hidden bg-white px-5 py-20 md:px-10 md:py-28">
         <Container>
-          <SectionHeading
-            title="Our Programs"
-            subtitle="Age appropriate environments designed for optimal development"
-            className="mb-9 md:mb-20"
-          />
-          <ProgramCards />
+          <Reveal>
+            <SectionHeading
+              title="A wonderful journey at every age"
+              subtitle="Age-appropriate environments designed to nurture every stage of your child's development."
+              className="mb-14"
+            />
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <ProgramCards />
+          </Reveal>
         </Container>
       </section>
 
-      <section className="bg-[linear-gradient(115deg,#263d88,#4c1789)] py-12 text-white md:py-16 md:px-10 px-5">
+      {/* ================= TESTIMONIALS ================= */}
+      <section className="relative isolate overflow-hidden bg-[#263c72] px-5 py-20 text-white md:px-10 md:py-28">
+        {/* Decorations */}
+        <motion.div
+          animate={{ rotate: [0, 360] }}
+          transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
+          className="pointer-events-none absolute -left-20 top-0 text-[250px] leading-none text-white/[0.04]"
+        >
+          ✳
+        </motion.div>
+
+        <motion.div
+          animate={{ y: [0, 15, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute -right-16 bottom-0 text-[220px] leading-none text-white/[0.04]"
+        >
+          ☁
+        </motion.div>
+
         <Container>
-          <SectionHeading
-            title="What Parents Say"
-            subtitle="Hear from the families who've experienced the Montessori difference"
-            className="mb-9 md:mb-20 [&_p]:text-white/80"
-          />
+          <Reveal>
+            <SectionHeading
+              title="Little hearts. Big happy stories."
+              subtitle="The most beautiful part of our journey is the families who walk alongside us."
+              className="mb-14 [&_h2]:text-white [&_p]:text-white/70"
+            />
+          </Reveal>
+
           {isLoading ? (
-            <p className="text-center text-white/70">Loading testimonials…</p>
+            <p className="text-center text-white/70">
+              Loading testimonials…
+            </p>
           ) : error ? (
-            <p className="text-center text-white/70">Unable to load testimonials right now.</p>
+            <p className="text-center text-white/70">
+              Unable to load testimonials right now.
+            </p>
           ) : testimonials.length === 0 ? (
-            <p className="text-center text-white/70">No testimonials yet — check back soon.</p>
+            <p className="text-center text-white/70">
+              No testimonials yet — check back soon.
+            </p>
           ) : (
-            <TestimonialsCarousel testimonials={testimonials} />
+            <Reveal>
+              <TestimonialsCarousel testimonials={testimonials} />
+            </Reveal>
           )}
         </Container>
       </section>
 
+      {/* ================= FINAL CTA ================= */}
+      <section className="overflow-hidden bg-[#fff8ed] px-5 py-20 md:px-10 md:py-28">
+        <Container>
+          <Reveal>
+            <div className="relative overflow-hidden rounded-[35px] bg-[#f6d6a9] px-7 py-16 text-center md:px-16 md:py-20">
+              <motion.div
+                animate={{ rotate: [0, 10, 0] }}
+                transition={{ duration: 5, repeat: Infinity }}
+                className="absolute left-8 top-8 text-4xl md:left-16 md:top-12 md:text-6xl"
+              >
+                🌼
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 4, repeat: Infinity }}
+                className="absolute bottom-8 right-8 text-4xl md:bottom-12 md:right-16 md:text-6xl"
+              >
+                🌈
+              </motion.div>
+
+              <div className="relative z-10 mx-auto max-w-[750px]">
+                <h2 className="mb-5 font-serif text-[clamp(36px,5vw,65px)] font-bold leading-tight text-[#263c72]">
+                  Let's make childhood magical.
+                </h2>
+
+                <p className="mx-auto mb-8 max-w-[600px] text-lg leading-relaxed text-[#455267] md:text-xl">
+                  Come see our little world of discovery, creativity and joyful
+                  learning. We would love to welcome your family.
+                </p>
+
+                <SiteLink
+                  to="/contact?reason=School%20visit#message"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#263c72] px-8 py-4 font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:bg-[#354e8b]"
+                >
+                  Schedule a school visit
+                  <span className="transition-transform group-hover:translate-x-1">
+                    →
+                  </span>
+                </SiteLink>
+              </div>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* ================= JOURNEY ================= */}
       <JourneySection secondary="Admission Info" />
     </>
   );

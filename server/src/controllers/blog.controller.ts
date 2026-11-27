@@ -100,7 +100,7 @@ export const listBlogs = async (req: Request, res: Response) => {
 export const listPublishedBlogs = async (req: Request, res: Response) => {
     const publishedBlog = await Blog.find({ status: "published" });
     if (publishedBlog.length === 0) {
-        throw new HttpError(404, "No any Blogs are Posted yet");
+         res.status(200).json({status:true,message:"No Any Blog published Yet"});
     }
 
 

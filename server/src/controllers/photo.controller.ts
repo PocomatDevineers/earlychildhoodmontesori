@@ -80,7 +80,7 @@ export const listPhotos = async (req: Request, res: Response) => {
 export const listPublishedPhotos = async (req: Request, res: Response) => {
     const publishedPhotos = await Photo.find({ status: "published" });
     if (publishedPhotos.length === 0) {
-        throw new HttpError(404, "No any photos published Yet");
+        res.status(200).json({ status: true, message: "No any photos published Yet" });
     }
 
     res.status(200).json({

@@ -70,7 +70,7 @@ export const listPublishedPrograms = async (req: Request,
     _next: NextFunction) => {
     const publishedProgram = await Program.find({ status: "published" });
     if (publishedProgram.length === 0) {
-        throw new HttpError(404, "No Any Program published Yet");
+        res.status(200).json({status:true,message:"No Any Program published Yet"});
     }
 
     res.status(200).json({

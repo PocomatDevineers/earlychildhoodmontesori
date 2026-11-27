@@ -98,7 +98,7 @@ export const listTestimonials = async (
 export const listApprovedTestimonial=async(req:Request,res:Response)=>{
         const approvedTestimonials=await Testimonial.find({status:"approved"});
         if(approvedTestimonials.length===0){
-            throw new HttpError(404,"Testimonial not Approved Yet");
+            res.status(200).json({status:true,message:"Testimonials not approved yet"});
         }
 
         res.status(200).json({status:true,message:"approved testimonial fetched",data:approvedTestimonials});

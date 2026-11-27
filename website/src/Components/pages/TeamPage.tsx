@@ -74,9 +74,14 @@ export default function TeamPage() {
           title="Our Team"
           description="The dedicated educators and staff who bring the Montessori philosophy to life for every child, every day."
         />
-        <section className="pb-16 pt-7">
+        <section className="relative overflow-hidden bg-[#fffdf9] pb-16 pt-10 md:pt-14">
           <Container>
-            <p className="text-center text-lg">Loading team members...</p>
+            <div className="mx-auto max-w-3xl rounded-[28px] border border-[#eee7df] bg-white p-10 text-center shadow-[0_12px_40px_-20px_rgba(38,60,114,0.12)]">
+              <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-4 border-[#e8e2d9] border-t-[#263c72]" />
+              <p className="m-0 text-lg font-medium text-[#263c72]">
+                Loading team members...
+              </p>
+            </div>
           </Container>
         </section>
       </>
@@ -91,11 +96,13 @@ export default function TeamPage() {
           title="Our Team"
           description="The dedicated educators and staff who bring the Montessori philosophy to life for every child, every day."
         />
-        <section className="pb-16 pt-7">
+        <section className="relative overflow-hidden bg-[#fffdf9] pb-16 pt-10 md:pt-14">
           <Container>
-            <p className="text-center text-lg text-red-500">
-              Failed to load team members. Please try again later.
-            </p>
+            <div className="mx-auto max-w-3xl rounded-[28px] border border-red-100 bg-white p-10 text-center shadow-sm">
+              <p className="m-0 text-lg leading-relaxed text-red-500">
+                Failed to load team members. Please try again later.
+              </p>
+            </div>
           </Container>
         </section>
       </>
@@ -111,11 +118,13 @@ export default function TeamPage() {
           title="Our Team"
           description="The dedicated educators and staff who bring the Montessori philosophy to life for every child, every day."
         />
-        <section className="pb-16 pt-7">
+        <section className="relative overflow-hidden bg-[#fffdf9] pb-16 pt-10 md:pt-14">
           <Container>
-            <p className="text-center text-lg text-gray-500">
-              No team members available at the moment.
-            </p>
+            <div className="mx-auto max-w-3xl rounded-[28px] border border-[#eee7df] bg-white p-10 text-center shadow-sm">
+              <p className="m-0 text-lg text-[#7b8494]">
+                No team members available at the moment.
+              </p>
+            </div>
           </Container>
         </section>
       </>
@@ -130,15 +139,33 @@ export default function TeamPage() {
         description="The dedicated educators and staff who bring the Montessori philosophy to life for every child, every day."
       />
 
-      <section className="pb-2.5 pt-4 px-5 md:pb-12 md:pt-8 md:px-12">
-        <Container className="grid grid-cols-1 items-center gap-7 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-11">
+      {/* ── Team Introduction ── */}
+      <section className="relative overflow-hidden bg-[#fffdf9] px-5 pb-10 pt-10 md:px-12 md:pb-16 md:pt-16">
+        {/* Decorative background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-[#f4d9bb]/35 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-[#dce8d8]/40 blur-3xl"
+        />
+
+        <Container className="relative grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-14">
+          {/* Introduction text */}
           <div className="animate-{fade}" data-reveal>
-            <h2 className="mb-5 font-lora text-[29px] font-normal leading-tight md:text-[28px] lg:text-[40px]">
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d9a16f]/20 bg-[#f5e9dc] px-4 py-2 text-xs font-semibold tracking-wide text-[#9b6847] md:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#d9a16f]" />
+              The People Behind Our Care
+            </span>
+
+            <h2 className="mb-6 font-lora text-[29px] font-normal leading-tight text-[#263c72] md:text-[36px] lg:text-[42px]">
               Our staff are guided by the
               <br />
-              <span className="text-brand-blue">Principles</span> of –
+              <span className="font-semibold text-[#d58a64]">Principles</span> of –
             </h2>
-            <p className="text-[15px] leading-relaxed md:text-sm lg:text-lg xl:text-[19px]">
+
+            <p className="text-[15px] leading-8 text-[#596579] md:text-base lg:text-lg">
               It is a common fact that the future of the student lies in the hands of their teacher.
               <br />
               We have a team of competent and dedicated teachers, holding a diploma in the
@@ -149,37 +176,88 @@ export default function TeamPage() {
               <br />
               We work together to make our school a place where we enjoy our work.
             </p>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              <span className="rounded-full bg-[#e7f0e4] px-4 py-2 text-xs font-medium text-[#4e805b] md:text-sm">
+                <span className="mr-2">✦</span>Dedicated Educators
+              </span>
+              <span className="rounded-full bg-[#e8efff] px-4 py-2 text-xs font-medium text-[#3159a8] md:text-sm">
+                <span className="mr-2">✦</span>Child-Centered
+              </span>
+              <span className="rounded-full bg-[#f5e9dc] px-4 py-2 text-xs font-medium text-[#9b6847] md:text-sm">
+                <span className="mr-2">✦</span>Montessori Inspired
+              </span>
+            </div>
           </div>
-          <div className="justify-self-center">
-            <svg
-              className="h-auto w-[230px] animate-[cap-float_8s_ease-in-out_infinite] text-black md:w-[min(100%,410px)] [animation-play-state:paused] ambient-active:[animation-play-state:running]"
-              viewBox="0 0 360 280"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M8 86 184 11l169 75-169 76L8 86Z" />
-              <path d="m92 143 92 42 104-47v86l-104 47-92-45v-83Z" />
-              <path d="M37 102h12v91c10 14 15 34 17 50-8 9-19 13-28 11-7 0-13-3-18-7 1-20 7-42 17-55v-90Z" />
-            </svg>
+
+          {/* Decorative illustration */}
+          <div className="relative justify-self-center">
+            <div className="absolute inset-8 rounded-full bg-[#f2e6d5] blur-2xl" />
+            <div className="relative rounded-[32px] border border-white/80 bg-gradient-to-br from-[#f6ead9] to-[#e8efff] p-6 shadow-[0_20px_50px_-20px_rgba(38,60,114,0.16)] md:p-8">
+              <svg
+                className="h-auto w-[230px] animate-[cap-float_8s_ease-in-out_infinite] text-[#263c72] md:w-[min(100%,410px)] [animation-play-state:paused] ambient-active:[animation-play-state:running]"
+                viewBox="0 0 360 280"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M8 86 184 11l169 75-169 76L8 86Z" />
+                <path d="m92 143 92 42 104-47v86l-104 47-92-45v-83Z" />
+                <path d="M37 102h12v91c10 14 15 34 17 50-8 9-19 13-28 11-7 0-13-3-18-7 1-20 7-42 17-55v-90Z" />
+              </svg>
+
+              <div className="mt-3 text-center">
+                <p className="m-0 font-serif text-lg font-semibold text-[#263c72] md:text-xl">
+                  Growing Together
+                </p>
+                <p className="m-0 mt-1 text-xs text-[#788399] md:text-sm">
+                  Inspiring little learners every day
+                </p>
+              </div>
+            </div>
           </div>
         </Container>
       </section>
 
-      <section className="pb-16 pt-7">
-        <Container>
-          <div className="text-center">
-            <h2 className="inline-block rounded-full bg-brand-blue px-5 py-1.5 text-[22px] font-normal leading-tight text-white md:text-[36px]">
+      {/* ── Team Members ── */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#f5f1e9] via-[#faf8f4] to-[#fffdf9] px-5 pb-20 pt-14 md:px-12 md:pb-24 md:pt-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 top-20 h-72 w-72 rounded-full bg-[#dce8d8]/40 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-32 bottom-10 h-72 w-72 rounded-full bg-[#e8efff]/50 blur-3xl"
+        />
+
+        <Container className="relative">
+          {/* Section heading */}
+          <div className="mb-10 text-center md:mb-14">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#263c72]/10 bg-white/70 px-4 py-2 text-xs font-semibold tracking-wide text-[#263c72] backdrop-blur md:text-sm">
+              <span className="h-2 w-2 rounded-full bg-[#d9a16f]" />
+              Meet the People
+            </span>
+
+            <h2 className="mb-3 font-serif text-3xl font-bold leading-tight text-[#263c72] md:text-4xl lg:text-5xl">
               Get to know our team
             </h2>
-            <p className="m-0 text-[23px] leading-snug md:text-[35px]">Dedicated Team Members</p>
+
+            <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#6b7280] md:text-base">
+              Dedicated Team Members
+            </p>
+
+            <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-[#d9a16f]" />
           </div>
 
-          <TeamTabs
-            groups={availableGroups.map((id) => ({ id, label: GROUP_LABELS[id] }))}
-            active={safeActiveGroup}
-            onSelect={selectGroup}
-          />
+          {/* Tabs */}
+          <div className="mb-10 rounded-[24px] border border-[#e9e2d9] bg-white/80 p-3 shadow-[0_10px_30px_-18px_rgba(38,60,114,0.15)] backdrop-blur md:mb-12 md:p-5">
+            <TeamTabs
+              groups={availableGroups.map((id) => ({ id, label: GROUP_LABELS[id] }))}
+              active={safeActiveGroup}
+              onSelect={selectGroup}
+            />
+          </div>
 
+          {/* Team cards */}
           {availableGroups.map((groupId) => (
             <div
               key={groupId}
@@ -190,7 +268,7 @@ export default function TeamPage() {
               hidden={safeActiveGroup !== groupId}
               tabIndex={0}
             >
-              <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 lg:grid-cols-3 lg:gap-12">
+              <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 lg:grid-cols-3 lg:gap-10">
                 {groupedStaff[groupId].map((member) => (
                   <StaffCard key={member._id} member={member} />
                 ))}

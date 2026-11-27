@@ -7,13 +7,6 @@ import type { Program } from '@/types/program';
 import { ProgramCards } from '../Sections';
 
 /* ─────────────────────────────────────────────────────────────
-   Deterministic tone per program (stable across renders/order)
-   ───────────────────────────────────────────────────────────── */
-
-
-
-
-/* ─────────────────────────────────────────────────────────────
    Page
    ───────────────────────────────────────────────────────────── */
 export default function ProgramsPage() {
@@ -40,13 +33,13 @@ export default function ProgramsPage() {
     return (
       <>
         <PageHero />
-        <section className="bg-white pb-20 pt-12">
+        <section className="bg-[#fffdf9] pb-20 pt-12">
           <Container>
             <div className="grid grid-cols-1 gap-6 px-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-8 md:px-20">
               {Array.from({ length: 6 }).map((_, i) => (
                 <div
                   key={i}
-                  className="h-[280px] animate-pulse rounded-3xl bg-gradient-to-br from-[#f4f5f9] to-[#eceef5]"
+                  className="h-[280px] animate-pulse rounded-[28px] border border-[#f0e8df] bg-gradient-to-br from-[#faf3eb] to-[#f2f0eb]"
                 />
               ))}
             </div>
@@ -61,9 +54,9 @@ export default function ProgramsPage() {
     return (
       <>
         <PageHero />
-        <section className="bg-white py-20">
+        <section className="bg-[#fffdf9] py-20">
           <Container>
-            <p className="text-center text-base text-red-500">
+            <p className="rounded-2xl border border-red-100 bg-red-50 px-6 py-8 text-center text-base text-red-500">
               Failed to load programs. Please try again later.
             </p>
           </Container>
@@ -77,9 +70,9 @@ export default function ProgramsPage() {
     return (
       <>
         <PageHero />
-        <section className="bg-white py-20">
+        <section className="bg-[#fffdf9] py-20">
           <Container>
-            <p className="text-center text-base text-gray-500">
+            <p className="rounded-2xl border border-[#eee7dd] bg-white px-6 py-8 text-center text-base text-gray-500">
               No programs available at the moment.
             </p>
           </Container>
@@ -96,14 +89,14 @@ export default function ProgramsPage() {
       {/* ── Stat strip ── */}
       <section className="relative z-10 -mt-12 px-5 md:px-20">
         <Container>
-          <div className="grid grid-cols-2 gap-3 rounded-3xl border border-[#e7e9f2] bg-white/95 p-5 shadow-[0_20px_50px_-20px_rgba(32,47,97,0.25)] backdrop-blur md:grid-cols-4 md:gap-6 md:p-7">
+          <div className="grid grid-cols-2 gap-3 rounded-[28px] border border-[#eee8df] bg-white/95 p-5 shadow-[0_18px_55px_-24px_rgba(38,60,114,0.2)] backdrop-blur md:grid-cols-4 md:gap-6 md:p-7">
             <Stat label="Programs" value={totals.programs} accent="text-brand-blue" />
-            <Stat label="Total Seats" value={totals.seats} accent="text-[#11905a]" />
-            <Stat label="Educators" value={totals.teachers} accent="text-[#7b3fb8]" />
+            <Stat label="Total Seats" value={totals.seats} accent="text-[#548568]" />
+            <Stat label="Educators" value={totals.teachers} accent="text-[#a17baf]" />
             <Stat
               label="Starting From"
               value={`Rs. ${totals.minFee.toLocaleString()}`}
-              accent="text-[#b0721a]"
+              accent="text-[#c18a49]"
               isText
             />
           </div>
@@ -111,7 +104,7 @@ export default function ProgramsPage() {
       </section>
 
       {/* ── Program cards ── */}
-      <section className="bg-white pb-20 pt-16">
+      <section className="bg-[#fffdf9] pb-20 pt-16">
         <Container>
           <SectionHeading
             title="Explore Our Programs"
@@ -121,33 +114,37 @@ export default function ProgramsPage() {
             className="mb-12 md:px-12 px-5"
           />
 
-          <ProgramCards expanded={true}/>
-         
+          <ProgramCards expanded={true} />
         </Container>
       </section>
 
       {/* ── Admission breakdown table ── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#f7f8fc] to-white pb-20 pt-16">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#f5f1e9] via-[#faf8f4] to-[#fffdf9] pb-20 pt-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-brand-blue/5 blur-3xl"
+          className="pointer-events-none absolute -left-32 top-20 h-72 w-72 rounded-full bg-[#dce8d8]/60 blur-3xl"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-[#e8efff]/60 blur-3xl"
+        />
+
         <Container>
-          <div className="mb-10 flex items-center gap-4 px-5 md:px-20">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-blue font-serif text-xl font-bold text-white shadow-[0_10px_24px_-8px_rgba(40,60,130,0.5)]">
+          <div className="relative mb-10 flex items-center gap-4 px-5 md:px-20">
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[#263c72] font-serif text-xl font-bold text-white shadow-[0_10px_24px_-8px_rgba(40,60,130,0.35)]">
               {totals.programs}
             </span>
             <div>
               <h2 className="m-0 font-serif text-2xl font-bold leading-tight text-brand-ink md:text-[28px]">
                 Admission Breakdown
               </h2>
-              <p className="m-0 mt-1 text-sm text-[#657796]">
+              <p className="m-0 mt-1 text-sm leading-relaxed text-[#657796]">
                 Program structure, class duration, and capacity at a glance.
               </p>
             </div>
           </div>
 
-          <div className="mx-5 overflow-hidden rounded-3xl border border-[#e2e6f0] bg-white shadow-[0_20px_50px_-24px_rgba(22,36,76,0.22)] md:mx-20">
+          <div className="relative mx-5 overflow-hidden rounded-[28px] border border-[#e8e2d9] bg-white shadow-[0_18px_50px_-25px_rgba(22,36,76,0.2)] md:mx-20">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[860px] border-collapse text-left">
                 <thead className="sticky top-0 z-10">
@@ -162,7 +159,7 @@ export default function ProgramsPage() {
                     ].map((h) => (
                       <th
                         key={h}
-                        className="bg-brand-blue px-6 py-5 font-lora text-[13px] font-semibold uppercase tracking-wider text-white first:rounded-tl-3xl last:rounded-tr-3xl"
+                        className="bg-[#263c72] px-6 py-5 font-lora text-[12px] font-semibold uppercase tracking-wider text-white first:rounded-tl-3xl last:rounded-tr-3xl"
                       >
                         {h}
                       </th>
@@ -174,30 +171,30 @@ export default function ProgramsPage() {
                     <tr
                       key={p._id}
                       className={cn(
-                        'group transition-colors',
-                        i % 2 === 1 ? 'bg-[#fafbff]' : 'bg-white',
-                        'hover:bg-[#eef3ff]',
+                        'group transition-colors duration-300',
+                        i % 2 === 1 ? 'bg-[#faf8f5]' : 'bg-white',
+                        'hover:bg-[#f0f4ff]',
                       )}
                     >
-                      <td className="whitespace-nowrap border-b border-[#eef0f7] px-6 py-5 text-[14px] font-semibold text-brand-ink">
+                      <td className="whitespace-nowrap border-b border-[#eee9e2] px-6 py-5 text-[14px] font-semibold text-brand-ink">
                         <span className="inline-flex items-center gap-3">
-                          <span className="h-2 w-2 rounded-full bg-brand-blue/60 transition-transform group-hover:scale-150" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#d9a16f] transition-transform duration-300 group-hover:scale-150" />
                           {p.name}
                         </span>
                       </td>
-                      <td className="border-b border-[#eef0f7] px-6 py-5 text-[13px] text-[#574f4e]">
+                      <td className="border-b border-[#eee9e2] px-6 py-5 text-[13px] text-[#574f4e]">
                         {p.ageRange}
                       </td>
-                      <td className="border-b border-[#eef0f7] px-6 py-5 text-[13px] text-[#574f4e]">
+                      <td className="border-b border-[#eee9e2] px-6 py-5 text-[13px] text-[#574f4e]">
                         {p.classDuration}
                       </td>
-                      <td className="border-b border-[#eef0f7] px-6 py-5 text-[13px] text-[#574f4e]">
+                      <td className="border-b border-[#eee9e2] px-6 py-5 text-[13px] text-[#574f4e]">
                         {p.noOfTeachers}
                       </td>
-                      <td className="border-b border-[#eef0f7] px-6 py-5 text-[13px] text-[#574f4e]">
+                      <td className="border-b border-[#eee9e2] px-6 py-5 text-[13px] text-[#574f4e]">
                         {p.noOfChildren}
                       </td>
-                      <td className="border-b border-[#eef0f7] px-6 py-5 text-[13px] font-semibold text-[#11905a]">
+                      <td className="border-b border-[#eee9e2] px-6 py-5 text-[13px] font-semibold text-[#548568]">
                         Rs. {p.monthlyFee.toLocaleString()}
                       </td>
                     </tr>
@@ -210,16 +207,20 @@ export default function ProgramsPage() {
       </section>
 
       {/* ── CTA ── */}
-      <section className="px-5 pb-24 md:px-20">
+      <section className="bg-[#fffdf9] px-5 pb-24 md:px-20">
         <Container>
-          <div className="relative isolate overflow-hidden rounded-[28px] bg-gradient-to-br from-brand-blue via-[#2d3f8f] to-[#1b2865] px-8 py-14 text-center shadow-[0_30px_60px_-24px_rgba(27,40,101,0.6)] md:px-16 md:py-16">
+          <div className="relative isolate overflow-hidden rounded-[32px] bg-gradient-to-br from-[#263c72] via-[#344b85] to-[#1d2d60] px-8 py-14 text-center shadow-[0_25px_60px_-25px_rgba(27,40,101,0.45)] md:px-16 md:py-16">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-white/5 blur-3xl"
+              className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-[#f6d6a9]/10 blur-3xl"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-[#c05ad7]/10 blur-3xl"
+              className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-[#dce8d8]/10 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-[15%] top-8 h-16 w-16 rounded-full border border-white/10"
             />
 
             <h2 className="relative mb-4 font-serif text-[28px] font-bold leading-tight text-white md:text-[38px]">
@@ -233,13 +234,13 @@ export default function ProgramsPage() {
             <div className="relative flex flex-wrap justify-center gap-3 md:gap-5">
               <SiteLink
                 to="/contact?reason=School%20visit#message"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-semibold text-brand-blue shadow-[0_10px_24px_-8px_rgba(0,0,0,0.4)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-10px_rgba(0,0,0,0.5)] md:px-9 md:text-base"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#fff8ed] px-7 py-3 text-sm font-semibold text-brand-blue shadow-[0_8px_24px_-8px_rgba(0,0,0,0.2)] transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg md:px-9 md:text-base"
               >
                 Schedule a Visit
               </SiteLink>
               <SiteLink
                 to="/admissions"
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/30 bg-white/10 px-7 py-3 text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20 md:px-9 md:text-base"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/25 bg-white/10 px-7 py-3 text-sm font-semibold text-white backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/20 md:px-9 md:text-base"
               >
                 Admission Info
               </SiteLink>
@@ -256,28 +257,32 @@ export default function ProgramsPage() {
    ───────────────────────────────────────────────────────────── */
 function PageHero() {
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#fffbea] via-[#fff7e0] to-[#f6ecff] pb-24 pt-16 md:pb-32 md:pt-24">
+    <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#fff8ed] via-[#fff4df] to-[#f2eee7] pb-24 pt-16 md:pb-32 md:pt-24">
       {/* Decorative blobs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-[#ffd6f0]/40 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-[#f4d9bb]/50 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#c6d4ff]/40 blur-3xl"
+        className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#dce8d8]/50 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[12%] top-[15%] h-24 w-24 rounded-full border border-[#d9a16f]/20"
       />
 
       <Container>
         <div className="mx-auto max-w-3xl px-5 text-center md:px-12">
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-blue/15 bg-white/70 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-brand-blue backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-blue" />
-            Programs
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#263c72]/10 bg-white/75 px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-brand-blue shadow-sm backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#d9a16f]" />
+            Discover &amp; Grow
           </span>
 
           <h1 className="mb-5 font-serif text-[34px] font-bold leading-[1.1] text-brand-ink md:text-[56px]">
             Our Educational
             <br />
-            <span className="bg-gradient-to-r from-brand-blue to-[#c05ad7] bg-clip-text text-transparent">
+            <span className="text-[#d58a64]">
               Programs
             </span>
           </h1>
@@ -304,7 +309,7 @@ function Stat({
   isText?: boolean;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl px-3 py-2 text-center md:px-4 md:py-3">
+    <div className="flex flex-col items-center justify-center rounded-2xl px-3 py-3 text-center transition duration-300 hover:-translate-y-1 md:px-4 md:py-4">
       <span
         className={cn(
           'font-serif font-bold leading-none',
@@ -324,7 +329,7 @@ function Stat({
 export function Meta({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="mb-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#8a93a8]">
+      <dt className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#8a93a8]">
         {label}
       </dt>
       <dd className="m-0 text-[13px] font-semibold leading-snug text-brand-ink">{value}</dd>
