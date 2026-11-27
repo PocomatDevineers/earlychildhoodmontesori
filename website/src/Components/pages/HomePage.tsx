@@ -155,7 +155,7 @@ export default function HomePage() {
                 <div className="flex -space-x-3">
                   {WELCOME_PHOTOS.slice(0, 3).map((photo, i) => (
                     <img
-                      key={photo.image}
+                      key={i}
                       src={asset(photo.image)}
                       alt=""
                       className="h-11 w-11 rounded-full border-[3px] border-[#fff8ed] object-cover"

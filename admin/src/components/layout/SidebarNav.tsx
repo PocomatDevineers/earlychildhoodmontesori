@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   LayoutGrid,
   ClipboardList,
@@ -48,7 +48,9 @@ export function SidebarNav() {
   return (
     <Sidebar className="school-sidebar">
       <SidebarHeader className="school-sidebar-brand">
+        <Link to="https://earlychildhood.edu.np">
         <img src="/assets/school-logo.jpg" alt="School logo" width={52} height={52} />
+        </Link>
         <div>
           <strong>Early Childhood</strong>
           <span>Montessori</span>
