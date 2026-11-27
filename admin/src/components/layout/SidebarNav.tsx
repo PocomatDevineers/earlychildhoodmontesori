@@ -48,13 +48,24 @@ export function SidebarNav() {
   return (
     <Sidebar className="school-sidebar">
       <SidebarHeader className="school-sidebar-brand">
-        <Link to="https://earlychildhood.edu.np">
-        <img src="/assets/school-logo.jpg" alt="School logo" width={52} height={52} />
-        </Link>
-        <div>
-          <strong>Early Childhood</strong>
-          <span>Montessori</span>
-        </div>
+        <a
+          href="https://earlychildhood.edu.np"
+          className="flex items-center gap-3"
+        >
+          <img
+            src="/assets/school-logo.jpg"
+            alt="Early Childhood Montessori logo"
+            width={52}
+            height={52}
+            className="object-contain"
+          />
+
+          <div className="flex flex-col">
+            <strong>Early Childhood</strong>
+            <span>Montessori</span>
+          </div>
+        </a>
+
       </SidebarHeader>
 
       <SidebarContent>
