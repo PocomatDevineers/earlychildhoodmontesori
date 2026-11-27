@@ -80,8 +80,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-7 border-t border-[#8a8f96] pt-5 text-center text-[11px] text-[#bec2ca] lg:text-sm">
-          {SITE_NAME.copyright}
+        <div className="mt-7 flex items-start justify-between gap-4 border-t border-[#8a8f96] pt-5 text-[11px] text-[#bec2ca] lg:text-sm">
+          <span className="text-left">{SITE_NAME.copyright}</span>
+          <span className="text-right">Contributors: Manoj Sunar, Mayank Gurung and Kritagya Kumar Manandhar</span>
         </div>
       </Container>
     </footer>
