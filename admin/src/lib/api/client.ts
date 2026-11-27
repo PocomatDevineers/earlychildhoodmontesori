@@ -1,7 +1,8 @@
-// src/lib/api/client.ts
+
+ // src/lib/api/client.ts
 
 import axios, {
-  AxiosError,
+  type AxiosError,
   type AxiosInstance,
   type AxiosRequestConfig,
   type InternalAxiosRequestConfig,
@@ -61,6 +62,52 @@ function runRefresh(): Promise<void> {
   return refreshPromise;
 }
 
+// ─────────── API ERROR HANDLER ───────────
+
+function normalizeApiError(
+  error: AxiosError<{
+    error?: {
+      message?: string;
+      details?: unknown;
+      code?: string;
+    };
+  }>
+): ApiErrorShape {
+  const status = error.response?.status ?? 0;
+  const data = error.response?.data;
+
+  const apiError: ApiErrorShape = {
+    status,
+    message:
+      data?.error?.message ??
+      (error.code === "ECONNABORTED"
+        ? "Request timed out. Please try again."
+        : error.message) ??
+      "Something went wrong",
+    details: data?.error?.details,
+    code: data?.error?.code,
+  };
+
+  if (status === 403) {
+    apiError.message = "You don't have permission to do that.";
+  }
+
+  if (status === 422) {
+    apiError.message =
+      data?.error?.message ?? "Validation failed. Check your input.";
+  }
+
+  if (status === 429) {
+    apiError.message = "Too many requests. Try again in a moment.";
+  }
+
+  if (status >= 500) {
+    apiError.message = "Server error. Please try again later.";
+  }
+
+  return apiError;
+}
+
 // ─────────── RESPONSE INTERCEPTOR ───────────
 
 api.interceptors.response.use(
@@ -76,70 +123,45 @@ api.interceptors.response.use(
     }>
   ) => {
     const config = error.config as RetriableConfig | undefined;
-    const status = error.response?.status ?? 0;
+    const status = error.response?.status;
 
-    // ─────────── REFRESH ON 401 ───────────
+    // ─────────── HANDLE 401 ───────────
 
     if (
       status === 401 &&
       config &&
-      !config._retried &&
       !isNoRefreshPath(config.url)
     ) {
+      // If this original request has already been retried,
+      // do not attempt refresh again.
+      if (config._retried) {
+        sessionEvents.emitExpired();
+        return Promise.reject(normalizeApiError(error));
+      }
+
+      // Mark request to prevent infinite retry.
       config._retried = true;
 
       try {
-        // Get a new access token
+        // Refresh access token.
+        // Concurrent requests share the same refresh promise.
         await runRefresh();
 
-        // Retry the original request
+        // Retry original request with the new access token cookie.
         return api.request(config);
       } catch {
-        // Refresh failed
+        // Refresh failed.
+        // Emit session expired only once in this error path.
         sessionEvents.emitExpired();
+
+        // Reject the original request.
+        return Promise.reject(normalizeApiError(error));
       }
-    }
-
-    // ─────────── SESSION EXPIRED ───────────
-
-    if (status === 401 && !isNoRefreshPath(config?.url)) {
-      sessionEvents.emitExpired();
     }
 
     // ─────────── API ERROR ───────────
 
-    const data = error.response?.data;
-
-    const apiError: ApiErrorShape = {
-      status,
-      message:
-        data?.error?.message ??
-        (error.code === "ECONNABORTED"
-          ? "Request timed out. Please try again."
-          : error.message) ??
-        "Something went wrong",
-      details: data?.error?.details,
-      code: data?.error?.code,
-    };
-
-    if (status === 403) {
-      apiError.message = "You don't have permission to do that.";
-    }
-
-    if (status === 422) {
-      apiError.message =
-        data?.error?.message ?? "Validation failed. Check your input.";
-    }
-
-    if (status === 429) {
-      apiError.message = "Too many requests. Try again in a moment.";
-    }
-
-    if (status >= 500) {
-      apiError.message = "Server error. Please try again later.";
-    }
-
-    return Promise.reject(apiError);
+    return Promise.reject(normalizeApiError(error));
   }
 );
 

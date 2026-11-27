@@ -1,4 +1,5 @@
-// src/lib/auth/AuthProvider.tsx
+
+ // src/lib/auth/AuthProvider.tsx
 
 import {
   createContext,
@@ -17,6 +18,8 @@ import { sessionEvents } from "./sessionEvents";
 import type { ApiErrorShape, Envelope } from "@/types/api";
 import type { AuthUser, LoginInput } from "@/types/auth";
 import { ENDPOINTS } from "../api/endPoints";
+
+// ─────────── CONTEXT ───────────
 
 interface AuthContextValue {
   user: AuthUser | null;
@@ -60,10 +63,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const meQuery = useQuery<AuthUser | null, ApiErrorShape>({
     queryKey: qk.auth.me,
+
     queryFn: async () => {
       try {
+        // Axios interceptor automatically handles access token refresh.
         return await meRequest();
       } catch (err) {
+        // No valid session after refresh attempt.
         if ((err as ApiErrorShape)?.status === 401) {
           return null;
         }
@@ -71,6 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         throw err;
       }
     },
+
     retry: false,
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
@@ -80,6 +87,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const loginMutation = useMutation<AuthUser, ApiErrorShape, LoginInput>({
     mutationFn: loginRequest,
+
     onSuccess: (user) => {
       qc.setQueryData(qk.auth.me, user);
     },
@@ -89,10 +97,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logoutMutation = useMutation<void, ApiErrorShape, void>({
     mutationFn: logoutRequest,
+
     onSettled: () => {
+      // Explicit logout clears cached application data.
       qc.clear();
     },
   });
+
+  // ─────────── AUTH ACTIONS ───────────
 
   const login = useCallback(
     async (input: LoginInput) => {
@@ -105,6 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await logoutMutation.mutateAsync();
     } catch {
+      // Clear local application state even if logout API fails.
       qc.clear();
     }
   }, [logoutMutation.mutateAsync, qc]);
@@ -113,7 +126,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     return sessionEvents.onExpired(() => {
-      qc.clear();
+      // Only reset authentication state.
+      // Do not clear the entire React Query cache.
+      qc.setQueryData(qk.auth.me, null);
     });
   }, [qc]);
 
@@ -122,8 +137,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AuthContextValue>(
     () => ({
       user: meQuery.data ?? null,
+
+      // Query initialization always resolves to either data or error.
       isLoading: meQuery.isLoading,
+
       isAuthenticated: !!meQuery.data,
+
       login,
       logout,
     }),
