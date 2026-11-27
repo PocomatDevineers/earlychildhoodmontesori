@@ -72,6 +72,7 @@ export class CloudinaryService {
     }
   }
 
+  
   /**
    * Extract public_id from a Cloudinary URL.
    * https://res.cloudinary.com/.../upload/v123/folder/abc.jpg  →  folder/abc
