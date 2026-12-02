@@ -43,7 +43,7 @@ export function Header() {
   }, [open]);
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1536px)');
+    const mq = window.matchMedia('(min-width: 1200px)');
     const onChange = () => mq.matches && setOpen(false);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -111,14 +111,14 @@ export function Header() {
             initial={{ opacity: 0, x: -15 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="min-w-0 max-w-[78%] shrink"
+            className="min-w-0 shrink-0"
           >
             <Brand />
           </motion.div>
 
           {/* ================= DESKTOP NAV ================= */}
           <nav
-            className="hidden min-w-0 items-center gap-0.5 2xl:flex 2xl:gap-1"
+            className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 min-[1200px]:flex 2xl:gap-1"
             aria-label="Main navigation"
           >
             {NAV_ITEMS.map((item, index) => {
@@ -137,7 +137,7 @@ export function Header() {
                   <SiteLink
                     to={item.path}
                     className={cn(
-                       'group relative flex items-center whitespace-nowrap rounded-full px-2.5 py-2 text-[12px] font-semibold transition-all duration-300 2xl:px-3.5 2xl:text-[13px]', 
+                       'group relative flex items-center whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-semibold transition-all duration-300 min-[1360px]:px-2.5 min-[1360px]:text-[12px] 2xl:px-3.5 2xl:text-[13px]', 
                       active
                         ? 'bg-[#e9f2e4] text-[#263c72]'
                         : 'text-[#526071] hover:bg-[#fff0e6] hover:text-[#d87854]',
@@ -166,11 +166,11 @@ export function Header() {
             initial={{ opacity: 0, x: 15 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="hidden shrink-0 2xl:block"
+            className="hidden shrink-0 min-[1200px]:block"
           >
             <SiteLink
               to="/contact?reason=School%20visit#message"
-              className="group inline-flex items-center gap-1.5 rounded-full bg-[#e58b67] px-3 py-2.5 text-xs font-bold text-white shadow-[0_4px_14px_rgba(229,139,103,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#d87854] hover:shadow-lg 2xl:gap-2 2xl:px-5 2xl:text-sm"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-[#e58b67] px-2.5 py-2.5 text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(229,139,103,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#d87854] hover:shadow-lg 2xl:gap-2 2xl:px-5 2xl:text-sm"
             >
               <span>Visit our school</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -182,7 +182,7 @@ export function Header() {
           {/* ================= MOBILE MENU BUTTON ================= */}
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e9e3d7] bg-white text-[#263c72] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e9f2e4] active:scale-95 2xl:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e9e3d7] bg-white text-[#263c72] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e9f2e4] active:scale-95 min-[1200px]:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
@@ -201,7 +201,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-[#263c72]/35 backdrop-blur-sm 2xl:hidden"
+            className="fixed inset-0 z-40 bg-[#263c72]/35 backdrop-blur-sm min-[1200px]:hidden"
             aria-hidden="true"
             onClick={() => setOpen(false)}
           />
@@ -231,7 +231,7 @@ export function Header() {
             },
           },
         }}
-        className="fixed inset-y-0 right-0 z-50 flex h-[100dvh] w-[min(92vw,400px)] max-w-full flex-col overflow-hidden border-l border-[#eee5d6] bg-[#fffaf2] shadow-2xl 2xl:hidden"
+        className="fixed inset-y-0 right-0 z-50 flex h-[100dvh] w-[min(92vw,400px)] max-w-full flex-col overflow-hidden border-l border-[#eee5d6] bg-[#fffaf2] shadow-2xl min-[1200px]:hidden"
         aria-hidden={!open}
       >
         {/* Drawer decorative background */}
