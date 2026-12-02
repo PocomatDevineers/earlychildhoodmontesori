@@ -76,13 +76,13 @@ export default function HomePage() {
         </div>
 
         <Container className="relative">
-          <div className="grid min-h-[680px] items-center gap-12 py-16 lg:grid-cols-2 lg:gap-8 lg:py-24">
+          <div className="grid min-h-0 items-center gap-10 py-10 sm:gap-12 sm:py-14 lg:py-20 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-10 2xl:gap-16">
             {/* Hero text */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: 'easeOut' }}
-              className="relative z-10 max-w-[600px]"
+              className="relative z-10 mx-auto w-full max-w-[680px] xl:mx-0"
             >
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
@@ -175,7 +175,7 @@ export default function HomePage() {
             </motion.div>
 
             {/* Hero image */}
-            <div className="relative mx-auto w-full max-w-[580px]">
+            <div className="relative mx-auto w-full max-w-[760px] px-2 sm:px-4 xl:max-w-none xl:px-0">
               <motion.div
                 initial={{ opacity: 0, scale: 0.92, y: 30 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -183,16 +183,17 @@ export default function HomePage() {
                 className="relative"
               >
                 {/* Decorative frame */}
-                <div className="absolute -inset-4 rotate-3 rounded-[40px] bg-[#f6d6a9]" />
+                <div className="absolute -inset-2 rotate-2 rounded-[28px] bg-[#f6d6a9] sm:-inset-3 sm:rounded-[36px] lg:-inset-4 lg:rounded-[42px]" />
 
-                <div className="relative overflow-hidden rounded-[35px] border-[7px] border-white shadow-[0_25px_70px_rgba(39,60,114,0.15)]">
+                <div className="relative overflow-hidden rounded-[24px] border-4 border-white bg-[#f6f0e6] shadow-[0_25px_70px_rgba(39,60,114,0.18)] sm:rounded-[32px] sm:border-[6px] lg:rounded-[38px] lg:border-[8px]">
                   <img
                     src={asset('home-hero.png')}
                     alt="Children learning and exploring in the Montessori classroom"
-                    className="h-[390px] w-full object-cover sm:h-[500px]"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="block h-auto max-h-[72vh] min-h-[300px] w-full object-contain sm:min-h-[400px] lg:min-h-[500px] xl:min-h-[580px] 2xl:min-h-[640px]"
                   />
-
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#263c72]/30 to-transparent" />
                 </div>
 
                 {/* Floating decoration */}
@@ -203,7 +204,7 @@ export default function HomePage() {
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className="absolute -left-8 top-12 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#a8c89a] text-3xl shadow-lg"
+                  className="absolute -left-2 top-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#a8c89a] text-xl shadow-lg sm:-left-5 sm:top-10 sm:h-14 sm:w-14 sm:text-2xl lg:-left-7 lg:h-16 lg:w-16 lg:text-3xl"
                 >
                   🌿
                 </motion.div>
@@ -215,7 +216,7 @@ export default function HomePage() {
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className="absolute -right-5 top-1/3 flex h-16 w-16 items-center justify-center rounded-full bg-[#f8ce78] text-3xl shadow-lg"
+                  className="absolute -right-2 top-1/3 flex h-11 w-11 items-center justify-center rounded-full bg-[#f8ce78] text-xl shadow-lg sm:-right-4 sm:h-14 sm:w-14 sm:text-2xl lg:-right-5 lg:h-16 lg:w-16 lg:text-3xl"
                 >
                   ☀️
                 </motion.div>
@@ -227,10 +228,10 @@ export default function HomePage() {
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className="absolute -bottom-6 -left-4 rounded-2xl border-4 border-white bg-[#fff] px-5 py-4 shadow-lg"
+                  className="absolute -bottom-4 left-1 max-w-[calc(100%-1rem)] rounded-xl border-2 border-white bg-[#fff] px-3 py-2 shadow-lg sm:-bottom-5 sm:-left-3 sm:rounded-2xl sm:border-4 sm:px-4 sm:py-3 lg:-bottom-6 lg:-left-4 lg:px-5 lg:py-4"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-3xl">🎨</span>
+                    <span className="text-2xl sm:text-3xl">🎨</span>
                     <div>
                       <p className="font-serif font-bold text-[#263c72]">
                         Learn by doing
@@ -245,7 +246,7 @@ export default function HomePage() {
                 <motion.div
                   animate={{ rotate: [0, 15, 0], scale: [1, 1.08, 1] }}
                   transition={{ duration: 5, repeat: Infinity }}
-                  className="absolute -bottom-4 -right-3 text-5xl"
+                  className="absolute -bottom-3 -right-1 text-3xl sm:-bottom-4 sm:-right-2 sm:text-4xl lg:-right-3 lg:text-5xl"
                 >
                   ✳
                 </motion.div>

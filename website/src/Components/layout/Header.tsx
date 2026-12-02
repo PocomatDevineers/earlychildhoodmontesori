@@ -43,7 +43,7 @@ export function Header() {
   }, [open]);
 
   useEffect(() => {
-    const mq = window.matchMedia('(min-width: 1024px)');
+    const mq = window.matchMedia('(min-width: 1536px)');
     const onChange = () => mq.matches && setOpen(false);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -61,8 +61,8 @@ export function Header() {
       )}
     >
       {/* ================= TOP BAR ================= */}
-      <div className="hidden bg-[#263c72] text-white md:block">
-        <Container className="flex min-h-[42px] items-center justify-between gap-4 py-1.5 text-[12px] lg:text-[13px]">
+      <div className="hidden bg-[#263c72] text-white 2xl:block">
+        <Container className="flex min-h-[42px] items-center justify-between gap-3 py-1.5 text-[12px] lg:gap-4 lg:text-[13px]">
           <div className="flex min-w-0 items-center gap-5">
             <span className="inline-flex items-center gap-2 truncate">
               <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10">
@@ -105,20 +105,20 @@ export function Header() {
           scrolled && 'bg-[#fffaf2]/95',
         )}
       >
-        <Container className="flex min-h-[72px] items-center justify-between gap-4 md:min-h-[82px]">
+        <Container className="flex min-h-[64px] items-center justify-between gap-2 py-2 sm:min-h-[72px] sm:gap-3 xl:min-h-[78px] 2xl:min-h-[84px]">
           {/* Brand */}
           <motion.div
             initial={{ opacity: 0, x: -15 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="shrink-0"
+            className="min-w-0 max-w-[78%] shrink"
           >
             <Brand />
           </motion.div>
 
           {/* ================= DESKTOP NAV ================= */}
           <nav
-            className="hidden items-center gap-1 lg:flex xl:gap-2"
+            className="hidden min-w-0 items-center gap-0.5 2xl:flex 2xl:gap-1"
             aria-label="Main navigation"
           >
             {NAV_ITEMS.map((item, index) => {
@@ -137,7 +137,7 @@ export function Header() {
                   <SiteLink
                     to={item.path}
                     className={cn(
-                      'group relative flex items-center whitespace-nowrap rounded-full px-4 py-2.5 text-[14px] font-semibold transition-all duration-300 xl:px-5 xl:text-[15px]',
+                       'group relative flex items-center whitespace-nowrap rounded-full px-2.5 py-2 text-[12px] font-semibold transition-all duration-300 2xl:px-3.5 2xl:text-[13px]', 
                       active
                         ? 'bg-[#e9f2e4] text-[#263c72]'
                         : 'text-[#526071] hover:bg-[#fff0e6] hover:text-[#d87854]',
@@ -166,11 +166,11 @@ export function Header() {
             initial={{ opacity: 0, x: 15 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
-            className="hidden shrink-0 lg:block"
+            className="hidden shrink-0 2xl:block"
           >
             <SiteLink
               to="/contact?reason=School%20visit#message"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#e58b67] px-5 py-3 text-sm font-bold text-white shadow-[0_4px_14px_rgba(229,139,103,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#d87854] hover:shadow-lg xl:px-6"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-[#e58b67] px-3 py-2.5 text-xs font-bold text-white shadow-[0_4px_14px_rgba(229,139,103,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#d87854] hover:shadow-lg 2xl:gap-2 2xl:px-5 2xl:text-sm"
             >
               <span>Visit our school</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -182,7 +182,7 @@ export function Header() {
           {/* ================= MOBILE MENU BUTTON ================= */}
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e9e3d7] bg-white text-[#263c72] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e9f2e4] active:scale-95 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e9e3d7] bg-white text-[#263c72] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#e9f2e4] active:scale-95 2xl:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
@@ -201,7 +201,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-[#263c72]/35 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-[#263c72]/35 backdrop-blur-sm 2xl:hidden"
             aria-hidden="true"
             onClick={() => setOpen(false)}
           />
@@ -231,7 +231,7 @@ export function Header() {
             },
           },
         }}
-        className="fixed inset-y-0 right-0 z-50 flex w-[88%] max-w-[400px] flex-col overflow-hidden border-l border-[#eee5d6] bg-[#fffaf2] shadow-2xl lg:hidden"
+        className="fixed inset-y-0 right-0 z-50 flex h-[100dvh] w-[min(92vw,400px)] max-w-full flex-col overflow-hidden border-l border-[#eee5d6] bg-[#fffaf2] shadow-2xl 2xl:hidden"
         aria-hidden={!open}
       >
         {/* Drawer decorative background */}
@@ -239,7 +239,7 @@ export function Header() {
         <div className="pointer-events-none absolute -left-16 bottom-28 h-48 w-48 rounded-full bg-[#fff0e6]/80" />
 
         {/* Drawer Header */}
-        <div className="relative flex items-center justify-between border-b border-[#eee5d6] px-5 py-5">
+        <div className="relative flex shrink-0 items-center justify-between border-b border-[#eee5d6] px-4 py-3 sm:px-5 sm:py-4">
           <Brand />
 
           <button
@@ -253,7 +253,7 @@ export function Header() {
         </div>
 
         {/* Contact info */}
-        <div className="relative border-b border-[#eee5d6] bg-[#f1f6ed] px-5 py-4">
+        <div className="relative shrink-0 border-b border-[#eee5d6] bg-[#f1f6ed] px-3 py-2 sm:px-5 sm:py-3">
           <a
             href={SCHOOL_DETAILS.phoneLink}
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#526071] transition hover:bg-white hover:text-[#263c72]"
@@ -277,7 +277,7 @@ export function Header() {
 
         {/* Navigation Links */}
         <nav
-          className="relative flex-1 overflow-y-auto px-4 py-6"
+          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-4 sm:py-5"
           aria-label="Mobile navigation"
         >
           <p className="mb-4 px-3 text-xs font-bold uppercase tracking-[0.18em] text-[#a0a5af]">
@@ -294,7 +294,7 @@ export function Header() {
               },
               closed: {},
             }}
-            className="space-y-2"
+            className="space-y-1.5 sm:space-y-2"
           >
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.path);
@@ -317,7 +317,7 @@ export function Header() {
                     to={item.path}
                     onClick={() => setOpen(false)}
                     className={cn(
-                      'flex items-center justify-between rounded-2xl px-4 py-4 text-[15px] font-semibold transition-all duration-300',
+                       'flex min-h-11 items-center justify-between rounded-2xl px-3 py-3 text-sm font-semibold transition-all duration-300 sm:px-4 sm:py-3.5 sm:text-[15px]', 
                       active
                         ? 'bg-[#e9f2e4] text-[#263c72] shadow-sm'
                         : 'text-[#526071] hover:bg-white hover:text-[#e58b67]',
@@ -342,7 +342,7 @@ export function Header() {
           </motion.ul>
 
           {/* Decorative element */}
-          <div className="mt-8 rounded-[25px] bg-[#fff0e6] p-5">
+          <div className="mt-5 rounded-[25px] bg-[#fff0e6] p-4 sm:mt-8 sm:p-5">
             <div className="mb-3 flex items-center gap-3">
               <span className="text-3xl">🌱</span>
               <p className="font-serif text-lg font-bold text-[#263c72]">
@@ -357,7 +357,7 @@ export function Header() {
         </nav>
 
         {/* Drawer CTA */}
-        <div className="relative border-t border-[#eee5d6] bg-[#fffaf2] p-5">
+        <div className="relative shrink-0 border-t border-[#eee5d6] bg-[#fffaf2] p-3 sm:p-5">
           <SiteLink
             to="/contact?reason=School%20visit#message"
             onClick={() => setOpen(false)}
