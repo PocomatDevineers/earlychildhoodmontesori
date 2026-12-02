@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import * as motion from 'framer-motion/m';
 
 import { SCHOOL_DETAILS, SCHOOL_MAP_URL, SITE_NAME } from '@/lib/constants';
 import { FOOTER_PROGRAM_LINKS, FOOTER_QUICK_LINKS } from '@/lib/constants/navigation';

@@ -3,7 +3,7 @@ import { FEATURES, WELCOME_PHOTOS } from '@/lib/constants';
 import { useListTestimonials } from '@/hooks/usePublicApi';
 import { Container, Icon, SectionHeading, SiteLink } from '../Common';
 import { JourneySection, ProgramCards, TestimonialsCarousel } from '../Sections';
-import { motion } from 'framer-motion';
+import * as motion from 'framer-motion/m';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -69,7 +69,7 @@ export default function HomePage() {
           <motion.div
             animate={{ y: [0, 15, 0], rotate: [0, -10, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute right-0 top-0 h-72 w-72 rounded-full bg-[#dce9ff] opacity-60 blur-[2px]"
+            className="absolute right-0 top-0 h-72 w-72 rounded-full bg-[#dce9ff] opacity-20 blur-[2px]"
           />
 
           <div className="absolute bottom-0 left-0 h-40 w-full bg-gradient-to-t from-[#fff8ed] to-transparent" />
@@ -79,7 +79,7 @@ export default function HomePage() {
           <div className="grid min-h-0 items-center gap-10 py-10 sm:gap-12 sm:py-14 lg:py-20 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] xl:gap-10 2xl:gap-16">
             {/* Hero text */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
+              initial={{ opacity: 1, x: 0 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: 'easeOut' }}
               className="relative z-10 mx-auto w-full max-w-[680px] xl:mx-0"
@@ -91,14 +91,14 @@ export default function HomePage() {
                 className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#f0d9b8] bg-white/80 px-4 py-2 shadow-sm"
               >
                 <span className="text-xl">🌱</span>
-                <span className="text-sm font-semibold tracking-wide text-[#65805c]">
+                <span className="text-sm font-semibold tracking-wide text-[#4d6b3f]">
                   A LITTLE PLACE FOR BIG DREAMS
                 </span>
               </motion.div>
 
               <h1 className="font-serif text-[clamp(45px,7vw,84px)] font-bold leading-[1.05] tracking-tight text-[#263c72]">
                 Growing
-                <span className="relative inline-block text-[#e58b67]">
+                <span className="relative inline-block text-[#bf4f24]">
                   {' '}
                   curious
                   <motion.span
@@ -113,7 +113,7 @@ export default function HomePage() {
               </h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 1, y: 0 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.6 }}
                 className="mt-7 max-w-[520px] text-lg leading-relaxed text-[#596578] md:text-xl"
@@ -130,7 +130,7 @@ export default function HomePage() {
               >
                 <SiteLink
                   to="/contact?reason=School%20visit#message"
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#e58b67] px-7 py-4 font-semibold text-white shadow-[0_8px_20px_rgba(229,139,103,0.25)] transition hover:-translate-y-1 hover:bg-[#d87854] hover:shadow-lg"
+                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-[#b94a1f] px-7 py-4 font-semibold text-white shadow-[0_8px_20px_rgba(229,139,103,0.25)] transition hover:-translate-y-1 hover:bg-[#a4401b] hover:shadow-lg"
                 >
                   Come visit us
                   <span className="transition-transform group-hover:translate-x-1">
@@ -167,7 +167,7 @@ export default function HomePage() {
                   <p className="text-sm font-bold text-[#263c72]">
                     A community that cares
                   </p>
-                  <p className="text-xs text-[#697586]">
+                  <p className="text-xs text-[#4b5563]">
                     Happy children. Happy families.
                   </p>
                 </div>
@@ -177,7 +177,7 @@ export default function HomePage() {
             {/* Hero image */}
             <div className="relative mx-auto w-full max-w-[760px] px-2 sm:px-4 xl:max-w-none xl:px-0">
               <motion.div
-                initial={{ opacity: 0, scale: 0.92, y: 30 }}
+                initial={{ opacity: 1, scale: 1, y: 0 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.3 }}
                 className="relative"
@@ -186,14 +186,25 @@ export default function HomePage() {
                 <div className="absolute -inset-2 rotate-2 rounded-[28px] bg-[#f6d6a9] sm:-inset-3 sm:rounded-[36px] lg:-inset-4 lg:rounded-[42px]" />
 
                 <div className="relative overflow-hidden rounded-[24px] border-4 border-white bg-[#f6f0e6] shadow-[0_25px_70px_rgba(39,60,114,0.18)] sm:rounded-[32px] sm:border-[6px] lg:rounded-[38px] lg:border-[8px]">
-                  <img
-                    src={asset('home-hero.png')}
-                    alt="Children learning and exploring in the Montessori classroom"
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="block h-auto max-h-[72vh] min-h-[300px] w-full object-contain sm:min-h-[400px] lg:min-h-[500px] xl:min-h-[580px] 2xl:min-h-[640px]"
-                  />
+                  <picture>
+                    <source
+                      type="image/avif"
+                      srcSet={`${asset('home-hero-480.avif')} 480w, ${asset('home-hero-768.avif')} 768w, ${asset('home-hero.avif')} 1000w`}
+                      sizes="(min-width: 1024px) 566px, (min-width: 640px) 566px, calc(100vw - 54px)"
+                    />
+                    <img
+                      src={asset('home-hero.webp')}
+                      srcSet={`${asset('home-hero-480.webp')} 480w, ${asset('home-hero-768.webp')} 768w, ${asset('home-hero.webp')} 1000w`}
+                      sizes="(min-width: 1024px) 566px, (min-width: 640px) 566px, calc(100vw - 54px)"
+                      width={1000}
+                      height={563}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      alt="Children learning and exploring in the Montessori classroom"
+                      className="block h-auto max-h-[72vh] min-h-[300px] w-full object-contain sm:min-h-[400px] lg:min-h-[500px] xl:min-h-[580px] 2xl:min-h-[640px]"
+                    />
+                  </picture>
                 </div>
 
                 {/* Floating decoration */}
@@ -304,7 +315,11 @@ export default function HomePage() {
                   <div className="absolute inset-0 rotate-6 rounded-[30px] bg-[#dce9ff]" />
 
                   <img
-                    src={asset('montessori-portrait.png')}
+                    src={asset('montessori-portrait.webp')}
+                    width={230}
+                    height={267}
+                    loading="lazy"
+                    decoding="async"
                     alt="Maria Montessori"
                     className="relative mx-auto w-full rounded-[30px] bg-[#f6f0e6] object-contain"
                   />

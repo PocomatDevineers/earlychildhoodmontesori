@@ -1,7 +1,7 @@
-import { motion } from 'framer-motion';
+import * as motion from 'framer-motion/m';
 import { asset } from '@/lib/utils';
 import { Container, Icon, SectionHeading } from '../Common';
-import { JourneySection } from '../Sections';
+import { JourneySection } from '../Sections/JourneySection';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 35 },
@@ -19,14 +19,14 @@ const missionItems = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-brand-cream py-14 md:py-20">
+      <section className="relative overflow-hidden bg-brand-cream py-14 text-brand-ink md:py-20">
         {/* Decorative background */}
         <div className="pointer-events-none absolute -left-24 top-20 h-64 w-64 rounded-full bg-[#f4d9bb]/30 blur-3xl" />
         <div className="pointer-events-none absolute -right-24 bottom-20 h-72 w-72 rounded-full bg-[#dce8d8]/40 blur-3xl" />
 
         <Container>
           <motion.div
-            initial="hidden"
+            initial={{ opacity: 1, y: 0 }}
             animate="visible"
             variants={fadeUp}
             transition={{ duration: 0.7 }}
@@ -44,7 +44,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 items-center gap-10 px-5 md:px-12 lg:grid-cols-2 lg:gap-16">
             {/* Image */}
             <motion.div
-              initial={{ opacity: 0, x: -40 }}
+              initial={{ opacity: 1, x: 0 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8 }}
               className="relative"
@@ -54,11 +54,24 @@ export default function AboutPage() {
               <div className="absolute -bottom-5 -right-5 h-28 w-28 rounded-full bg-[#dfead8] md:h-36 md:w-36" />
 
               <div className="relative overflow-hidden rounded-[28px] border-[6px] border-white shadow-[0_20px_50px_rgba(38,60,114,0.12)]">
-                <img
-                  src={asset('school-campus.jpg')}
-                  alt="Early Childhood Montessori school building and courtyard"
-                  className="w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
-                />
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet={`${asset('school-campus-320.avif')} 320w, ${asset('school-campus-560.avif')} 560w, ${asset('school-campus-700.avif')} 700w`}
+                    sizes="(min-width: 1024px) calc((100vw - 280px) / 2), (min-width: 768px) calc(100vw - 156px), (min-width: 640px) calc(100vw - 100px), calc(100vw - 92px)"
+                  />
+                  <img
+                    src={asset('school-campus-700.webp')}
+                    srcSet={`${asset('school-campus-320.webp')} 320w, ${asset('school-campus-560.webp')} 560w, ${asset('school-campus-700.webp')} 700w`}
+                    sizes="(min-width: 1024px) calc((100vw - 280px) / 2), (min-width: 768px) calc(100vw - 156px), (min-width: 640px) calc(100vw - 100px), calc(100vw - 92px)"
+                    width={700}
+                    height={500}
+                    loading="eager"
+                    fetchPriority="high"
+                    alt="Early Childhood Montessori school building and courtyard"
+                    className="w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                  />
+                </picture>
               </div>
 
               {/* Since badge */}
@@ -91,14 +104,14 @@ export default function AboutPage() {
               className="relative"
             >
               <motion.div variants={fadeUp} transition={{ duration: 0.6 }}>
-                <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#f4e4d5] px-4 py-2 text-xs font-semibold tracking-wide text-[#9b5c3d] md:text-sm">
+                <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#f4e4d5] px-4 py-2 text-xs font-semibold tracking-wide text-[#7a3f24] md:text-sm">
                   <Icon name="sun" size={16} />
                   Our Story
                 </span>
 
                 <h2 className="mb-6 font-serif text-2xl font-bold leading-tight text-[#263c72] md:text-4xl">
                   A place where little minds{' '}
-                  <span className="text-[#d58a64]">grow big.</span>
+                  <span className="text-[#b14b25]">grow big.</span>
                 </h2>
               </motion.div>
 

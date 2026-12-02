@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import * as motion from 'framer-motion/m';
+import { AnimatePresence } from 'framer-motion';
 
 import { NAV_ITEMS } from '@/lib/constants/navigation';
 import { cn } from '@/lib/utils';
@@ -108,7 +109,7 @@ export function Header() {
         <Container className="flex min-h-[64px] items-center justify-between gap-2 py-2 sm:min-h-[72px] sm:gap-3 xl:min-h-[78px] 2xl:min-h-[84px]">
           {/* Brand */}
           <motion.div
-            initial={{ opacity: 0, x: -15 }}
+            initial={{ opacity: 1, x: 0 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             className="min-w-0 shrink-0"
@@ -127,7 +128,7 @@ export function Header() {
               return (
                 <motion.div
                   key={item.path}
-                  initial={{ opacity: 0, y: -10 }}
+                  initial={{ opacity: 1, y: 0 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     duration: 0.4,
@@ -163,14 +164,14 @@ export function Header() {
 
           {/* Desktop CTA */}
           <motion.div
-            initial={{ opacity: 0, x: 15 }}
+            initial={{ opacity: 1, x: 0 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             className="hidden shrink-0 min-[1200px]:block"
           >
             <SiteLink
               to="/contact?reason=School%20visit#message"
-              className="group inline-flex items-center gap-1.5 rounded-full bg-[#e58b67] px-2.5 py-2.5 text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(229,139,103,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#d87854] hover:shadow-lg 2xl:gap-2 2xl:px-5 2xl:text-sm"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-[#b94a1f] px-2.5 py-2.5 text-[11px] font-bold text-white shadow-[0_4px_14px_rgba(229,139,103,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#a4401b] hover:shadow-lg 2xl:gap-2 2xl:px-5 2xl:text-sm"
             >
               <span>Visit our school</span>
               <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -232,7 +233,8 @@ export function Header() {
           },
         }}
         className="fixed inset-y-0 right-0 z-50 flex h-[100dvh] w-[min(92vw,400px)] max-w-full flex-col overflow-hidden border-l border-[#eee5d6] bg-[#fffaf2] shadow-2xl min-[1200px]:hidden"
-        aria-hidden={!open}
+        aria-hidden={open ? undefined : true}
+        inert={!open}
       >
         {/* Drawer decorative background */}
         <div className="pointer-events-none absolute -right-20 top-28 h-56 w-56 rounded-full bg-[#e9f2e4]/70" />

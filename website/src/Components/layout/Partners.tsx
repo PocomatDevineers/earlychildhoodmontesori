@@ -25,6 +25,10 @@ export function Partners() {
             >
               <img
                 src={asset(logo.src)}
+                srcSet={`${asset(logo.src)} 120w, ${asset(logo.srcSet)} 180w`}
+                sizes="(min-width: 640px) clamp(60px, 5.8vw, 78px), 60px"
+                width={120}
+                height={120}
                 alt={logo.alt}
                 className="h-[60px] w-[60px] rounded-full bg-white object-contain sm:h-[clamp(60px,5.8vw,78px)] sm:w-[clamp(60px,5.8vw,78px)]"
                 loading="lazy"

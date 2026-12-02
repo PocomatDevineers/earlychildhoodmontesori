@@ -21,8 +21,12 @@ export function Brand({ light = false, className }: BrandProps) {
       )}
     >
       <img
-        src={asset('early-child-hood-logo.jpg')}
+        src={asset('early-child-hood-logo.webp')}
+        srcSet={`${asset('early-child-hood-logo-60.webp')} 60w, ${asset('early-child-hood-logo.webp')} 120w, ${asset('early-child-hood-logo-180.webp')} 180w`}
+        sizes="(min-width: 1024px) 59px, 48px"
         alt=""
+        width={120}
+        height={120}
         className={cn(
           'h-[52px] w-[48px] object-contain transition-transform duration-300 hover:-rotate-3 hover:scale-105 lg:h-[61px] lg:w-[59px]',
           light && 'rounded-sm bg-white',
@@ -31,7 +35,7 @@ export function Brand({ light = false, className }: BrandProps) {
       <span className="flex flex-col leading-none">
         <strong className="whitespace-nowrap font-serif text-[19px] font-extrabold lg:text-[25px]">
           {SITE_NAME.title}
-        </strong>
+        </strong>{' '}
         <small className="mt-1 font-lora text-xs font-bold [text-shadow:0.3px_0_currentColor,-0.3px_0_currentColor] lg:text-sm">
           {SITE_NAME.subtitle}
         </small>

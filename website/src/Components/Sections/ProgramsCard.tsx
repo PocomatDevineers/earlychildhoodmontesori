@@ -4,7 +4,7 @@ import type { Program } from '@/types/program';
 import { useListPrograms } from '@/hooks/usePublicApi';
 import { cn } from '@/lib/utils';
 import { SiteLink } from '../Common';
-import { Meta } from '../pages/ProgramPage';
+import { Meta } from './ProgramMeta';
 
 const CARD_TONES = [
   {

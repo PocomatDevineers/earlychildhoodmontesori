@@ -1,0 +1,16 @@
+# Early Childhood Montessori & Academy
+
+> A Montessori school in Pokhara, Nepal, with information for families about its school, programs, admissions, and school visits.
+
+## School information
+
+- [Home](https://earlychildhood.edu.np/): Introduction to the school and its learning environment.
+- [About](https://earlychildhood.edu.np/about): The school's background and Montessori approach.
+- [Programs](https://earlychildhood.edu.np/programs): Available learning programs.
+- [Admissions](https://earlychildhood.edu.np/admissions): Admission information and requirements.
+- [Enrollment](https://earlychildhood.edu.np/enroll): The enrollment application form.
+- [Team](https://earlychildhood.edu.np/team): School staff and teachers.
+- [Gallery](https://earlychildhood.edu.np/gallery): Photos from the school.
+- [Events](https://earlychildhood.edu.np/events): School events.
+- [Blog](https://earlychildhood.edu.np/blog): School articles and updates.
+- [Contact](https://earlychildhood.edu.np/contact): Contact details, location, and school visit enquiries.

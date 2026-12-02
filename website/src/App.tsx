@@ -1,11 +1,23 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
+import { lazy } from 'react';
 
 import { ROUTES } from './routes/path';
 import { useSiteMotion } from './hooks/useSiteMotion';
 import { Layout } from './Components/layout';
-import { AboutPage, AdmissionsPage, BlogPage, ContactPage, EnrollmentPage, GalleryPage, HomePage, NotFoundPage, ProgramsPage, TeamPage } from './Components/pages';
-import EventsPage from './Components/events/EventPage';
-import EventDetailsPage from './Components/events/EventDetailsPage';
+
+const HomePage = lazy(() => import('./Components/pages/HomePage'));
+
+const AboutPage = lazy(() => import('./Components/pages/AboutPage'));
+const AdmissionsPage = lazy(() => import('./Components/pages/AdmissionPage'));
+const BlogPage = lazy(() => import('./Components/pages/BlogPage'));
+const ContactPage = lazy(() => import('./Components/pages/ContactPage'));
+const EnrollmentPage = lazy(() => import('./Components/pages/EnrollmentPage'));
+const GalleryPage = lazy(() => import('./Components/pages/GalleryPage'));
+const NotFoundPage = lazy(() => import('./Components/pages/NotFoundPage'));
+const ProgramsPage = lazy(() => import('./Components/pages/ProgramPage'));
+const TeamPage = lazy(() => import('./Components/pages/TeamPage'));
+const EventsPage = lazy(() => import('./Components/events/EventPage'));
+const EventDetailsPage = lazy(() => import('./Components/events/EventDetailsPage'));
 
 
 function AppRoutes() {

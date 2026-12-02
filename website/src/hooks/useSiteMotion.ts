@@ -58,6 +58,7 @@ function startMotion(): () => void {
   let stagger = 0;
   let pointerFrame = 0;
   let activeCard: HTMLElement | null = null;
+  let activeBounds: DOMRect | null = null;
   let point = { x: 0, y: 0 };
 
   const reveals = new IntersectionObserver(
@@ -126,22 +127,26 @@ function startMotion(): () => void {
     if (!activeCard) return;
     ['--tilt-x', '--tilt-y', '--spot-x', '--spot-y'].forEach((p) => activeCard!.style.removeProperty(p));
     activeCard = null;
+    activeBounds = null;
   }
 
   function pointerMove(event: PointerEvent): void {
     if (!finePointer.matches || event.pointerType === 'touch' || !(event.target instanceof Element)) return;
     const card = event.target.closest<HTMLElement>(TILT_SELECTOR);
     if (card !== activeCard) {
+      // Measure before resetting styles, then reuse the bounds during this hover.
+      const bounds = card?.getBoundingClientRect() ?? null;
       resetCard();
       activeCard = card;
+      activeBounds = bounds;
     }
     if (!card) return;
     point = { x: event.clientX, y: event.clientY };
     if (pointerFrame) return;
     pointerFrame = window.requestAnimationFrame(() => {
       pointerFrame = 0;
-      if (!activeCard) return;
-      const bounds = activeCard.getBoundingClientRect();
+      if (!activeCard || !activeBounds) return;
+      const bounds = activeBounds;
       if (!bounds.width || !bounds.height) return;
       const x = Math.max(0, Math.min(1, (point.x - bounds.left) / bounds.width));
       const y = Math.max(0, Math.min(1, (point.y - bounds.top) / bounds.height));
@@ -194,6 +199,7 @@ function startMotion(): () => void {
   document.addEventListener('focusin', focusReveal);
   window.addEventListener('blur', resetCard);
   window.addEventListener('scroll', resetCard, { passive: true });
+  window.addEventListener('resize', resetCard);
 
   return () => {
     reveals.disconnect();
@@ -207,6 +213,7 @@ function startMotion(): () => void {
     document.removeEventListener('focusin', focusReveal);
     window.removeEventListener('blur', resetCard);
     window.removeEventListener('scroll', resetCard);
+    window.removeEventListener('resize', resetCard);
     tracked.forEach((element) => {
       element.classList.remove('reveal', 'in-view');
       element.style.removeProperty('--reveal-delay');
@@ -228,12 +235,13 @@ export function useSiteMotion(pathname: string): void {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let stopMotion: () => void = () => {};
     let progressFrame = 0;
+    let contentHeight = 0;
 
     function progress(): void {
       if (progressFrame) return;
       progressFrame = window.requestAnimationFrame(() => {
         progressFrame = 0;
-        const length = root.scrollHeight - window.innerHeight;
+        const length = contentHeight - window.innerHeight;
         root.style.setProperty(
           '--page-progress',
           String(length > 0 ? Math.max(0, Math.min(1, window.scrollY / length)) : 0),
@@ -254,7 +262,12 @@ export function useSiteMotion(pathname: string): void {
     visibilityChanged();
     progress();
 
-    const resize = 'ResizeObserver' in window ? new ResizeObserver(progress) : null;
+    // ResizeObserver supplies the laid-out size without forcing a layout on scroll.
+    const resize = 'ResizeObserver' in window ? new ResizeObserver(([entry]) => {
+      contentHeight = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+      progress();
+    }) : null;
+    if (!resize) contentHeight = root.scrollHeight;
     resize?.observe(document.body);
     window.addEventListener('scroll', progress, { passive: true });
     window.addEventListener('resize', progress);

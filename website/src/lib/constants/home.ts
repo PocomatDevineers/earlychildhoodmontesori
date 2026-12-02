@@ -16,22 +16,24 @@ export const FEATURES: Feature[] = [
 ];
 
 export const WELCOME_PHOTOS = [
-  { image: 'welcome-1.jpg', alt: 'A child exploring pink Montessori blocks', position: 'center 35%' },
-  { image: 'welcome-2.jpg', alt: 'Children learning together with their teacher', position: 'center 35%' },
-  { image: 'welcome-3.jpg', alt: 'Books and learning resources in our classroom', position: 'center' },
+  { image: 'welcome-1.webp', alt: 'A child exploring pink Montessori blocks', position: 'center 35%' },
+  { image: 'welcome-2.webp', alt: 'Children learning together with their teacher', position: 'center 35%' },
+  { image: 'welcome-3.webp', alt: 'Books and learning resources in our classroom', position: 'center' },
   { image: 'welcome-4.jpg', alt: 'Children drawing and coloring in their classroom', position: 'center 18%' },
 ] as const;
 
 export const PARTNER_LOGOS = [
   {
     href: 'https://pocomat.com/pocomatdevineers-home',
-    src: 'pocomat-devineers-logo.jpg',
+    src: 'pocomat-devineers-logo-120.webp',
+    srcSet: 'pocomat-devineers-logo-180.webp',
     alt: 'Pocomat Devineers logo',
     ariaLabel: 'Visit Pocomat Devineers',
   },
   {
     href: 'https://pocomat.com/computeracademy-home',
-    src: 'pocomat-computer-logo.jpg',
+    src: 'pocomat-computer-logo-120.webp',
+    srcSet: 'pocomat-computer-logo-180.webp',
     alt: 'Pocomat Computer Academy logo',
     ariaLabel: 'Visit Pocomat Computer Academy',
   },

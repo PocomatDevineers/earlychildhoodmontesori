@@ -5,6 +5,7 @@ import { Container, SectionHeading, SiteLink } from '../Common';
 import { useListPrograms } from '@/hooks/usePublicApi';
 import type { Program } from '@/types/program';
 import { ProgramCards } from '../Sections';
+export { Meta } from '../Sections/ProgramMeta';
 
 /* ─────────────────────────────────────────────────────────────
    Page
@@ -326,13 +327,3 @@ function Stat({
   );
 }
 
-export function Meta({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-[#8a93a8]">
-        {label}
-      </dt>
-      <dd className="m-0 text-[13px] font-semibold leading-snug text-brand-ink">{value}</dd>
-    </div>
-  );
-}

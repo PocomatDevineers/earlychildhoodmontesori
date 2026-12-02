@@ -1,0 +1,15 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:earlychildhood.edu.np:school-information",
+      "displayName": "Early Childhood Montessori & Academy information",
+      "type": "text/markdown",
+      "url": "https://earlychildhood.edu.np/llms.txt",
+      "description": "A directory of public school information, learning programs, admissions, enrollment, and contact pages.",
+      "representativeQueries": [
+        "Where can I find the school's programs and admission information?",
+        "How can I contact Early Childhood Montessori & Academy for a school visit?"
+      ]
+    }
+  ]
+}
