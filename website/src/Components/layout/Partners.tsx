@@ -6,7 +6,7 @@ import { asset } from "@/lib/utils";
 export function Partners() {
   return (
     <section
-      className="relative isolate overflow-hidden bg-[linear-gradient(90deg,#dcfffc_0%,#fff_50%,#dafffb_100%)] py-8 text-center [background-size:180%_180%] animate-[gradient-shift_16s_ease-in-out_infinite_alternate] [animation-play-state:paused] ambient-active:[animation-play-state:running]"
+      className="relative isolate min-h-[168px] overflow-hidden bg-[linear-gradient(90deg,#dcfffc_0%,#fff_50%,#dafffb_100%)] py-8 text-center [background-size:180%_180%] animate-[gradient-shift_16s_ease-in-out_infinite_alternate] [animation-play-state:paused] ambient-active:[animation-play-state:running]"
       aria-label="Partnered with Pocomat"
     >
       <Container>

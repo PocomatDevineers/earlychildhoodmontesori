@@ -32,9 +32,15 @@ export function EnrollmentForm() {
     data: programsData,
     isLoading: programsLoading,
     isError: programsError,
-  } = useListPrograms();
+    refetch: reloadPrograms,
+  } = useListPrograms({
+    // The API client times out after 15 seconds. Retry a transient failure once.
+    retry: (failures, error) =>
+      failures === 0 && (error.status === 0 || error.status === 408 || error.status >= 500),
+  });
 
   const programs = programsData?.data ?? [];
+  const loadFailed = programsError && programs.length === 0;
   const isSubmitting = createAdmission.isPending;
 
   function controlProps(name: FieldName) {
@@ -180,20 +186,32 @@ export function EnrollmentForm() {
             {...controlProps('program')}
             required
             defaultValue=""
-            disabled={isSubmitting || programsLoading}
+            disabled={isSubmitting || programs.length === 0}
             className={inputClass}
           >
             <option value="" disabled>
               {programsLoading
                 ? 'Loading programs…'
-                : programsError
-                ? 'Failed to load programs'
+                : loadFailed
+                ? 'Programs unavailable'
                 : programs.length === 0
                 ? 'No programs available'
                 : 'Select a program'}
             </option>
             {programs.map((p) => <option key={p._id} value={p.name}>{p.name}</option>)}
           </select>
+          {loadFailed && (
+            <p role="alert" className="mt-2 text-sm text-[#a52530]">
+              We couldn’t load the programs.{' '}
+              <button
+                type="button"
+                className="font-semibold underline"
+                onClick={() => void reloadPrograms()}
+              >
+                Try again
+              </button>
+            </p>
+          )}
         </ApplicationField>
       </fieldset>
 
@@ -245,7 +263,7 @@ export function EnrollmentForm() {
 
       <button
         type="submit"
-        disabled={isSubmitting || programsLoading}
+        disabled={isSubmitting || programs.length === 0}
         className="relative isolate flex min-h-[52px] w-full items-center justify-center gap-2 overflow-hidden rounded-md bg-brand-blue px-5 py-3 font-lora text-base font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-blue-dark hover:shadow-lg active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:shadow-none md:text-xl"
       >
         {isSubmitting ? (

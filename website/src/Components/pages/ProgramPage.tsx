@@ -320,7 +320,7 @@ function Stat({
       >
         {value}
       </span>
-      <span className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-[#7a839a] md:text-xs">
+      <span className="mt-2 text-[11px] font-semibold uppercase tracking-wider text-[#4b5563] md:text-xs">
         {label}
       </span>
     </div>

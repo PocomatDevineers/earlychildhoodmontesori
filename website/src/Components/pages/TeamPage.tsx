@@ -22,115 +22,12 @@ const GROUP_LABELS: Record<TeamGroup, string> = {
 };
 
 function initialGroup(groups: TeamGroup[]): TeamGroup {
+  if (!groups.length) return 'admins';
   const group = new URLSearchParams(window.location.search).get('group') as TeamGroup | null;
   return group && groups.includes(group) ? group : groups[0] ?? 'admins';
 }
 
 export default function TeamPage() {
-  const { data, isLoading, error } = useListStaff();
-
-  // Build grouped staff from real API data
-  const groupedStaff = useMemo(() => {
-    const groups: Record<string, StaffUser[]> = {
-      admins: [],
-      teachers: [],
-      operators: [],
-    };
-
-    (data?.staff ?? []).forEach((member) => {
-      const group = ROLE_TO_GROUP[member.role];
-      if (group) groups[group].push(member);
-    });
-
-    return groups;
-  }, [data]);
-
-  // Only show groups that actually have members (real data driven)
-  const availableGroups = useMemo(
-    () => GROUP_ORDER.filter((g) => groupedStaff[g]?.length > 0),
-    [groupedStaff],
-  );
-
-  const [activeGroup, setActiveGroup] = useState<TeamGroup>(() => initialGroup(availableGroups));
-
-  // Keep active group valid if data changes and current group becomes empty
-  const safeActiveGroup = availableGroups.includes(activeGroup)
-    ? activeGroup
-    : availableGroups[0];
-
-  function selectGroup(group: TeamGroup, focus = false) {
-    setActiveGroup(group);
-    const url = new URL(window.location.href);
-    url.searchParams.set('group', group);
-    window.history.replaceState({}, '', url);
-    if (focus) document.getElementById(`team-tab-${group}`)?.focus();
-  }
-
-  if (isLoading) {
-    return (
-      <>
-        <PageBanner
-          variant="pink"
-          title="Our Team"
-          description="The dedicated educators and staff who bring the Montessori philosophy to life for every child, every day."
-        />
-        <section className="relative overflow-hidden bg-[#fffdf9] pb-16 pt-10 md:pt-14">
-          <Container>
-            <div className="mx-auto max-w-3xl rounded-[28px] border border-[#eee7df] bg-white p-10 text-center shadow-[0_12px_40px_-20px_rgba(38,60,114,0.12)]">
-              <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-4 border-[#e8e2d9] border-t-[#263c72]" />
-              <p className="m-0 text-lg font-medium text-[#263c72]">
-                Loading team members...
-              </p>
-            </div>
-          </Container>
-        </section>
-      </>
-    );
-  }
-
-  if (error) {
-    return (
-      <>
-        <PageBanner
-          variant="pink"
-          title="Our Team"
-          description="The dedicated educators and staff who bring the Montessori philosophy to life for every child, every day."
-        />
-        <section className="relative overflow-hidden bg-[#fffdf9] pb-16 pt-10 md:pt-14">
-          <Container>
-            <div className="mx-auto max-w-3xl rounded-[28px] border border-red-100 bg-white p-10 text-center shadow-sm">
-              <p className="m-0 text-lg leading-relaxed text-red-500">
-                Failed to load team members. Please try again later.
-              </p>
-            </div>
-          </Container>
-        </section>
-      </>
-    );
-  }
-
-  // No staff at all — render nothing team-related
-  if (!data?.staff?.length) {
-    return (
-      <>
-        <PageBanner
-          variant="pink"
-          title="Our Team"
-          description="The dedicated educators and staff who bring the Montessori philosophy to life for every child, every day."
-        />
-        <section className="relative overflow-hidden bg-[#fffdf9] pb-16 pt-10 md:pt-14">
-          <Container>
-            <div className="mx-auto max-w-3xl rounded-[28px] border border-[#eee7df] bg-white p-10 text-center shadow-sm">
-              <p className="m-0 text-lg text-[#7b8494]">
-                No team members available at the moment.
-              </p>
-            </div>
-          </Container>
-        </section>
-      </>
-    );
-  }
-
   return (
     <>
       <PageBanner
@@ -154,7 +51,7 @@ export default function TeamPage() {
         <Container className="relative grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-14">
           {/* Introduction text */}
           <div className="animate-{fade}" data-reveal>
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d9a16f]/20 bg-[#f5e9dc] px-4 py-2 text-xs font-semibold tracking-wide text-[#9b6847] md:text-sm">
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d9a16f]/20 bg-[#f5e9dc] px-4 py-2 text-xs font-semibold tracking-wide text-[#764524] md:text-sm">
               <span className="h-2 w-2 rounded-full bg-[#d9a16f]" />
               The People Behind Our Care
             </span>
@@ -178,13 +75,13 @@ export default function TeamPage() {
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <span className="rounded-full bg-[#e7f0e4] px-4 py-2 text-xs font-medium text-[#4e805b] md:text-sm">
+              <span className="rounded-full bg-[#e7f0e4] px-4 py-2 text-xs font-medium text-[#2f6b3f] md:text-sm">
                 <span className="mr-2">✦</span>Dedicated Educators
               </span>
               <span className="rounded-full bg-[#e8efff] px-4 py-2 text-xs font-medium text-[#3159a8] md:text-sm">
                 <span className="mr-2">✦</span>Child-Centered
               </span>
-              <span className="rounded-full bg-[#f5e9dc] px-4 py-2 text-xs font-medium text-[#9b6847] md:text-sm">
+              <span className="rounded-full bg-[#f5e9dc] px-4 py-2 text-xs font-medium text-[#764524] md:text-sm">
                 <span className="mr-2">✦</span>Montessori Inspired
               </span>
             </div>
@@ -248,35 +145,116 @@ export default function TeamPage() {
             <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-[#d9a16f]" />
           </div>
 
-          {/* Tabs */}
-          <div className="mb-10 rounded-[24px] border border-[#e9e2d9] bg-white/80 p-3 shadow-[0_10px_30px_-18px_rgba(38,60,114,0.15)] backdrop-blur md:mb-12 md:p-5">
-            <TeamTabs
-              groups={availableGroups.map((id) => ({ id, label: GROUP_LABELS[id] }))}
-              active={safeActiveGroup}
-              onSelect={selectGroup}
-            />
+          {/* Reserve room for the tabs and first row while staff data loads. */}
+          <div className="min-h-[27rem] md:min-h-[34rem]">
+            <TeamList />
           </div>
-
-          {/* Team cards */}
-          {availableGroups.map((groupId) => (
-            <div
-              key={groupId}
-              className="animate-panel-enter"
-              role="tabpanel"
-              id={`team-panel-${groupId}`}
-              aria-labelledby={`team-tab-${groupId}`}
-              hidden={safeActiveGroup !== groupId}
-              tabIndex={0}
-            >
-              <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 lg:grid-cols-3 lg:gap-10">
-                {groupedStaff[groupId].map((member) => (
-                  <StaffCard key={member._id} member={member} />
-                ))}
-              </div>
-            </div>
-          ))}
         </Container>
       </section>
+    </>
+  );
+}
+
+function TeamList() {
+  const { data, isLoading, error } = useListStaff();
+
+  // Build grouped staff from real API data
+  const groupedStaff = useMemo(() => {
+    const groups: Record<string, StaffUser[]> = {
+      admins: [],
+      teachers: [],
+      operators: [],
+    };
+
+    (data?.staff ?? []).forEach((member) => {
+      const group = ROLE_TO_GROUP[member.role];
+      if (group) groups[group].push(member);
+    });
+
+    return groups;
+  }, [data]);
+
+  // Only show groups that actually have members (real data driven)
+  const availableGroups = useMemo(
+    () => GROUP_ORDER.filter((g) => groupedStaff[g]?.length > 0),
+    [groupedStaff],
+  );
+
+  const [activeGroup, setActiveGroup] = useState<TeamGroup>(() => initialGroup(availableGroups));
+
+  // Keep active group valid if data changes and current group becomes empty
+  const safeActiveGroup = availableGroups.includes(activeGroup)
+    ? activeGroup
+    : availableGroups[0];
+
+  function selectGroup(group: TeamGroup, focus = false) {
+    setActiveGroup(group);
+    const url = new URL(window.location.href);
+    url.searchParams.set('group', group);
+    window.history.replaceState({}, '', url);
+    if (focus) document.getElementById(`team-tab-${group}`)?.focus();
+  }
+
+  if (isLoading) {
+    return (
+      <div role="status" className="mx-auto max-w-3xl rounded-[28px] border border-[#eee7df] bg-white p-10 text-center shadow-[0_12px_40px_-20px_rgba(38,60,114,0.12)]">
+        <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-4 border-[#e8e2d9] border-t-[#263c72]" />
+        <p className="m-0 text-lg font-medium text-[#263c72]">
+          Loading team members...
+        </p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div role="alert" className="mx-auto max-w-3xl rounded-[28px] border border-red-100 bg-white p-10 text-center shadow-sm">
+        <p className="m-0 text-lg leading-relaxed text-red-700">
+          Failed to load team members. Please try again later.
+        </p>
+      </div>
+    );
+  }
+
+  if (!availableGroups.length) {
+    return (
+      <div role="status" className="mx-auto max-w-3xl rounded-[28px] border border-[#eee7df] bg-white p-10 text-center shadow-sm">
+        <p className="m-0 text-lg text-[#596579]">
+          No team members available at the moment.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      {/* Tabs */}
+      <div className="mb-10 rounded-[24px] border border-[#e9e2d9] bg-white/80 p-3 shadow-[0_10px_30px_-18px_rgba(38,60,114,0.15)] backdrop-blur md:mb-12 md:p-5">
+        <TeamTabs
+          groups={availableGroups.map((id) => ({ id, label: GROUP_LABELS[id] }))}
+          active={safeActiveGroup}
+          onSelect={selectGroup}
+        />
+      </div>
+
+      {/* Team cards */}
+      {availableGroups.map((groupId) => (
+        <div
+          key={groupId}
+          className="animate-panel-enter"
+          role="tabpanel"
+          id={`team-panel-${groupId}`}
+          aria-labelledby={`team-tab-${groupId}`}
+          hidden={safeActiveGroup !== groupId}
+          tabIndex={0}
+        >
+          <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-6 md:grid-cols-2 md:gap-7 lg:grid-cols-3 lg:gap-10">
+            {groupedStaff[groupId].map((member) => (
+              <StaffCard key={member._id} member={member} />
+            ))}
+          </div>
+        </div>
+      ))}
     </>
   );
 }

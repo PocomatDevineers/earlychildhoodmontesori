@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { SCHOOL_DETAILS } from '@/data/schoolDetails';
 import { buildMailto } from '@/lib/utils/mailto';
@@ -24,6 +24,25 @@ const INITIAL_FORM: FormState = {
 export default function ContactPage() {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [notice, setNotice] = useState('');
+
+  const mapRef = useRef<HTMLIFrameElement>(null);
+
+  // Native lazy loading can start the Google Maps request several screens early.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (!('IntersectionObserver' in window)) {
+      map.src = SCHOOL_MAP_EMBED_URL;
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      map.src = SCHOOL_MAP_EMBED_URL;
+    });
+    observer.observe(map);
+    return () => observer.disconnect();
+  }, []);
 
   const queryReason =
     typeof window !== 'undefined'
@@ -65,14 +84,14 @@ export default function ContactPage() {
           <div className="mb-12 max-w-3xl sm:mb-16">
             <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#ead9c8] bg-white/80 px-4 py-2 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-[#e58b67]" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b87959] sm:text-xs">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8f4f2c] sm:text-xs">
                 Get in Touch
               </span>
             </span>
 
             <h2 className="font-serif text-3xl font-bold leading-tight tracking-tight text-[#263c72] sm:text-4xl lg:text-5xl">
               We Would Love to
-              <span className="relative ml-2 inline-block text-[#df8965]">
+              <span className="relative ml-2 inline-block text-[#a8481f]">
                 Hear from You
                 <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-[#f2c7a9]" />
               </span>
@@ -92,11 +111,24 @@ export default function ContactPage() {
               {/* Campus image */}
               <div className="group relative mb-6 overflow-hidden rounded-[28px] border border-[#eee2d4] bg-white p-2 shadow-[0_15px_45px_rgba(74,52,34,0.07)]">
                 <div className="relative overflow-hidden rounded-[22px]">
-                  <img
-                    src="/assets/school-campus.jpg"
-                    alt="Early Childhood Montessori campus"
-                    className="aspect-[16/9] w-full object-cover object-[center_28%] transition duration-700 group-hover:scale-[1.03]"
-                  />
+                  <picture>
+                    <source
+                      type="image/avif"
+                      srcSet="/assets/school-campus-320.avif 320w, /assets/school-campus-560.avif 560w, /assets/school-campus-700.avif 700w"
+                      sizes="(min-width: 1340px) 574px, (min-width: 1024px) calc(50vw - 96px), (min-width: 640px) calc(100vw - 86px), calc(100vw - 78px)"
+                    />
+                    <img
+                      src="/assets/school-campus-700.webp"
+                      srcSet="/assets/school-campus-320.webp 320w, /assets/school-campus-560.webp 560w, /assets/school-campus-700.webp 700w"
+                      sizes="(min-width: 1340px) 574px, (min-width: 1024px) calc(50vw - 96px), (min-width: 640px) calc(100vw - 86px), calc(100vw - 78px)"
+                      width={700}
+                      height={500}
+                      loading="eager"
+                      fetchPriority="high"
+                      alt="Early Childhood Montessori campus"
+                      className="aspect-[16/9] w-full object-cover object-[center_28%] transition duration-700 group-hover:scale-[1.03]"
+                    />
+                  </picture>
 
                   <div className="absolute inset-0 bg-gradient-to-t from-[#172b50]/70 via-transparent to-transparent" />
 
@@ -157,7 +189,7 @@ export default function ContactPage() {
                   body={
                     <a
                       href={`mailto:${SCHOOL_DETAILS.email}`}
-                      className="transition hover:text-[#b87959] hover:underline"
+                      className="transition hover:text-[#8f4f2c] hover:underline"
                     >
                       {SCHOOL_DETAILS.email}
                     </a>
@@ -165,7 +197,7 @@ export default function ContactPage() {
                   small={
                     <a
                       href={`mailto:${SCHOOL_DETAILS.secondaryEmail}`}
-                      className="transition hover:text-[#b87959] hover:underline"
+                      className="transition hover:text-[#8f4f2c] hover:underline"
                     >
                       {SCHOOL_DETAILS.secondaryEmail}
                     </a>
@@ -185,7 +217,7 @@ export default function ContactPage() {
               <div className="mt-6 overflow-hidden rounded-[26px] border border-[#eee2d4] bg-white p-2 shadow-[0_10px_35px_rgba(74,52,34,0.05)]">
                 <iframe
                   title="Map showing Early Childhood Montessori School in Ranipauwa, Pokhara"
-                  src={SCHOOL_MAP_EMBED_URL}
+                  ref={mapRef}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
@@ -243,7 +275,7 @@ export default function ContactPage() {
 
                 <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#edf4e8] px-3.5 py-2">
                   <span className="h-2 w-2 rounded-full bg-[#77946b]" />
-                  <span className="text-xs font-semibold text-[#68895a]">
+                  <span className="text-xs font-semibold text-[#396435]">
                     We typically reply within one business day.
                   </span>
                 </div>
@@ -313,13 +345,13 @@ export default function ContactPage() {
               </form>
 
               <div className="mt-6 border-t border-[#f0e5d9] pt-5">
-                <small className="block text-center text-sm leading-7 text-[#8b7867]">
+                <small className="block text-center text-sm leading-7 text-[#6b5b4d]">
                   Prefer email? Contact us directly at
                 </small>
 
                 <a
                   href={`mailto:${SCHOOL_DETAILS.email}`}
-                  className="mt-2 flex items-center justify-center gap-2 text-center text-sm font-semibold text-[#263c72] transition hover:text-[#df8965] hover:underline"
+                  className="mt-2 flex items-center justify-center gap-2 text-center text-sm font-semibold text-[#263c72] transition hover:text-[#a8481f] hover:underline"
                 >
                   <Icon name="mail" size={16} />
                   {SCHOOL_DETAILS.email}
@@ -370,7 +402,7 @@ function InfoCard({ tone, icon, title, body, small }: InfoCardProps) {
         </div>
 
         {small && (
-          <div className="mt-1.5 text-xs leading-5 text-[#8b7867]">
+          <div className="mt-1.5 text-xs leading-5 text-[#6b5b4d]">
             {small}
           </div>
         )}

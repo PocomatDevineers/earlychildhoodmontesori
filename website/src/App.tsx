@@ -1,7 +1,7 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { lazy } from 'react';
+import { lazy, useEffect } from 'react';
 
-import { ROUTES } from './routes/path';
+import { ROUTES, SITE_ORIGIN } from './routes/path';
 import { useSiteMotion } from './hooks/useSiteMotion';
 import { Layout } from './Components/layout';
 
@@ -23,6 +23,22 @@ const EventDetailsPage = lazy(() => import('./Components/events/EventDetailsPage
 function AppRoutes() {
   const { pathname } = useLocation();
   useSiteMotion(pathname);
+
+  // Keep the build-time canonical in sync with client-side navigation.
+  useEffect(() => {
+    const path = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    const route = Object.values(ROUTES).find((value) => value === path);
+    const link = document.head.querySelector<HTMLLinkElement>('#page-canonical');
+    if (!route) {
+      link?.remove();
+      return;
+    }
+    const canonical = link ?? document.createElement('link');
+    canonical.id = 'page-canonical';
+    canonical.rel = 'canonical';
+    canonical.href = SITE_ORIGIN + route;
+    if (!link) document.head.append(canonical);
+  }, [pathname]);
 
   return (
     <Routes>

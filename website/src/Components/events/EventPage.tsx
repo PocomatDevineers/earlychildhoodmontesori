@@ -296,7 +296,7 @@ function EmptyState() {
         activities and memorable experiences may be coming soon.
       </p>
 
-      <p className="mt-5 inline-flex rounded-full bg-[#edf4e8] px-4 py-2 text-sm font-medium text-[#68895a]">
+      <p className="mt-5 inline-flex rounded-full bg-[#edf4e8] px-4 py-2 text-sm font-medium text-[#2f6b3f]">
         No events available at the moment.
       </p>
     </div>

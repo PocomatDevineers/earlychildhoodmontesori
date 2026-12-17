@@ -1,4 +1,4 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient, type UseQueryOptions } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 
@@ -50,11 +50,12 @@ export function useListTestimonials() {
 }
 
 /* ── Programs ── */
-export function useListPrograms() {
+export function useListPrograms(options: Pick<UseQueryOptions<ListProgramsResponse, ApiError>, 'retry'> = {}) {
   return useQuery<ListProgramsResponse, ApiError>({
     queryKey: QUERY_KEYS.programs,
     queryFn: listProgramRequest,
     ...DEFAULT_OPTS,
+    ...options,
   });
 }
 

@@ -110,7 +110,7 @@ export default function BlogPage() {
                   child best.
                 </p>
               </div>
-              <p className="m-0 text-sm text-[#7a839a]">
+              <p className="m-0 text-sm text-[#4b5563]">
                 {rest.length} {rest.length === 1 ? 'article' : 'articles'}
               </p>
             </div>

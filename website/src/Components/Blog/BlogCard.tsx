@@ -2,6 +2,7 @@
 import { cn, firstParagraph, parsePostDate, readingTime } from '@/lib/utils';
 import type { Blog } from '@/types/blog';
 import { Icon } from '../Common';
+import { blogImage } from './blogImage';
 
 interface BlogCardProps {
   post: Blog;
@@ -30,7 +31,7 @@ export function BlogCard({ post, onRead, index = 0 }: BlogCardProps) {
         className="relative block aspect-[16/9] w-full overflow-hidden bg-[#e4e9ee] p-0"
       >
         <img
-          src={post.blogImage}
+          {...blogImage(post.blogImage, 400)}
           alt={post.title}
           loading="lazy"
           decoding="async"
@@ -45,7 +46,7 @@ export function BlogCard({ post, onRead, index = 0 }: BlogCardProps) {
       </button>
 
       <div className="flex flex-1 flex-col px-6 pb-6 pt-6">
-        <small className="flex items-center gap-1.5 text-[13px] text-[#93a5bc]">
+        <small className="flex items-center gap-1.5 text-[13px] text-[#4b5563]">
           <Icon name="clock" size={15} /> {d.short}
         </small>
         <h2 className="mb-3 mt-4 text-[17px] leading-snug text-[#273246] lg:text-[19px]">
@@ -57,7 +58,7 @@ export function BlogCard({ post, onRead, index = 0 }: BlogCardProps) {
         <button
           type="button"
           onClick={() => onRead(post)}
-          className="mt-auto inline-flex items-center gap-1 self-start border-0 bg-transparent p-0 text-[15px] font-semibold text-[#4298d5] hover:underline"
+          className="mt-auto inline-flex items-center gap-1 self-start border-0 bg-transparent p-0 text-[15px] font-semibold text-[#226493] hover:underline"
         >
           Read Article
           <Icon name="arrow" size={17} className="transition-transform duration-300 group-hover:translate-x-1" />

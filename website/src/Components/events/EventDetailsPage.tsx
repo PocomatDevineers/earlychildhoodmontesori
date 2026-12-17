@@ -2,6 +2,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 
 
 
+import { ROUTES, SITE_ORIGIN } from '@/routes/path';
 import { useEventById } from '@/hooks/usePublicApi';
 import type { EventRecord } from '@/types/event';
 import { Container, Icon, SiteLink } from '../Common';
@@ -81,6 +82,7 @@ export default function EventDetailsPage() {
 
   return (
     <>
+      <link rel="canonical" href={`${SITE_ORIGIN}${ROUTES.EVENTS}/${encodeURIComponent(event._id)}`} />
       {/* ── Hero ── */}
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-[#fffbea] via-[#fff7e0] to-[#f6ecff] pb-16 pt-12 md:pb-24 md:pt-20">
         <div

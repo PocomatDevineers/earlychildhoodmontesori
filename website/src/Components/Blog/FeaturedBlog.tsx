@@ -1,6 +1,7 @@
 
 import { parsePostDate, readingTime } from '@/lib/utils';
 import type { Blog } from '@/types/blog';
+import { blogImage } from './blogImage';
 
 interface FeaturedBlogProps {
   post: Blog;
@@ -21,9 +22,10 @@ export function FeaturedBlog({ post, onRead }: FeaturedBlogProps) {
           className="relative block aspect-[4/3] w-full overflow-hidden bg-[#e4e9ee] p-0 md:aspect-auto md:min-h-[440px]"
         >
           <img
-            src={post.blogImage}
+            {...blogImage(post.blogImage, 800)}
             alt={post.title}
             loading="eager"
+            fetchPriority="high"
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           />
@@ -33,7 +35,7 @@ export function FeaturedBlog({ post, onRead }: FeaturedBlogProps) {
         </button>
 
         <div className="flex flex-col justify-center p-8 md:p-12">
-          <div className="mb-4 flex flex-wrap items-center gap-3 text-[12px] font-medium uppercase tracking-wider text-[#7a839a]">
+          <div className="mb-4 flex flex-wrap items-center gap-3 text-[12px] font-medium uppercase tracking-wider text-[#4b5563]">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#11905a]" />
               {d.full}
@@ -55,7 +57,7 @@ export function FeaturedBlog({ post, onRead }: FeaturedBlogProps) {
             </span>
             <div className="flex flex-col leading-tight">
               <span className="text-[13px] font-semibold text-brand-ink">{post.author}</span>
-              <span className="text-[11px] text-[#7a839a]">Author</span>
+              <span className="text-[11px] text-[#4b5563]">Author</span>
             </div>
           </div>
 

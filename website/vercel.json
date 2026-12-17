@@ -3,16 +3,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/about",
-      "destination": "/about.html"
+      "source": "/:page(about|programs|admissions|enroll|team|gallery|events|blog|contact)",
+      "destination": "/:page.html"
     },
     {
-      "source": "/about/",
-      "destination": "/about.html"
+      "source": "/:page(about|programs|admissions|enroll|team|gallery|events|blog|contact)/",
+      "destination": "/:page.html"
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/spa.html"
     }
   ]
 }

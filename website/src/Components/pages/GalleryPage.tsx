@@ -210,14 +210,14 @@ export default function GalleryPage() {
           <div className="mb-9 max-w-3xl sm:mb-12">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#ead9c8] bg-white/80 px-4 py-2 shadow-sm">
               <span className="h-2 w-2 rounded-full bg-[#e58b67]" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b87959] sm:text-xs">
+              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8f4f2c] sm:text-xs">
                 Little Moments, Big Memories
               </span>
             </div>
 
             <h2 className="max-w-2xl text-3xl font-bold leading-tight tracking-tight text-[#263c72] sm:text-4xl lg:text-[46px]">
               A glimpse into our
-              <span className="relative ml-2 inline-block text-[#df8965]">
+              <span className="relative ml-2 inline-block text-[#a8481f]">
                 little world
                 <span className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-[#f2c7a9]" />
               </span>
@@ -287,7 +287,7 @@ export default function GalleryPage() {
                 />
               </svg>
 
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#8c7766]">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#6b5b4d]">
                 Explore by activity
               </span>
             </div>
@@ -329,7 +329,7 @@ export default function GalleryPage() {
               <span className="h-px w-10 bg-[#e9c6ad]" />
             </div>
 
-            <p className="max-w-md text-sm leading-7 text-[#8b7867]">
+            <p className="max-w-md text-sm leading-7 text-[#6b5b4d]">
               Every child is unique. Every moment is meaningful. Every memory is worth celebrating.
             </p>
           </div>
